@@ -25,59 +25,59 @@ export function ResultsPage() {
     <div className="min-h-screen bg-black text-white">
       {/* Header Banner */}
       <section className="border-b border-zinc-800 bg-engineering-grid">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-3xl">
-            <div className="mb-3 font-mono-tech text-xs tracking-[0.2em] text-zinc-400 uppercase">
+            <div className="mb-2.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-400 uppercase sm:mb-3 sm:text-xs">
               // HALL OF EXCELLENCE · GATE WALLAH
             </div>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
               Past Results &amp; Student Appreciation
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
               Verified All India Rankers who built their foundation on GATE Wallah&apos;s
               structured YouTube playlists, PYQ marathons, and Physics Wallah mentorship.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-6 border-t border-zinc-800 pt-8 sm:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-zinc-800 pt-6 sm:mt-10 sm:grid-cols-4 sm:gap-6 sm:pt-8">
             <div>
-              <div className="font-display text-3xl font-bold text-white">
+              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                 AIR <AnimatedCounter target={1} />
               </div>
-              <div className="mt-1 font-mono-tech text-xs text-zinc-500">HIGHEST RANK</div>
+              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">HIGHEST RANK</div>
             </div>
             <div>
-              <div className="font-display text-3xl font-bold text-white">
+              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                 <AnimatedCounter target={140} suffix="+" />
               </div>
-              <div className="mt-1 font-mono-tech text-xs text-zinc-500">TOP 100 RANKS</div>
+              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">TOP 100 RANKS</div>
             </div>
             <div>
-              <div className="font-display text-3xl font-bold text-white">
+              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                 <AnimatedCounter target={1500} suffix="+" />
               </div>
-              <div className="mt-1 font-mono-tech text-xs text-zinc-500">TOP 1000 RANKS</div>
+              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">TOP 1000 RANKS</div>
             </div>
             <div>
-              <div className="font-display text-3xl font-bold text-white">
+              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                 <AnimatedCounter target={98} suffix="%" />
               </div>
-              <div className="mt-1 font-mono-tech text-xs text-zinc-500">IIT / PSU ADMITS</div>
+              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">IIT / PSU ADMITS</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Branch Filter + Rankers */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-6 sm:mb-8">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {BRANCH_FILTERS.map((b) => (
               <button
                 key={b}
                 type="button"
                 onClick={() => setBranch(b)}
-                className={`rounded-lg border px-3.5 py-2 font-mono-tech text-xs font-medium transition-all ${
+                className={`min-h-[40px] shrink-0 rounded-lg border px-3.5 py-2 font-mono-tech text-xs font-medium transition-all ${
                   branch === b
                     ? 'border-white bg-white text-black'
                     : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white'
@@ -150,7 +150,7 @@ export function ResultsPage() {
 
       {/* GATE WALLAH APPRECIATION WALL */}
       <section className="border-t border-zinc-800 bg-zinc-950/60">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeader
             code="// APPRECIATION WALL"
             title="Why Students Trust GATE Wallah"
@@ -189,25 +189,25 @@ export function ResultsPage() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-zinc-800 bg-black p-8 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-zinc-800 bg-black p-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
             <div>
-              <h3 className="font-display text-2xl font-bold text-white">
+              <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
                 Ready to write your own AIR story?
               </h3>
               <p className="mt-1 text-sm text-zinc-400">
                 Start watching structured GATE Wallah playlists or book a free counseling roadmap.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 to="/playlists"
-                className="rounded-xl border border-zinc-700 px-5 py-3 text-sm font-semibold text-white hover:border-white"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-zinc-700 px-5 py-3 text-sm font-semibold text-white hover:border-white sm:w-auto"
               >
                 Explore Playlists
               </Link>
               <Link
                 to="/start"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-zinc-200"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-zinc-200 sm:w-auto"
               >
                 Get Free Counseling
                 <ArrowUpRight className="h-4 w-4" />

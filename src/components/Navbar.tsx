@@ -14,7 +14,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-800/90 bg-black/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
         {/* Desktop navigation */}
@@ -53,6 +53,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800 text-zinc-300 hover:bg-zinc-900 md:hidden"
           aria-label="Toggle navigation"
+          aria-expanded={open}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -60,7 +61,7 @@ export function Navbar() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="border-t border-zinc-800 bg-black px-4 py-4 md:hidden">
+        <div className="border-t border-zinc-800 bg-black/95 px-4 py-4 backdrop-blur-md md:hidden">
           <div className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -69,8 +70,8 @@ export function Navbar() {
                 end={item.to === '/'}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-zinc-900 text-white' : 'text-zinc-400'
+                  `flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-sm font-medium ${
+                    isActive ? 'bg-zinc-900 text-white' : 'text-zinc-400 active:bg-zinc-900/60'
                   }`
                 }
               >
@@ -80,7 +81,7 @@ export function Navbar() {
             <Link
               to="/start"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black"
+              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black active:bg-zinc-200"
             >
               Free GATE Counseling
               <ArrowUpRight className="h-4 w-4" />

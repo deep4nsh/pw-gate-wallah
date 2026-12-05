@@ -4,9 +4,9 @@ import { BrandLogo } from './BrandLogo';
 export function Footer() {
   return (
     <footer className="border-t border-zinc-800 bg-black text-zinc-400">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4 md:gap-10">
+          <div className="sm:col-span-2">
             <BrandLogo />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
               High-precision GATE preparation by Physics Wallah. Structured YouTube playlists,

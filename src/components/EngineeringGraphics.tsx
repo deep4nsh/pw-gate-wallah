@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function EngineeringHeroGraphic() {
   return (
-    <div className="relative h-full w-full min-h-[340px] select-none overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/90 p-5">
+    <div className="relative h-full w-full select-none overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/90 p-4 sm:min-h-[340px] sm:p-5">
       {/* Subtle coordinate header */}
-      <div className="mb-3 flex items-center justify-between border-b border-zinc-800/80 pb-2.5 font-mono-tech text-[11px] text-zinc-500">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 border-b border-zinc-800/80 pb-2.5 font-mono-tech text-[10px] sm:text-[11px] text-zinc-500">
         <span>GATE WALLAH · SYLLABUS ARCHITECTURE</span>
         <span className="flex items-center gap-1.5 text-zinc-300">
           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
@@ -20,7 +20,7 @@ export function EngineeringHeroGraphic() {
       {/* Main animated SVG schematic */}
       <svg
         viewBox="0 0 480 320"
-        className="h-[260px] w-full"
+        className="h-[195px] w-full sm:h-[240px] lg:h-[260px]"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -191,7 +191,7 @@ export function EngineeringHeroGraphic() {
       </svg>
 
       {/* Bottom telemetry bar */}
-      <div className="mt-2 grid grid-cols-3 gap-2 border-t border-zinc-800/80 pt-3 font-mono-tech text-[11px]">
+      <div className="mt-2 grid grid-cols-2 gap-3 border-t border-zinc-800/80 pt-3 font-mono-tech text-[10px] sm:grid-cols-3 sm:gap-2 sm:text-[11px]">
         <div>
           <div className="text-zinc-500">STREAMS</div>
           <div className="text-white">CS · EC · EE · ME · DA</div>
@@ -200,7 +200,7 @@ export function EngineeringHeroGraphic() {
           <div className="text-zinc-500">NAVIGATION</div>
           <div className="text-white">CHAPTER-TIMESTAMPED</div>
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <div className="text-zinc-500">ACCESS</div>
           <div className="text-white">100% FREE ON YOUTUBE</div>
         </div>
@@ -257,12 +257,12 @@ export function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-10 flex flex-col gap-3 border-b border-zinc-800 pb-6 md:flex-row md:items-end md:justify-between">
+    <div className="mb-7 flex flex-col gap-2.5 border-b border-zinc-800 pb-5 sm:mb-10 sm:gap-3 sm:pb-6 md:flex-row md:items-end md:justify-between">
       <div>
-        <div className="mb-2 font-mono-tech text-xs tracking-[0.2em] text-zinc-500 uppercase">
+        <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-500 uppercase sm:mb-2 sm:text-xs">
           {code}
         </div>
-        <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
           {title}
         </h2>
       </div>

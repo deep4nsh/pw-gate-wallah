@@ -12,6 +12,19 @@
     font-family: var(--font-sans);
     background-color: #000000;
     color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -57,4 +70,13 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

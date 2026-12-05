@@ -156,11 +156,11 @@ export function PlaylistPlayerPage() {
     <div className="min-h-screen bg-black text-white">
       {/* Top Breadcrumb + Playlist Switcher Strip */}
       <div className="border-b border-zinc-800 bg-zinc-950/80">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-zinc-400 hover:text-white"
+              className="inline-flex min-h-[32px] items-center gap-1.5 font-mono-tech text-xs text-zinc-400 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to All Playlists &amp; Chapters
@@ -178,7 +178,7 @@ export function PlaylistPlayerPage() {
             </div>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0">
             {GATE_PLAYLISTS.map((pl) => {
               const isSelected = pl.id === activePlaylist.id;
               return (
@@ -201,23 +201,23 @@ export function PlaylistPlayerPage() {
       </div>
 
       {/* Main Player + Playlist Sidebar */}
-      <div ref={playerTopRef} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
+      <div ref={playerTopRef} className="mx-auto max-w-7xl px-0 pt-0 pb-8 sm:px-6 sm:py-8 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* LEFT: YouTube Video Player + Parsed Chapters */}
           <div className="lg:col-span-8">
-            <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+            <div className="overflow-hidden border-y border-zinc-800 bg-zinc-950 shadow-2xl sm:rounded-2xl sm:border">
               {/* Now Playing Banner */}
               {activeVideo && (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-black px-4 py-2.5 font-mono-tech text-[11px]">
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="h-2 w-2 rounded-full bg-white" />
-                    <span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-black px-3 py-2 font-mono-tech text-[11px] sm:px-4 sm:py-2.5">
+                  <div className="flex min-w-0 items-center gap-2 text-zinc-300">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-white" />
+                    <span className="truncate">
                       LECTURE {activeIndex + 1} OF {videos.length}
                       {activeChapter ? ` · CHAPTER: ${activeChapter.title}` : ''}
                     </span>
                   </div>
                   {startParam > 0 && (
-                    <span className="rounded bg-zinc-900 px-2 py-0.5 text-zinc-300">
+                    <span className="shrink-0 rounded bg-zinc-900 px-2 py-0.5 text-zinc-300">
                       Started at {activeChapter?.timeLabel ?? `${startParam}s`}
                     </span>
                   )}
@@ -241,13 +241,13 @@ export function PlaylistPlayerPage() {
 
               {/* Prev / Next + Mark Complete Bar */}
               {activeVideo && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-black/80 px-4 py-3">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-col gap-2.5 border-t border-zinc-800 bg-black/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
                     <button
                       type="button"
                       disabled={!prevVideo}
                       onClick={() => prevVideo && selectVideo(prevVideo.id, 0)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                       Previous
@@ -256,7 +256,7 @@ export function PlaylistPlayerPage() {
                       type="button"
                       disabled={!nextVideo}
                       onClick={() => nextVideo && selectVideo(nextVideo.id, 0)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Next Lecture
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -266,7 +266,7 @@ export function PlaylistPlayerPage() {
                   <button
                     type="button"
                     onClick={() => toggleCompleted(activeVideo.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
+                    className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all sm:w-auto ${
                       completedIds.includes(activeVideo.id)
                         ? 'border-white bg-white text-black'
                         : 'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-white'
@@ -282,7 +282,7 @@ export function PlaylistPlayerPage() {
 
               {/* Active Video Info & Chapters */}
               {activeVideo && (
-                <div className="border-t border-zinc-800 p-6">
+                <div className="border-t border-zinc-800 p-4 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
                     <span className="rounded bg-white px-2 py-0.5 font-bold text-black">
                       {activePlaylist.branch}
@@ -295,7 +295,7 @@ export function PlaylistPlayerPage() {
                     <span className="text-zinc-400">{activePlaylist.channelName}</span>
                   </div>
 
-                  <h1 className="mt-3 font-display text-2xl font-bold text-white">
+                  <h1 className="mt-3 font-display text-lg font-bold leading-snug text-white sm:text-2xl">
                     {activeVideo.title}
                   </h1>
 
@@ -365,8 +365,8 @@ export function PlaylistPlayerPage() {
           </div>
 
           {/* RIGHT: Playlist Video Queue + Lead CTA */}
-          <aside className="lg:col-span-4">
-            <div className="sticky top-20 rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
+          <aside className="px-4 sm:px-0 lg:col-span-4">
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5 lg:sticky lg:top-20">
               <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">
                   <ListVideo className="h-4 w-4 text-white" />
@@ -379,7 +379,7 @@ export function PlaylistPlayerPage() {
                 </span>
               </div>
 
-              <div className="max-h-[520px] space-y-2.5 overflow-y-auto pr-1">
+              <div className="max-h-[380px] space-y-2.5 overflow-y-auto pr-1 sm:max-h-[520px]">
                 {videos.map((video, index) => {
                   const isActive = video.id === activeVideo?.id;
                   const isDone = completedIds.includes(video.id);

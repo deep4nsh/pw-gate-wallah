@@ -53,15 +53,15 @@ export function StartCounselingPage() {
 
   return (
     <div className="min-h-screen bg-black bg-engineering-grid text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left: Value Prop */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3.5 py-1.5 font-mono-tech text-xs text-zinc-300">
-            <Sparkles className="h-3.5 w-3.5 text-white" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 font-mono-tech text-[10px] text-zinc-300 sm:px-3.5 sm:py-1.5 sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-white" />
             PW GATE WALLAH · ADMISSION &amp; ROADMAP DESK
           </div>
 
-          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:mt-6 sm:text-5xl">
             Get Your Personalized GATE {targetYear} Roadmap.
           </h1>
 
@@ -161,7 +161,7 @@ export function StartCounselingPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aarav Kulkarni"
-                    className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-white focus:outline-none"
+                    className="min-h-[48px] w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-base text-white placeholder-zinc-600 focus:border-white focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -178,7 +178,7 @@ export function StartCounselingPage() {
                     value={phone}
                     onChange={(e) => handlePhoneChange(e.target.value)}
                     placeholder="9876543210"
-                    className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 font-mono-tech text-sm text-white placeholder-zinc-600 focus:border-white focus:outline-none"
+                    className="min-h-[48px] w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 font-mono-tech text-base text-white placeholder-zinc-600 focus:border-white focus:outline-none sm:text-sm"
                   />
                   <div className="mt-1.5 flex items-center justify-between text-[11px]">
                     <span className={phoneError ? 'text-red-400' : 'text-zinc-500'}>
@@ -198,7 +198,7 @@ export function StartCounselingPage() {
                       onChange={(e) =>
                         setBranch(e.target.value as Exclude<GateBranch, 'ALL'>)
                       }
-                      className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                      className="min-h-[48px] w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-base text-white focus:border-white focus:outline-none sm:text-sm"
                     >
                       <option value="CS">CS &amp; IT</option>
                       <option value="EC">Electronics (ECE)</option>
@@ -215,7 +215,7 @@ export function StartCounselingPage() {
                     <select
                       value={targetYear}
                       onChange={(e) => setTargetYear(e.target.value as '2027' | '2028')}
-                      className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                      className="min-h-[48px] w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-base text-white focus:border-white focus:outline-none sm:text-sm"
                     >
                       <option value="2027">GATE 2027</option>
                       <option value="2028">GATE 2028</option>
@@ -225,7 +225,7 @@ export function StartCounselingPage() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-black transition-all hover:bg-zinc-200"
+                  className="min-h-[48px] w-full rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-black transition-all hover:bg-zinc-200"
                 >
                   Get Free GATE {branch} Roadmap →
                 </button>
