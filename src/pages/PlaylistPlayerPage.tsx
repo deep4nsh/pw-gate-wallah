@@ -1,0 +1,454 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  FileText,
+  Layers,
+  ListVideo,
+  Play,
+  RefreshCw,
+  User,
+} from 'lucide-react';
+import { GATE_PLAYLISTS } from '../data/gateData';
+import type { VideoItem } from '../types/gate';
+import {
+  fetchPlaylistFromYouTubeAPI,
+  parseChaptersFromDescription,
+  parseTopicFromTitle,
+} from '../utils/youtubeParser';
+import { trackViewContent } from '../lib/metaPixel';
+
+const YT_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY as string | undefined;
+const COMPLETED_STORAGE_KEY = 'pw_gate_completed_videos';
+
+function getCleanSummary(description: string): string {
+  return description
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*\[?\d{1,2}:\d{2}/.test(line))
+    .join(' ')
+    .trim();
+}
+
+export function PlaylistPlayerPage() {
+  const { playlistId } = useParams<{ playlistId?: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const playerTopRef = useRef<HTMLDivElement | null>(null);
+
+  const activePlaylist = useMemo(() => {
+    return GATE_PLAYLISTS.find((p) => p.id === playlistId) ?? GATE_PLAYLISTS[0];
+  }, [playlistId]);
+
+  const [liveVideos, setLiveVideos] = useState<VideoItem[] | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [shouldAutoplay, setShouldAutoplay] = useState(false);
+  const [completedIds, setCompletedIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(COMPLETED_STORAGE_KEY);
+      return saved ? (JSON.parse(saved) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    setLiveVideos(null);
+
+    if (YT_API_KEY && activePlaylist.youtubePlaylistId) {
+      setSyncing(true);
+      fetchPlaylistFromYouTubeAPI(activePlaylist.youtubePlaylistId, YT_API_KEY).then(
+        (items) => {
+          if (cancelled) return;
+          if (items && items.length > 0) {
+            setLiveVideos(items);
+          }
+          setSyncing(false);
+        }
+      );
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activePlaylist.id, activePlaylist.youtubePlaylistId]);
+
+  const videos = liveVideos ?? activePlaylist.videos;
+  const videoParam = searchParams.get('video');
+  const startParam = parseInt(searchParams.get('t') || '0', 10) || 0;
+
+  const activeIndex = useMemo(() => {
+    const idx = videos.findIndex((v) => v.id === videoParam);
+    return idx >= 0 ? idx : 0;
+  }, [videos, videoParam]);
+
+  const activeVideo = videos[activeIndex] ?? videos[0];
+
+  const parsedMeta = useMemo(
+    () => parseTopicFromTitle(activeVideo?.title ?? ''),
+    [activeVideo?.title]
+  );
+
+  const chapters = useMemo(
+    () => parseChaptersFromDescription(activeVideo?.description ?? ''),
+    [activeVideo?.description]
+  );
+
+  const activeChapter = useMemo(() => {
+    if (!chapters.length) return null;
+    let current = chapters[0];
+    for (const ch of chapters) {
+      if (startParam >= ch.seconds) current = ch;
+    }
+    return current;
+  }, [chapters, startParam]);
+
+  const cleanSummary = useMemo(
+    () => getCleanSummary(activeVideo?.description ?? ''),
+    [activeVideo?.description]
+  );
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    trackViewContent({
+      content_name: activeVideo.title,
+      content_category: activePlaylist.branch,
+      content_ids: [activeVideo.youtubeVideoId],
+    });
+  }, [activeVideo, activePlaylist.branch]);
+
+  const selectVideo = (videoId: string, startSeconds = 0) => {
+    setShouldAutoplay(true);
+    const next = new URLSearchParams(searchParams);
+    next.set('video', videoId);
+    if (startSeconds > 0) {
+      next.set('t', String(startSeconds));
+    } else {
+      next.delete('t');
+    }
+    setSearchParams(next);
+    playerTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const toggleCompleted = (videoId: string) => {
+    setCompletedIds((prev) => {
+      const next = prev.includes(videoId)
+        ? prev.filter((id) => id !== videoId)
+        : [...prev, videoId];
+      try {
+        localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const prevVideo = activeIndex > 0 ? videos[activeIndex - 1] : null;
+  const nextVideo = activeIndex < videos.length - 1 ? videos[activeIndex + 1] : null;
+  const completedCount = videos.filter((v) => completedIds.includes(v.id)).length;
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Top Breadcrumb + Playlist Switcher Strip */}
+      <div className="border-b border-zinc-800 bg-zinc-950/80">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-zinc-400 hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to All Playlists &amp; Chapters
+            </Link>
+            <div className="flex items-center gap-3 font-mono-tech text-[11px] text-zinc-400">
+              <span>
+                PROGRESS: {completedCount}/{videos.length} COMPLETED
+              </span>
+              {syncing && (
+                <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                  <RefreshCw className="h-3 w-3 animate-spin" />
+                  Syncing…
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex gap-2 overflow-x-auto pb-1">
+            {GATE_PLAYLISTS.map((pl) => {
+              const isSelected = pl.id === activePlaylist.id;
+              return (
+                <Link
+                  key={pl.id}
+                  to={`/playlists/${pl.id}`}
+                  className={`shrink-0 rounded-lg border px-3.5 py-2 text-xs font-medium transition-all ${
+                    isSelected
+                      ? 'border-white bg-white text-black'
+                      : 'border-zinc-800 bg-black text-zinc-400 hover:border-zinc-600 hover:text-white'
+                  }`}
+                >
+                  <span className="mr-1.5 font-mono-tech font-bold">[{pl.branch}]</span>
+                  {pl.subject}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Player + Playlist Sidebar */}
+      <div ref={playerTopRef} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* LEFT: YouTube Video Player + Parsed Chapters */}
+          <div className="lg:col-span-8">
+            <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+              {/* Now Playing Banner */}
+              {activeVideo && (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-black px-4 py-2.5 font-mono-tech text-[11px]">
+                  <div className="flex items-center gap-2 text-zinc-300">
+                    <span className="h-2 w-2 rounded-full bg-white" />
+                    <span>
+                      LECTURE {activeIndex + 1} OF {videos.length}
+                      {activeChapter ? ` · CHAPTER: ${activeChapter.title}` : ''}
+                    </span>
+                  </div>
+                  {startParam > 0 && (
+                    <span className="rounded bg-zinc-900 px-2 py-0.5 text-zinc-300">
+                      Started at {activeChapter?.timeLabel ?? `${startParam}s`}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <div className="aspect-video w-full bg-black">
+                {activeVideo && (
+                  <iframe
+                    key={`${activeVideo.youtubeVideoId}-${startParam}-${shouldAutoplay}`}
+                    className="h-full w-full"
+                    src={`https://www.youtube.com/embed/${activeVideo.youtubeVideoId}?start=${startParam}&autoplay=${
+                      shouldAutoplay ? 1 : 0
+                    }&rel=0&modestbranding=1`}
+                    title={activeVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                )}
+              </div>
+
+              {/* Prev / Next + Mark Complete Bar */}
+              {activeVideo && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-black/80 px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={!prevVideo}
+                      onClick={() => prevVideo && selectVideo(prevVideo.id, 0)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                      Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!nextVideo}
+                      onClick={() => nextVideo && selectVideo(nextVideo.id, 0)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Next Lecture
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleCompleted(activeVideo.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
+                      completedIds.includes(activeVideo.id)
+                        ? 'border-white bg-white text-black'
+                        : 'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-white'
+                    }`}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {completedIds.includes(activeVideo.id)
+                      ? 'Completed'
+                      : 'Mark Lecture Complete'}
+                  </button>
+                </div>
+              )}
+
+              {/* Active Video Info & Chapters */}
+              {activeVideo && (
+                <div className="border-t border-zinc-800 p-6">
+                  <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
+                    <span className="rounded bg-white px-2 py-0.5 font-bold text-black">
+                      {activePlaylist.branch}
+                    </span>
+                    {parsedMeta.lectureCode && (
+                      <span className="rounded border border-zinc-700 px-2 py-0.5 text-zinc-300">
+                        {parsedMeta.lectureCode}
+                      </span>
+                    )}
+                    <span className="text-zinc-400">{activePlaylist.channelName}</span>
+                  </div>
+
+                  <h1 className="mt-3 font-display text-2xl font-bold text-white">
+                    {activeVideo.title}
+                  </h1>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-5 text-xs text-zinc-400">
+                    <span className="flex items-center gap-1.5">
+                      <User className="h-3.5 w-3.5" />
+                      {activeVideo.instructor}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5" />
+                      {activeVideo.duration}
+                    </span>
+                    <span>{activeVideo.views}</span>
+                  </div>
+
+                  {cleanSummary && (
+                    <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-zinc-800/80 bg-black/50 p-3.5 text-xs leading-relaxed text-zinc-300">
+                      <FileText className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
+                      <p>{cleanSummary}</p>
+                    </div>
+                  )}
+
+                  {/* Extracted Chapters */}
+                  <div className="mt-5 rounded-xl border border-zinc-800 bg-black p-4">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-white uppercase">
+                        <Layers className="h-4 w-4" />
+                        Chapters in This Lecture ({chapters.length})
+                      </div>
+                      <span className="font-mono-tech text-[11px] text-zinc-500">
+                        Tap any chapter to jump to that timestamp
+                      </span>
+                    </div>
+
+                    {chapters.length > 0 ? (
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {chapters.map((ch) => {
+                          const isCurrent = activeChapter?.timeLabel === ch.timeLabel;
+                          return (
+                            <button
+                              key={`${ch.timeLabel}-${ch.title}`}
+                              type="button"
+                              onClick={() => selectVideo(activeVideo.id, ch.seconds)}
+                              className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-xs transition-all ${
+                                isCurrent
+                                  ? 'border-white bg-zinc-900 text-white'
+                                  : 'border-zinc-800/80 bg-zinc-950 text-zinc-300 hover:border-zinc-600 hover:text-white'
+                              }`}
+                            >
+                              <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 font-mono-tech text-[11px] text-white">
+                                {ch.timeLabel}
+                              </span>
+                              <span className="line-clamp-2">{ch.title}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-zinc-500">
+                        No timestamps found in this video description.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT: Playlist Video Queue + Lead CTA */}
+          <aside className="lg:col-span-4">
+            <div className="sticky top-20 rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
+              <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div className="flex items-center gap-2">
+                  <ListVideo className="h-4 w-4 text-white" />
+                  <h2 className="font-display text-base font-bold text-white">
+                    Playlist Videos ({videos.length})
+                  </h2>
+                </div>
+                <span className="font-mono-tech text-[11px] text-zinc-400">
+                  {activePlaylist.totalHours}
+                </span>
+              </div>
+
+              <div className="max-h-[520px] space-y-2.5 overflow-y-auto pr-1">
+                {videos.map((video, index) => {
+                  const isActive = video.id === activeVideo?.id;
+                  const isDone = completedIds.includes(video.id);
+                  const meta = parseTopicFromTitle(video.title);
+                  const chCount = parseChaptersFromDescription(video.description).length;
+
+                  return (
+                    <button
+                      key={video.id}
+                      type="button"
+                      onClick={() => selectVideo(video.id, 0)}
+                      className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
+                        isActive
+                          ? 'border-white bg-zinc-900'
+                          : 'border-zinc-800/80 bg-black hover:border-zinc-600'
+                      }`}
+                    >
+                      <div
+                        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono-tech text-xs font-bold ${
+                          isActive
+                            ? 'bg-white text-black'
+                            : isDone
+                            ? 'border border-zinc-600 bg-zinc-900 text-white'
+                            : 'bg-zinc-900 text-zinc-400'
+                        }`}
+                      >
+                        {isActive ? (
+                          <Play className="h-3.5 w-3.5 fill-black" />
+                        ) : isDone ? (
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                        ) : (
+                          index + 1
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="line-clamp-2 text-sm font-medium text-white">
+                          {meta.topic}
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-2 font-mono-tech text-[11px] text-zinc-500">
+                          <span>{video.duration}</span>
+                          <span>•</span>
+                          <span>{chCount} chapters</span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Meta Ads Conversion Card */}
+              <div className="mt-6 rounded-xl border border-zinc-800 bg-black p-4">
+                <div className="font-mono-tech text-[11px] text-zinc-400 uppercase">
+                  PW GATE MENTORSHIP
+                </div>
+                <p className="mt-1 text-sm font-semibold text-white">
+                  Need a daily {activePlaylist.branch} study schedule &amp; PYQ sheet?
+                </p>
+                <Link
+                  to="/start"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-black hover:bg-zinc-200"
+                >
+                  Get Free GATE Roadmap
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}

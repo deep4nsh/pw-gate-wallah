@@ -1,0 +1,73 @@
+export type GateBranch = 'ALL' | 'CS' | 'EC' | 'EE' | 'ME' | 'DA';
+
+export interface ParsedChapter {
+  timeLabel: string;
+  seconds: number;
+  title: string;
+}
+
+export interface ParsedTitleMeta {
+  lectureCode?: string;
+  subject?: string;
+  topic: string;
+  series?: string;
+}
+
+export interface VideoItem {
+  id: string;
+  youtubeVideoId: string;
+  title: string;
+  description: string;
+  duration: string;
+  instructor: string;
+  views: string;
+  publishedAt: string;
+  /** Optional override; otherwise auto-parsed from description */
+  chapters?: ParsedChapter[];
+}
+
+export interface Playlist {
+  id: string;
+  youtubePlaylistId: string;
+  branch: Exclude<GateBranch, 'ALL'>;
+  subject: string;
+  title: string;
+  tagline: string;
+  channelName: string;
+  instructor: string;
+  totalHours: string;
+  level: 'Foundation' | 'Crash Course' | 'PYQ Series' | 'One Shot';
+  videos: VideoItem[];
+}
+
+export interface RankerResult {
+  id: string;
+  name: string;
+  air: number;
+  branch: Exclude<GateBranch, 'ALL'>;
+  year: '2026' | '2025' | '2024';
+  score: number;
+  marks: string;
+  college: string;
+  batchOrPlaylist: string;
+  quote: string;
+}
+
+export interface AppreciationStory {
+  id: string;
+  studentName: string;
+  credential: string;
+  branch: Exclude<GateBranch, 'ALL'>;
+  playlistUsed: string;
+  message: string;
+  highlight: string;
+}
+
+export interface UtmParams {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  utm_term?: string;
+  fbclid?: string;
+}

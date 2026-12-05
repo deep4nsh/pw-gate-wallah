@@ -1,0 +1,239 @@
+import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Clock, Play, Sparkles } from 'lucide-react';
+import { trackLead } from '../lib/metaPixel';
+import type { GateBranch } from '../types/gate';
+
+export function sanitizeIndianPhone(raw: string): string {
+  // Remove leading "+91" explicitly if present (even before full 10 digits are typed/pasted)
+  const withoutPlus91 = raw.trim().startsWith('+91') ? raw.trim().slice(3) : raw;
+  // Keep digits only
+  let digits = withoutPlus91.replace(/\D/g, '');
+  // Strip any leading zeros
+  digits = digits.replace(/^0+/, '');
+  // If browser autofill/paste included "91" country code (e.g. 919876543210), strip it
+  if (digits.length > 10 && digits.startsWith('91')) {
+    digits = digits.slice(2).replace(/^0+/, '');
+  }
+  return digits.slice(0, 10);
+}
+
+export function StartCounselingPage() {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [branch, setBranch] = useState<Exclude<GateBranch, 'ALL'>>('CS');
+  const [targetYear, setTargetYear] = useState<'2027' | '2028'>('2027');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handlePhoneChange = (value: string) => {
+    const cleaned = sanitizeIndianPhone(value);
+    setPhone(cleaned);
+    if (phoneError && cleaned.length === 10) {
+      setPhoneError('');
+    }
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    if (phone.length !== 10) {
+      setPhoneError('Please enter a valid 10-digit mobile number (without 0 or +91).');
+      return;
+    }
+
+    trackLead({
+      content_name: `GATE ${branch} Free Counseling`,
+      branch,
+      targetYear,
+    });
+
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-black bg-engineering-grid text-white">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
+        {/* Left: Value Prop */}
+        <div className="lg:col-span-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3.5 py-1.5 font-mono-tech text-xs text-zinc-300">
+            <Sparkles className="h-3.5 w-3.5 text-white" />
+            PW GATE WALLAH · ADMISSION &amp; ROADMAP DESK
+          </div>
+
+          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Get Your Personalized GATE {targetYear} Roadmap.
+          </h1>
+
+          <p className="mt-4 text-base leading-relaxed text-zinc-400">
+            Whether you&apos;re starting from our free YouTube playlists or aiming for a
+            structured Parakram / Shreshth batch, get a 1-on-1 branch-specific strategy plan
+            from PW GATE mentors.
+          </p>
+
+          <ul className="mt-8 space-y-4">
+            {[
+              'Branch-wise YouTube playlist sequence & chapter checklist',
+              'Subject weightage & safe-score target for IITs and PSUs',
+              'PYQ & Mock Test schedule tailored to college or working hours',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm text-zinc-300">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-white" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* What Happens Next Box */}
+          <div className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-950/90 p-5">
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-white uppercase">
+              <Clock className="h-4 w-4" />
+              What Happens Next
+            </div>
+            <div className="mt-3 space-y-2.5 text-xs text-zinc-400">
+              <p>
+                <span className="font-mono-tech text-white">1. INSTANT</span> — Get direct links
+                to your stream&apos;s free GATE Wallah YouTube playlists.
+              </p>
+              <p>
+                <span className="font-mono-tech text-white">2. WITHIN 24 HRS</span> — A PW GATE
+                academic mentor calls you to map your subject order &amp; daily hours.
+              </p>
+              <p>
+                <span className="font-mono-tech text-white">3. ZERO PRESSURE</span> — Free
+                guidance whether you study via YouTube or join a batch.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Lead Form */}
+        <div className="lg:col-span-6">
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8">
+            {submitted ? (
+              <div className="py-8 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-black">
+                  <CheckCircle2 className="h-7 w-7" />
+                </div>
+                <h2 className="mt-5 font-display text-2xl font-bold text-white">
+                  Roadmap Request Confirmed
+                </h2>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Thank you, <span className="text-white font-medium">{name}</span>. Our GATE{' '}
+                  {branch} counseling team will reach out on{' '}
+                  <span className="text-white font-mono-tech">{phone}</span>.
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-3">
+                  <Link
+                    to="/playlists"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-zinc-200"
+                  >
+                    <Play className="h-4 w-4 fill-black" />
+                    Start Watching {branch} Playlists
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="rounded-xl border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-300 hover:border-white hover:text-white"
+                  >
+                    Submit Another
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <h2 className="font-display text-2xl font-bold text-white">
+                    Book Free GATE Counseling
+                  </h2>
+                  <p className="mt-1 text-xs text-zinc-400">
+                    Takes 20 seconds. Zero spam.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block font-mono-tech text-xs text-zinc-400 uppercase">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Aarav Kulkarni"
+                    className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block font-mono-tech text-xs text-zinc-400 uppercase">
+                    WhatsApp / Phone Number (10 Digits)
+                  </label>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    pattern="[1-9][0-9]{9}"
+                    required
+                    value={phone}
+                    onChange={(e) => handlePhoneChange(e.target.value)}
+                    placeholder="9876543210"
+                    className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 font-mono-tech text-sm text-white placeholder-zinc-600 focus:border-white focus:outline-none"
+                  />
+                  <div className="mt-1.5 flex items-center justify-between text-[11px]">
+                    <span className={phoneError ? 'text-red-400' : 'text-zinc-500'}>
+                      {phoneError || 'Enter 10 digits only (no leading 0 or +91).'}
+                    </span>
+                    <span className="font-mono-tech text-zinc-500">{phone.length}/10</span>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block font-mono-tech text-xs text-zinc-400 uppercase">
+                      Target GATE Stream
+                    </label>
+                    <select
+                      value={branch}
+                      onChange={(e) =>
+                        setBranch(e.target.value as Exclude<GateBranch, 'ALL'>)
+                      }
+                      className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                    >
+                      <option value="CS">CS &amp; IT</option>
+                      <option value="EC">Electronics (ECE)</option>
+                      <option value="EE">Electrical (EE)</option>
+                      <option value="ME">Mechanical (ME)</option>
+                      <option value="DA">Data Science &amp; AI (DA)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block font-mono-tech text-xs text-zinc-400 uppercase">
+                      Target Exam Year
+                    </label>
+                    <select
+                      value={targetYear}
+                      onChange={(e) => setTargetYear(e.target.value as '2027' | '2028')}
+                      className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                    >
+                      <option value="2027">GATE 2027</option>
+                      <option value="2028">GATE 2028</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-black transition-all hover:bg-zinc-200"
+                >
+                  Get Free GATE {branch} Roadmap →
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

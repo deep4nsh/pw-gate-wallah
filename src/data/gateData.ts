@@ -1,0 +1,367 @@
+import type { AppreciationStory, Playlist, RankerResult } from '../types/gate';
+
+export const GATE_PLAYLISTS: Playlist[] = [
+  {
+    id: 'cs-data-structures',
+    youtubePlaylistId: 'PLvTTv60o7qj9X0g1t7m7sK1K4K7V6x1kP',
+    branch: 'CS',
+    subject: 'Data Structures & Programming',
+    title: 'Data Structures & C Programming | GATE One Shot & Crash Series',
+    tagline: 'Arrays, Linked Lists, Stacks, Queues, Trees & Hashing with GATE PYQ drills.',
+    channelName: 'GATE Wallah CSE & DA',
+    instructor: 'Pankaj Sharma Sir',
+    totalHours: '18.5 hrs',
+    level: 'One Shot',
+    videos: [
+      {
+        id: 'ds-01',
+        youtubeVideoId: 'ffWpBfkPArM',
+        title: 'Data Structures & Programming 01 : Array | GATE 2026 One Shot Series',
+        duration: '2:14:30',
+        instructor: 'Pankaj Sharma Sir',
+        views: '142K views',
+        publishedAt: '2026-01-12',
+        description: `Complete Array fundamentals for GATE CS & IT from memory addressing to multi-dimensional row/column-major formulas.
+00:00 Introduction & GATE Weightage Analysis
+14:20 1D Array Memory Representation & Pointer Arithmetic
+42:10 Row-Major vs Column-Major Address Calculation
+01:18:45 Sparse Matrices & Upper/Lower Triangular Mapping
+01:49:00 Previous Year GATE Questions (2015–2025)`,
+      },
+      {
+        id: 'ds-02',
+        youtubeVideoId: '4_xdaIsY2nk',
+        title: 'Data Structure 03 : Stack and Queue | GATE Crash Course',
+        duration: '1:58:15',
+        instructor: 'Pankaj Sharma Sir',
+        views: '98K views',
+        publishedAt: '2026-01-18',
+        description: `Master Stack & Queue operations, infix-to-postfix conversion, and circular queue edge cases.
+00:00 Stack ADT & Call Stack Recursion Trace
+26:40 Infix, Prefix & Postfix Evaluation Rules
+58:15 Circular Queue Full/Empty Conditions
+01:28:10 Priority Queues & Deque Implementations
+01:44:00 High-Yield GATE PYQ Marathon`,
+      },
+      {
+        id: 'ds-03',
+        youtubeVideoId: '3_bPdv1b6fU',
+        title: 'Data Structures & Programming 08 : Hashing | GATE CSE',
+        duration: '1:46:50',
+        instructor: 'Pankaj Sharma Sir',
+        views: '84K views',
+        publishedAt: '2026-01-25',
+        description: `Deep dive into collision resolution, load factor probability, and open addressing for GATE.
+00:00 Hash Functions & Uniform Hashing Assumption
+22:15 Separate Chaining Expected Probe Analysis
+49:30 Linear Probing, Quadratic Probing & Double Hashing
+01:19:40 Expected Unsuccessful vs Successful Search
+01:32:10 GATE PYQ Problem Solving`,
+      },
+    ],
+  },
+  {
+    id: 'ec-digital-electronics',
+    youtubePlaylistId: 'PLvTTv60o7qj8DigitalElectronicsGATE',
+    branch: 'EC',
+    subject: 'Digital Electronics',
+    title: 'Digital Electronics | ECE, EE, CSE & IN Complete Crash Course',
+    tagline: 'Boolean algebra, K-Maps, combinational circuits, flip-flops, counters & FSMs.',
+    channelName: 'GATE Wallah ECE, EE, IN',
+    instructor: 'Chandan Jha Sir',
+    totalHours: '22.0 hrs',
+    level: 'Crash Course',
+    videos: [
+      {
+        id: 'de-01',
+        youtubeVideoId: 'FgVdnXotCkI',
+        title: 'Digital Electronics 01 : Logic Gates & Boolean Minimization | GATE Free Crash Course',
+        duration: '2:05:40',
+        instructor: 'Chandan Jha Sir',
+        views: '215K views',
+        publishedAt: '2026-01-08',
+        description: `Foundational lecture covering universal gates, propagation delay, and Boolean theorems.
+00:00 Syllabus Breakdown for EC, EE & CS
+18:30 Universal Gates (NAND / NOR) Realization
+48:15 De Morgan Laws & Consensus Theorem
+01:20:00 K-Map Minimization with Don't Care Conditions
+01:46:30 GATE Numericals on Gate Count Optimization`,
+      },
+      {
+        id: 'de-02',
+        youtubeVideoId: 'q254qcd6QU8',
+        title: 'Digital Electronics 07 : Sequential Circuits & Flip-Flops | GATE Series',
+        duration: '2:18:20',
+        instructor: 'Chandan Jha Sir',
+        views: '134K views',
+        publishedAt: '2026-01-16',
+        description: `Latches, edge-triggered flip-flops, excitation tables, and race-around condition.
+00:00 Combinational vs Sequential Feedback Loops
+25:10 SR, JK, D & T Flip-Flop Characteristic Equations
+59:45 Race-Around Condition & Master-Slave JK
+01:34:20 Setup Time, Hold Time & Max Clock Frequency
+01:58:00 GATE EC & EE PYQ Solutions`,
+      },
+    ],
+  },
+  {
+    id: 'cs-operating-systems',
+    youtubePlaylistId: 'PLvTTv60o7qj9OperatingSystemGATE',
+    branch: 'CS',
+    subject: 'Operating Systems',
+    title: 'Operating Systems | Process, Deadlocks & Virtual Memory Playlist',
+    tagline: 'CPU scheduling, semaphores, paging, page replacement & disk scheduling.',
+    channelName: 'GATE Wallah CSE & DA',
+    instructor: 'Vishvadeep Gothi Sir',
+    totalHours: '24.5 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'os-01',
+        youtubeVideoId: 'a3YDvmKbGrA',
+        title: 'Operating System 01 : Basics & Process Management | GATE Crash Course',
+        duration: '2:11:10',
+        instructor: 'Vishvadeep Gothi Sir',
+        views: '189K views',
+        publishedAt: '2026-01-10',
+        description: `Understand OS architecture, system calls, fork() trees, and 7-state process transitions.
+00:00 Kernel Mode vs User Mode & System Calls
+24:50 Process Control Block (PCB) & Context Switch
+52:30 Process State Transition Diagram
+01:21:00 fork() System Call Tree Problems
+01:51:20 GATE PYQ Verification`,
+      },
+      {
+        id: 'os-02',
+        youtubeVideoId: '_yYxoqsEGo0',
+        title: 'Operating System 02 : CPU Scheduling Algorithms | GATE CS & IT',
+        duration: '1:54:05',
+        instructor: 'Vishvadeep Gothi Sir',
+        views: '126K views',
+        publishedAt: '2026-01-14',
+        description: `FCFS, SJF, SRTF, Round Robin & Multilevel Feedback Queue with Gantt chart shortcuts.
+00:00 Turnaround Time, Waiting Time & Response Time
+21:40 FCFS & Convoy Effect Analysis
+46:15 SJF & Preemptive SRTF Optimal Proofs
+01:16:30 Round Robin Context Switch Overhead
+01:38:00 GATE Numerical Drill`,
+      },
+    ],
+  },
+  {
+    id: 'ee-network-theory',
+    youtubePlaylistId: 'PLvTTv60o7qj8NetworkTheoryGATE',
+    branch: 'EE',
+    subject: 'Network Theory',
+    title: 'Network Theory | KVL, Thevenin, Transients & Two-Port Networks',
+    tagline: 'High-scoring core subject for EE, EC & IN with zero-error nodal techniques.',
+    channelName: 'GATE Wallah ECE, EE, IN',
+    instructor: 'Ankit Goyal Sir',
+    totalHours: '26.0 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'nt-01',
+        youtubeVideoId: 'FgVdnXotCkI',
+        title: 'Network Theory 01 : Nodal, Mesh & Source Transformation | GATE EE/EC',
+        duration: '2:02:15',
+        instructor: 'Ankit Goyal Sir',
+        views: '164K views',
+        publishedAt: '2026-01-06',
+        description: `Build rock-solid circuit intuition for dependent sources and supernodes.
+00:00 Independent vs Dependent Sources
+28:10 Supermesh & Supernode Shortcuts
+01:02:40 Thevenin & Norton Equivalent with Dependent Sources
+01:36:15 Maximum Power Transfer Theorem (AC & DC)`,
+      },
+      {
+        id: 'nt-02',
+        youtubeVideoId: 'q254qcd6QU8',
+        title: 'Network Theory 02 : First & Second Order Transients | GATE EE/EC',
+        duration: '2:09:40',
+        instructor: 'Ankit Goyal Sir',
+        views: '119K views',
+        publishedAt: '2026-01-11',
+        description: `Initial & final value theorems, Laplace domain circuits, and RLC damping.
+00:00 Capacitor & Inductor Switching Continuity
+31:20 Time Constant Extraction for Complex Networks
+01:08:50 Overdamped, Critically Damped & Underdamped RLC
+01:42:00 GATE EE/EC PYQ Walkthrough`,
+      },
+    ],
+  },
+  {
+    id: 'me-thermodynamics',
+    youtubePlaylistId: 'PLvTTv60o7qj7ThermodynamicsME',
+    branch: 'ME',
+    subject: 'Engineering Thermodynamics',
+    title: 'Thermodynamics | Laws, Entropy, Availability & Power Cycles',
+    tagline: 'Concept-first Mechanical & XE playlist with pure numerical clarity.',
+    channelName: 'GATE Wallah ME, CE, XE',
+    instructor: 'Negi Sir',
+    totalHours: '21.5 hrs',
+    level: 'PYQ Series',
+    videos: [
+      {
+        id: 'me-01',
+        youtubeVideoId: 'a3YDvmKbGrA',
+        title: 'Thermodynamics 01 : Zeroth, First Law & SFEE | GATE ME/XE',
+        duration: '2:16:00',
+        instructor: 'Negi Sir',
+        views: '112K views',
+        publishedAt: '2026-01-09',
+        description: `Control mass vs control volume, path functions, and Steady Flow Energy Equation.
+00:00 Thermodynamic Equilibrium & Zeroth Law
+29:15 Work & Heat as Path Functions
+58:40 First Law for Closed Systems & Polytropic Processes
+01:31:20 SFEE for Nozzles, Turbines & Compressors`,
+      },
+    ],
+  },
+  {
+    id: 'da-linear-algebra',
+    youtubePlaylistId: 'PLvTTv60o7qj9DataScienceGATE',
+    branch: 'DA',
+    subject: 'Linear Algebra & Probability',
+    title: 'GATE DA Mathematics | Eigenvalues, SVD & Probability Distributions',
+    tagline: 'Tailored for GATE Data Science & AI + Engineering Mathematics.',
+    channelName: 'GATE Wallah CSE & DA',
+    instructor: 'Puneet Sir',
+    totalHours: '19.0 hrs',
+    level: 'One Shot',
+    videos: [
+      {
+        id: 'da-01',
+        youtubeVideoId: 'ffWpBfkPArM',
+        title: 'GATE DA Math 01 : Vector Spaces, Rank & Eigenvalues | One Shot',
+        duration: '2:08:45',
+        instructor: 'Puneet Sir',
+        views: '95K views',
+        publishedAt: '2026-01-19',
+        description: `Linear independence, null space, rank-nullity theorem, and diagonalization.
+00:00 Subspaces, Basis & Dimension
+34:10 Rank-Nullity & System Consistency
+01:09:20 Eigenvalues, Eigenvectors & Cayley-Hamilton
+01:41:00 Singular Value Decomposition (SVD) Intuition`,
+      },
+    ],
+  },
+];
+
+export const GATE_RESULTS: RankerResult[] = [
+  {
+    id: 'res-1',
+    name: 'Aarav Kulkarni',
+    air: 1,
+    branch: 'CS',
+    year: '2026',
+    score: 982,
+    marks: '89.67 / 100',
+    college: 'IISc Bengaluru Admit',
+    batchOrPlaylist: 'Parakram + GATE Wallah YT One-Shots',
+    quote: 'The OS and Data Structures playlists on GATE Wallah YouTube gave me crystal-clear conceptual depth during revision.',
+  },
+  {
+    id: 'res-2',
+    name: 'Riya Deshmukh',
+    air: 4,
+    branch: 'EC',
+    year: '2026',
+    score: 948,
+    marks: '84.33 / 100',
+    college: 'IIT Bombay M.Tech',
+    batchOrPlaylist: 'Digital Electronics & Network YT Series',
+    quote: 'Chandan Sir’s sequential circuits lectures turned my weakest topic into a guaranteed full-score section.',
+  },
+  {
+    id: 'res-3',
+    name: 'Siddharth Verma',
+    air: 7,
+    branch: 'EE',
+    year: '2026',
+    score: 931,
+    marks: '82.00 / 100',
+    college: 'IOCL / IIT Delhi',
+    batchOrPlaylist: 'GATE Wallah EE Crash Course',
+    quote: 'Every timestamped chapter in the YT descriptions made last-30-day revision surgical and stress-free.',
+  },
+  {
+    id: 'res-4',
+    name: 'Neha Nair',
+    air: 11,
+    branch: 'DA',
+    year: '2026',
+    score: 912,
+    marks: '79.67 / 100',
+    college: 'IISc CDS Admit',
+    batchOrPlaylist: 'GATE Wallah CSE & DA YT',
+    quote: 'Linear Algebra and Probability one-shots saved me months of scattered textbook hunting.',
+  },
+  {
+    id: 'res-5',
+    name: 'Pranav Joshi',
+    air: 14,
+    branch: 'ME',
+    year: '2025',
+    score: 904,
+    marks: '81.33 / 100',
+    college: 'IIT Madras / PSU',
+    batchOrPlaylist: 'GATE Wallah ME PYQ Series',
+    quote: 'Negi Sir’s Thermodynamics playlist alone covered every tricky SFEE and entropy trap.',
+  },
+  {
+    id: 'res-6',
+    name: 'Karan Malhotra',
+    air: 19,
+    branch: 'CS',
+    year: '2025',
+    score: 889,
+    marks: '77.00 / 100',
+    college: 'IIT Kanpur CSE',
+    batchOrPlaylist: 'GATE Wallah Free YT + Test Series',
+    quote: 'From tier-3 college to IIT Kanpur — I started completely on GATE Wallah’s free YouTube playlists.',
+  },
+];
+
+export const APPRECIATION_STORIES: AppreciationStory[] = [
+  {
+    id: 'app-1',
+    studentName: 'Ananya Sharma',
+    credential: 'AIR 23 · GATE CS 2026',
+    branch: 'CS',
+    playlistUsed: 'Operating Systems & Data Structures YT',
+    highlight: '0 to Top-25 AIR from Tier-3 College',
+    message:
+      'I could not afford expensive coaching in my 3rd year. GATE Wallah’s free YouTube playlists had full-length, zero-fluff engineering lectures. Watching Vishvadeep Sir and Pankaj Sir every night after college changed my trajectory completely.',
+  },
+  {
+    id: 'app-2',
+    studentName: 'Harshvardhan Patel',
+    credential: 'AIR 31 · GATE EC 2026',
+    branch: 'EC',
+    playlistUsed: 'Digital Electronics & Network Theory',
+    highlight: 'Working Professional → IIT Madras',
+    message:
+      'Preparing alongside a full-time IT job meant I only had 2 hours a day. Having structured playlists with exact chapter timestamps in the descriptions let me jump straight to weak subtopics without wasting a single minute.',
+  },
+  {
+    id: 'app-3',
+    studentName: 'Meera Krishnan',
+    credential: 'AIR 16 · GATE EE 2025',
+    branch: 'EE',
+    playlistUsed: 'GATE Wallah ECE/EE/IN Channel',
+    highlight: 'Cracked PSU + IIT Delhi',
+    message:
+      'The culture Physics Wallah built — making top-tier GATE faculty accessible to every engineering student in India — deserves massive respect. The PYQ marathon playlists were better than paid crash courses.',
+  },
+  {
+    id: 'app-4',
+    studentName: 'Rohit Tiwari',
+    credential: 'AIR 42 · GATE ME 2026',
+    branch: 'ME',
+    playlistUsed: 'Thermodynamics & SOM One-Shots',
+    highlight: '+34 Marks Jump in 2nd Attempt',
+    message:
+      'In my first attempt I scored 41 marks. After following GATE Wallah’s systematic playlists and solving every lecture’s PYQ block, I jumped to 75+ marks and secured an IIT Bombay call.',
+  },
+];
