@@ -1,4 +1,9 @@
-import type { AppreciationStory, Playlist, RankerResult } from '../types/gate';
+import type {
+  AppreciationStory,
+  OfficialResultVideo,
+  Playlist,
+  RankerResult,
+} from '../types/gate';
 
 export const GATE_PLAYLISTS: Playlist[] = [
   {
@@ -363,5 +368,118 @@ export const APPRECIATION_STORIES: AppreciationStory[] = [
     highlight: '+34 Marks Jump in 2nd Attempt',
     message:
       'In my first attempt I scored 41 marks. After following GATE Wallah’s systematic playlists and solving every lecture’s PYQ block, I jumped to 75+ marks and secured an IIT Bombay call.',
+  },
+];
+
+export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
+  {
+    id: 'vid-res-1',
+    youtubeVideoId: 'HemAKIaQABE',
+    title: 'GATE 2026 Result Celebration With GATE WALLAH',
+    branch: 'ALL',
+    year: '2026',
+    category: 'Celebration',
+    channelName: 'GATE Wallah',
+    description:
+      'Official GATE 2026 result celebration featuring live ranker reactions, faculty moments, and All India Rankers from Physics Wallah.',
+  },
+  {
+    id: 'vid-res-2',
+    youtubeVideoId: 'kxTVEcUevYI',
+    title: 'GATE 2026 Result Felicitation Ceremony | Engineers Ka Mahotsav',
+    branch: 'ALL',
+    year: '2026',
+    category: 'Celebration',
+    channelName: 'GATE Wallah',
+    description:
+      'Grand felicitation ceremony honoring GATE 2026 All India Rankers and top achievers across CS, EC, EE, ME & DA.',
+  },
+  {
+    id: 'vid-res-3',
+    youtubeVideoId: 'uL4girSQ-fU',
+    title: 'GATE 2026 AIR 18 CSE | Sachin Chaudhary | Cracked GATE 2026 With Job',
+    branch: 'CS',
+    year: '2026',
+    category: 'Topper Story',
+    channelName: 'GATE Wallah CSE & DA',
+    description:
+      'Sachin Chaudhary (AIR 18, GATE CSE 2026) breaks down how he balanced a full-time job with GATE Wallah preparation.',
+  },
+  {
+    id: 'vid-res-4',
+    youtubeVideoId: 'Y2L3ZIpmNNA',
+    title: 'GATE 2026 AIR 43 & AIR 54 CSE | 3rd Year B.Tech Strategy & Tips',
+    branch: 'CS',
+    year: '2026',
+    category: 'Topper Story',
+    channelName: 'GATE Wallah CSE & DA',
+    description:
+      'Musanalli Bugude Manoj Kumar (AIR 43) & Akaasapu Tilak Devi Prasanth (AIR 54) share how they cracked GATE CSE in 3rd year.',
+  },
+  {
+    id: 'vid-res-5',
+    youtubeVideoId: 'Gb1ntZOR7Z4',
+    title: 'GATE 2025 Result | Sawarnva Biswas AIR 01 | ECE | Parakram Batch',
+    branch: 'EC',
+    year: '2025',
+    category: 'AIR 1 Interview',
+    channelName: 'GATE Wallah ECE, EE, IN',
+    description:
+      'Official AIR 1 ECE topper interview with Sawarnva Biswas covering subject sequence, revision, and test-series strategy.',
+  },
+  {
+    id: 'vid-res-6',
+    youtubeVideoId: 'HBcAIJbNImc',
+    title: 'GATE 2025 Topper Kailash Goyal | AIR 1 (IN) & AIR 2 (EE) Success Story',
+    branch: 'EE',
+    year: '2025',
+    category: 'AIR 1 Interview',
+    channelName: 'GATE Wallah ECE, EE, IN',
+    description:
+      'Kailash Goyal shares his journey to securing AIR 1 in Instrumentation and AIR 2 in Electrical Engineering with GATE Wallah.',
+  },
+  {
+    id: 'vid-res-7',
+    youtubeVideoId: 'RZNlAoA_Auw',
+    title: 'GATE 2026 AIR 51 ME | Rachit Katewa | Cracked GATE With Job',
+    branch: 'ME',
+    year: '2026',
+    category: 'Topper Story',
+    channelName: 'GATE Wallah ME, CE, XE',
+    description:
+      'Rachit Katewa (AIR 51, GATE Mechanical 2026) discusses time management, PYQs, and revision alongside a full-time job.',
+  },
+  {
+    id: 'vid-res-8',
+    youtubeVideoId: 'SvkAN3TMG-Q',
+    title: 'GATE 2025 Result | Chirag Agrawal AIR 33 | CSE | Shreshth Batch',
+    branch: 'CS',
+    year: '2025',
+    category: 'Topper Story',
+    channelName: 'GATE Wallah CSE & DA',
+    description:
+      'Chirag Agrawal (AIR 33, CSE) shares his study plan, short notes, and mock test analysis with GATE Wallah.',
+  },
+  {
+    id: 'vid-res-9',
+    youtubeVideoId: '_epAvbd8hFw',
+    title: 'GATE AIR 1 Celebration with GATE Wallah | GATE 2025 Rankers',
+    branch: 'ALL',
+    year: '2025',
+    category: 'Celebration',
+    channelName: 'GATE Wallah',
+    description:
+      'Official GATE 2025 AIR 1 celebration and candid conversations with Physics Wallah GATE Wallah rankers.',
+  },
+  {
+    id: 'vid-res-10',
+    youtubeVideoId: '3ksD6I45P0g',
+    title: 'GATE 2025 Result | Toppers Award Ceremony | GATE Wallah',
+    branch: 'ALL',
+    year: '2025',
+    category: 'Celebration',
+    channelName: 'GATE Wallah',
+    description:
+      'Highlights from the official GATE Wallah Toppers Award Ceremony honoring All India Rankers and mentors.',
   },
 ];

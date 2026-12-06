@@ -1,8 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Award, Quote, Trophy } from 'lucide-react';
-import { APPRECIATION_STORIES, GATE_RESULTS } from '../data/gateData';
+import { ArrowUpRight, Award, Play, Quote, Trophy, Youtube } from 'lucide-react';
+import {
+  APPRECIATION_STORIES,
+  GATE_RESULTS,
+  OFFICIAL_RESULT_VIDEOS,
+} from '../data/gateData';
 import type { GateBranch } from '../types/gate';
 import { AnimatedCounter, SectionHeader } from '../components/EngineeringGraphics';
 
@@ -10,6 +14,32 @@ const BRANCH_FILTERS: GateBranch[] = ['ALL', 'CS', 'EC', 'EE', 'ME', 'DA'];
 
 export function ResultsPage() {
   const [branch, setBranch] = useState<GateBranch>('ALL');
+  const [selectedVideoId, setSelectedVideoId] = useState<string>(
+    OFFICIAL_RESULT_VIDEOS[0].id
+  );
+  const [shouldAutoplay, setShouldAutoplay] = useState(false);
+  const playerRef = useRef<HTMLDivElement | null>(null);
+
+  const filteredVideos = useMemo(() => {
+    if (branch === 'ALL') return OFFICIAL_RESULT_VIDEOS;
+    const branchSpecific = OFFICIAL_RESULT_VIDEOS.filter((v) => v.branch === branch);
+    const generalCelebrations = OFFICIAL_RESULT_VIDEOS.filter((v) => v.branch === 'ALL');
+    return [...branchSpecific, ...generalCelebrations];
+  }, [branch]);
+
+  const activeVideo = useMemo(() => {
+    return (
+      filteredVideos.find((v) => v.id === selectedVideoId) ??
+      filteredVideos[0] ??
+      OFFICIAL_RESULT_VIDEOS[0]
+    );
+  }, [filteredVideos, selectedVideoId]);
+
+  const handleSelectVideo = (videoId: string) => {
+    setSelectedVideoId(videoId);
+    setShouldAutoplay(true);
+    playerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const filteredResults = useMemo(() => {
     if (branch === 'ALL') return GATE_RESULTS;
@@ -86,6 +116,127 @@ export function ResultsPage() {
                 {b === 'ALL' ? 'All Streams' : `GATE ${b}`}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* OFFICIAL PW / GATE WALLAH YOUTUBE VIDEOS */}
+        <div ref={playerRef} className="mb-12 sm:mb-16">
+          <SectionHeader
+            code="// OFFICIAL PW YOUTUBE ARCHIVE"
+            title="Official Result Celebrations & Topper Interviews"
+            subtitle="Watch verified Physics Wallah / GATE Wallah YouTube result ceremonies, AIR 1 interviews, and ranker journeys."
+          />
+
+          {/* Featured Inline Video Player */}
+          {activeVideo && (
+            <div className="mb-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-black px-4 py-2.5 font-mono-tech text-[11px]">
+                <div className="flex min-w-0 items-center gap-2 text-zinc-300">
+                  <Youtube className="h-4 w-4 shrink-0 text-white" />
+                  <span className="truncate">
+                    OFFICIAL PW SOURCE · {activeVideo.channelName.toUpperCase()}
+                  </span>
+                </div>
+                <a
+                  href={`https://www.youtube.com/watch?v=${activeVideo.youtubeVideoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 text-zinc-300 hover:text-white"
+                >
+                  Watch on YouTube
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              <div className="grid lg:grid-cols-12">
+                <div className="aspect-video w-full bg-black lg:col-span-8">
+                  <iframe
+                    key={`${activeVideo.youtubeVideoId}-${shouldAutoplay}`}
+                    className="h-full w-full"
+                    src={`https://www.youtube.com/embed/${activeVideo.youtubeVideoId}?autoplay=${
+                      shouldAutoplay ? 1 : 0
+                    }&rel=0&modestbranding=1`}
+                    title={activeVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="flex flex-col justify-between border-t border-zinc-800 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                      <span className="rounded bg-white px-2 py-0.5 font-bold text-black">
+                        {activeVideo.category}
+                      </span>
+                      <span className="rounded border border-zinc-700 px-2 py-0.5 text-zinc-300">
+                        {activeVideo.branch === 'ALL' ? 'ALL STREAMS' : `GATE ${activeVideo.branch}`} ·{' '}
+                        {activeVideo.year}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                      {activeVideo.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                      {activeVideo.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-zinc-800/80 pt-3 font-mono-tech text-[11px] text-zinc-500">
+                    Tap any video below to switch playback
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Official Video Thumbnail Grid */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredVideos.map((video) => {
+              const isSelected = activeVideo?.id === video.id;
+              return (
+                <button
+                  key={video.id}
+                  type="button"
+                  onClick={() => handleSelectVideo(video.id)}
+                  className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-all ${
+                    isSelected
+                      ? 'border-white bg-zinc-900'
+                      : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'
+                  }`}
+                >
+                  <div className="relative aspect-video w-full overflow-hidden bg-black">
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.youtubeVideoId}/hqdefault.jpg`}
+                      alt={video.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                      <span className="rounded bg-black/80 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-white backdrop-blur-sm">
+                        {video.branch === 'ALL' ? 'ALL' : video.branch} · {video.year}
+                      </span>
+                      <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[10px] font-bold text-black">
+                        {video.category}
+                      </span>
+                    </div>
+                    <div className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform group-hover:scale-110">
+                      <Play className="ml-0.5 h-4 w-4 fill-black" />
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <h4 className="line-clamp-2 font-display text-sm font-bold text-white sm:text-base">
+                      {video.title}
+                    </h4>
+                    <div className="mt-2.5 flex items-center justify-between font-mono-tech text-[11px] text-zinc-400">
+                      <span className="truncate">{video.channelName}</span>
+                      {isSelected && (
+                        <span className="shrink-0 text-white">● PLAYING</span>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 

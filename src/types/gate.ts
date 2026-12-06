@@ -63,6 +63,17 @@ export interface AppreciationStory {
   highlight: string;
 }
 
+export interface OfficialResultVideo {
+  id: string;
+  youtubeVideoId: string;
+  title: string;
+  branch: GateBranch;
+  year: '2026' | '2025' | '2024';
+  category: 'Celebration' | 'AIR 1 Interview' | 'Topper Story';
+  channelName: string;
+  description: string;
+}
+
 export interface UtmParams {
   utm_source?: string;
   utm_medium?: string;
