@@ -85,6 +85,16 @@ function RankerPhoto({ ranker }: { ranker: CsvRanker }) {
 }
 
 export function ResultsPage() {
+  // Randomize celebration slides on mount so photos appear in a fresh random sequence
+  const shuffledSlides = useMemo(() => {
+    const arr = [...PW_CELEBRATION_SLIDES];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, []);
+
   // Celebration Carousel State
   const [slideIdx, setSlideIdx] = useState(0);
   const [carouselPaused, setCarouselPaused] = useState(false);
@@ -106,10 +116,10 @@ export function ResultsPage() {
   useEffect(() => {
     if (carouselPaused) return;
     const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % PW_CELEBRATION_SLIDES.length);
+      setSlideIdx((prev) => (prev + 1) % shuffledSlides.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [carouselPaused]);
+  }, [carouselPaused, shuffledSlides.length]);
 
   const filteredRankers = useMemo(() => {
     if (rankerBranch === 'ALL') return CSV_RANKERS_SORTED;
@@ -264,7 +274,7 @@ export function ResultsPage() {
             className="flex transition-transform duration-700 ease-out"
             style={{ transform: `translateX(-${slideIdx * 100}%)` }}
           >
-            {PW_CELEBRATION_SLIDES.map((slide) => (
+            {shuffledSlides.map((slide) => (
               <div
                 key={slide.id}
                 className="relative h-[280px] w-full shrink-0 sm:h-[420px] lg:h-[500px]"
@@ -297,8 +307,8 @@ export function ResultsPage() {
             onClick={() =>
               setSlideIdx(
                 (prev) =>
-                  (prev - 1 + PW_CELEBRATION_SLIDES.length) %
-                  PW_CELEBRATION_SLIDES.length
+                  (prev - 1 + shuffledSlides.length) %
+                  shuffledSlides.length
               )
             }
             aria-label="Previous celebration slide"
@@ -309,7 +319,7 @@ export function ResultsPage() {
           <button
             type="button"
             onClick={() =>
-              setSlideIdx((prev) => (prev + 1) % PW_CELEBRATION_SLIDES.length)
+              setSlideIdx((prev) => (prev + 1) % shuffledSlides.length)
             }
             aria-label="Next celebration slide"
             className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
@@ -319,7 +329,7 @@ export function ResultsPage() {
 
           {/* Dots */}
           <div className="absolute right-4 bottom-4 flex items-center gap-1.5 sm:right-8 sm:bottom-8">
-            {PW_CELEBRATION_SLIDES.map((s, idx) => (
+            {shuffledSlides.map((s, idx) => (
               <button
                 key={s.id}
                 type="button"

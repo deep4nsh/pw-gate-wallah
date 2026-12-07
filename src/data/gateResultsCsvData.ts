@@ -100,6 +100,48 @@ export const PW_CELEBRATION_SLIDES: CelebrationSlide[] = [
     title: 'Celebrating India’s Next Generation of Engineers',
     subtitle: 'From free YouTube playlists to top IITs, IISc, and leading PSUs.',
   },
+  {
+    id: 'cel-11',
+    imageUrl: '/assets/celeb/DSC00406-1.jpg',
+    badge: 'SHARDA CELEBRATION',
+    title: 'GATE Wallah Rankers & Faculty Felicitation',
+    subtitle: 'Celebrating perseverance, discipline, and top All India Ranks on stage.',
+  },
+  {
+    id: 'cel-12',
+    imageUrl: '/assets/celeb/DSC00491.jpg',
+    badge: 'PW COMMUNITY',
+    title: 'Standing Ovation for Our GATE Toppers',
+    subtitle: 'Every ranker’s journey inspiring thousands of future engineers across India.',
+  },
+  {
+    id: 'cel-13',
+    imageUrl: '/assets/celeb/DSC02186.jpg',
+    badge: 'TOPPERS MEETUP',
+    title: 'Mentors & AIR Holders Sharing the Moment',
+    subtitle: 'Candid celebration highlights from the Physics Wallah GATE Wallah event.',
+  },
+  {
+    id: 'cel-14',
+    imageUrl: '/assets/celeb/DSC02207.jpg',
+    badge: 'AWARD CEREMONY',
+    title: 'Honoring Dedication Across Core Engineering Streams',
+    subtitle: 'CS, EC, EE, ME, IN, CE, CH & DA achievers celebrated by the PW family.',
+  },
+  {
+    id: 'cel-15',
+    imageUrl: '/assets/celeb/DSC04583.jpg',
+    badge: 'ENGINEERS MAHOTSAV',
+    title: 'Packed House · GATE Result Celebration',
+    subtitle: 'Unmatched energy, proud parents, and Physics Wallah mentors together.',
+  },
+  {
+    id: 'cel-16',
+    imageUrl: '/assets/celeb/DSC06519.jpg',
+    badge: 'PW LEGACY',
+    title: 'Turning Ambition Into Top All India Ranks',
+    subtitle: 'Three years of proven results powered by structured learning & mentorship.',
+  },
 ];
 
 const RAW_RANKERS: Omit<CsvRanker, 'id'>[] = [
