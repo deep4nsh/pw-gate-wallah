@@ -316,7 +316,6 @@ export function ResultsPage() {
         <SectionHeader
           code="// 02 · TOP RANKERS HORIZONTAL SLIDESHOW"
           title={`All India Rankers (${filteredRankers.length} Verified)`}
-          subtitle="Sorted from AIR 1 across all branches & years first, followed by subsequent ranks — swipe or let it glide."
         />
 
         {/* Branch Filter + Slideshow Controls */}

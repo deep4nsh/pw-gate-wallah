@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BrandLogo } from './BrandLogo';
+import { DownloadPwAppButton } from './DownloadPwAppButton';
 
 export function Footer() {
   return (
@@ -12,6 +13,9 @@ export function Footer() {
               High-precision GATE preparation by Physics Wallah. Structured YouTube playlists,
               chapter-wise lecture indexing, and proven All India Rankers across CS, EC, EE, ME &amp; DA.
             </p>
+            <div className="mt-5">
+              <DownloadPwAppButton className="min-h-[42px] px-5 py-2.5" />
+            </div>
           </div>
 
           <div>

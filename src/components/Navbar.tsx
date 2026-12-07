@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { DownloadPwAppButton } from './DownloadPwAppButton';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -45,7 +46,8 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <DownloadPwAppButton className="px-4 py-2 text-xs lg:text-sm" />
           <Link
             to="/start"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#5A4BDA] px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(90,75,218,0.35)] transition-all hover:bg-[#4938C8]"
@@ -94,6 +96,7 @@ export function Navbar() {
               Free GATE Counseling
               <ArrowUpRight className="h-4 w-4" />
             </Link>
+            <DownloadPwAppButton className="min-h-[44px] w-full py-2.5" />
           </div>
         </div>
       )}

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Clock, Play, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Clock, Play, Sparkles } from 'lucide-react';
 import { trackLead } from '../lib/metaPixel';
 import type { GateBranch } from '../types/gate';
 
@@ -193,33 +193,45 @@ export function StartCounselingPage() {
                     <label className="mb-1.5 block font-mono-tech text-xs text-zinc-400 uppercase">
                       Target GATE Stream
                     </label>
-                    <select
-                      value={branch}
-                      onChange={(e) =>
-                        setBranch(e.target.value as Exclude<GateBranch, 'ALL'>)
-                      }
-                      className="min-h-[48px] w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-base text-white focus:border-white focus:outline-none sm:text-sm"
-                    >
-                      <option value="CS">CS &amp; IT</option>
-                      <option value="EC">Electronics (ECE)</option>
-                      <option value="EE">Electrical (EE)</option>
-                      <option value="ME">Mechanical (ME)</option>
-                      <option value="DA">Data Science &amp; AI (DA)</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        value={branch}
+                        onChange={(e) =>
+                          setBranch(e.target.value as Exclude<GateBranch, 'ALL'>)
+                        }
+                        className="min-h-[48px] w-full appearance-none rounded-xl border border-zinc-800 bg-black py-3 pr-10 pl-4 text-base text-white focus:border-white focus:outline-none sm:text-sm"
+                      >
+                        <option value="CS">CS &amp; IT</option>
+                        <option value="EC">Electronics (ECE)</option>
+                        <option value="EE">Electrical (EE)</option>
+                        <option value="ME">Mechanical (ME)</option>
+                        <option value="DA">Data Science &amp; AI (DA)</option>
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400"
+                      />
+                    </div>
                   </div>
 
                   <div>
                     <label className="mb-1.5 block font-mono-tech text-xs text-zinc-400 uppercase">
                       Target Exam Year
                     </label>
-                    <select
-                      value={targetYear}
-                      onChange={(e) => setTargetYear(e.target.value as '2027' | '2028')}
-                      className="min-h-[48px] w-full rounded-xl border border-zinc-800 bg-black px-4 py-3 text-base text-white focus:border-white focus:outline-none sm:text-sm"
-                    >
-                      <option value="2027">GATE 2027</option>
-                      <option value="2028">GATE 2028</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        value={targetYear}
+                        onChange={(e) => setTargetYear(e.target.value as '2027' | '2028')}
+                        className="min-h-[48px] w-full appearance-none rounded-xl border border-zinc-800 bg-black py-3 pr-10 pl-4 text-base text-white focus:border-white focus:outline-none sm:text-sm"
+                      >
+                        <option value="2027">GATE 2027</option>
+                        <option value="2028">GATE 2028</option>
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400"
+                      />
+                    </div>
                   </div>
                 </div>
 
