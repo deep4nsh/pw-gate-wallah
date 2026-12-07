@@ -123,7 +123,7 @@ export const GATE_PLAYLISTS: Playlist[] = [
     videos: [
       {
         id: 'os-01',
-        youtubeVideoId: 'a3YDvmKbGrA',
+        youtubeVideoId: '_yYxoqsEGo0',
         title: 'Operating System 01 : Basics & Process Management | GATE Crash Course',
         duration: '2:11:10',
         instructor: 'Vishvadeep Gothi Sir',
@@ -138,7 +138,7 @@ export const GATE_PLAYLISTS: Playlist[] = [
       },
       {
         id: 'os-02',
-        youtubeVideoId: '_yYxoqsEGo0',
+        youtubeVideoId: '_kiGQzPsTlc',
         title: 'Operating System 02 : CPU Scheduling Algorithms | GATE CS & IT',
         duration: '1:54:05',
         instructor: 'Vishvadeep Gothi Sir',
@@ -167,7 +167,7 @@ export const GATE_PLAYLISTS: Playlist[] = [
     videos: [
       {
         id: 'nt-01',
-        youtubeVideoId: 'FgVdnXotCkI',
+        youtubeVideoId: 'BqkWXlpNFRQ',
         title: 'Network Theory 01 : Nodal, Mesh & Source Transformation | GATE EE/EC',
         duration: '2:02:15',
         instructor: 'Ankit Goyal Sir',
@@ -181,7 +181,7 @@ export const GATE_PLAYLISTS: Playlist[] = [
       },
       {
         id: 'nt-02',
-        youtubeVideoId: 'q254qcd6QU8',
+        youtubeVideoId: 'MFL0mRkLwDc',
         title: 'Network Theory 02 : First & Second Order Transients | GATE EE/EC',
         duration: '2:09:40',
         instructor: 'Ankit Goyal Sir',

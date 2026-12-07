@@ -254,112 +254,132 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 transition-colors hover:border-zinc-600 sm:p-6"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/80 transition-colors hover:border-zinc-600"
               >
                 <div>
-                  {/* Meta Header */}
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[11px] font-bold text-black">
-                        {playlist.branch}
-                      </span>
-                      <span className="rounded border border-zinc-800 bg-black px-2 py-0.5 font-mono-tech text-[11px] text-zinc-400">
-                        {playlist.level}
-                      </span>
-                    </div>
-                    <span className="flex items-center gap-1.5 font-mono-tech text-xs text-zinc-400">
-                      <Clock className="h-3.5 w-3.5" />
-                      {playlist.totalHours} · {playlist.videos.length} Lectures
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-xl font-bold leading-snug text-white">
-                    {playlist.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    {playlist.tagline}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-zinc-500">
-                    <span>{playlist.channelName}</span>
-                    <span>•</span>
-                    <span className="text-zinc-300">{playlist.instructor}</span>
-                  </div>
-
-                  {/* Clean Collapsible Chapter Preview */}
-                  <div className="mt-4 rounded-xl border border-zinc-800/80 bg-black/60 px-3.5 py-2.5">
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(playlist.id)}
-                      className="flex w-full items-center justify-between gap-2 py-1 text-left font-mono-tech text-xs text-zinc-300 hover:text-white"
+                  {/* Playlist Thumbnail */}
+                  {firstVideo && (
+                    <Link
+                      to={`/playlists/${playlist.id}?video=${firstVideo.id}`}
+                      className="relative block aspect-video w-full overflow-hidden border-b border-zinc-800 bg-black"
                     >
-                      <span className="flex items-center gap-2">
-                        <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
-                        <span>
-                          {playlist.videos.length} Lectures · {allChapters.length} Chapters
+                      <img
+                        src={`https://i.ytimg.com/vi/${firstVideo.youtubeVideoId}/hqdefault.jpg`}
+                        alt={playlist.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25" />
+
+                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                        <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[11px] font-bold text-black shadow">
+                          {playlist.branch}
                         </span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
-                        {isExpanded ? (
-                          <>
-                            Hide <ChevronUp className="h-3.5 w-3.5" />
-                          </>
-                        ) : (
-                          <>
-                            Preview <ChevronDown className="h-3.5 w-3.5" />
-                          </>
-                        )}
-                      </span>
-                    </button>
-
-                    {isExpanded && (
-                      <div className="mt-3 space-y-3 border-t border-zinc-900 pt-3">
-                        {playlist.videos.map((video) => {
-                          const meta = parseTopicFromTitle(video.title);
-                          const chapters = parseChaptersFromDescription(video.description);
-
-                          return (
-                            <div
-                              key={video.id}
-                              className="border-b border-zinc-900 pb-3 last:border-b-0 last:pb-0"
-                            >
-                              <Link
-                                to={`/playlists/${playlist.id}?video=${video.id}`}
-                                className="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-100 hover:text-white"
-                              >
-                                <span className="truncate">
-                                  {meta.lectureCode ? `${meta.lectureCode} · ` : ''}
-                                  {meta.topic}
-                                </span>
-                                <span className="shrink-0 font-mono-tech text-[11px] text-zinc-500">
-                                  {video.duration}
-                                </span>
-                              </Link>
-                              {chapters.length > 0 && (
-                                <div className="mt-2 flex flex-wrap gap-1.5">
-                                  {chapters.map((ch) => (
-                                    <Link
-                                      key={`${video.id}-${ch.timeLabel}`}
-                                      to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
-                                      title={`Watch "${ch.title}" starting at ${ch.timeLabel}`}
-                                      className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
-                                    >
-                                      <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
-                                      {ch.title}
-                                    </Link>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                        <span className="rounded border border-white/20 bg-black/75 px-2 py-0.5 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
+                          {playlist.level}
+                        </span>
                       </div>
-                    )}
+
+                      <div className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform duration-300 group-hover:scale-110">
+                        <Play className="ml-0.5 h-4 w-4 fill-black" />
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded bg-black/75 px-2.5 py-1 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
+                        <Clock className="h-3 w-3" />
+                        {playlist.totalHours} · {playlist.videos.length} Lectures
+                      </div>
+                    </Link>
+                  )}
+
+                  <div className="p-5 pb-0 sm:p-6 sm:pb-0">
+                    <h3 className="font-display text-xl font-bold leading-snug text-white">
+                      {playlist.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      {playlist.tagline}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-zinc-500">
+                      <span>{playlist.channelName}</span>
+                      <span>•</span>
+                      <span className="text-zinc-300">{playlist.instructor}</span>
+                    </div>
+
+                    {/* Clean Collapsible Chapter Preview */}
+                    <div className="mt-4 rounded-xl border border-zinc-800/80 bg-black/60 px-3.5 py-2.5">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(playlist.id)}
+                        className="flex w-full items-center justify-between gap-2 py-1 text-left font-mono-tech text-xs text-zinc-300 hover:text-white"
+                      >
+                        <span className="flex items-center gap-2">
+                          <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
+                          <span>
+                            {playlist.videos.length} Lectures · {allChapters.length} Chapters
+                          </span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
+                          {isExpanded ? (
+                            <>
+                              Hide <ChevronUp className="h-3.5 w-3.5" />
+                            </>
+                          ) : (
+                            <>
+                              Preview <ChevronDown className="h-3.5 w-3.5" />
+                            </>
+                          )}
+                        </span>
+                      </button>
+
+                      {isExpanded && (
+                        <div className="mt-3 space-y-3 border-t border-zinc-900 pt-3">
+                          {playlist.videos.map((video) => {
+                            const meta = parseTopicFromTitle(video.title);
+                            const chapters = parseChaptersFromDescription(video.description);
+
+                            return (
+                              <div
+                                key={video.id}
+                                className="border-b border-zinc-900 pb-3 last:border-b-0 last:pb-0"
+                              >
+                                <Link
+                                  to={`/playlists/${playlist.id}?video=${video.id}`}
+                                  className="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-100 hover:text-white"
+                                >
+                                  <span className="truncate">
+                                    {meta.lectureCode ? `${meta.lectureCode} · ` : ''}
+                                    {meta.topic}
+                                  </span>
+                                  <span className="shrink-0 font-mono-tech text-[11px] text-zinc-500">
+                                    {video.duration}
+                                  </span>
+                                </Link>
+                                {chapters.length > 0 && (
+                                  <div className="mt-2 flex flex-wrap gap-1.5">
+                                    {chapters.map((ch) => (
+                                      <Link
+                                        key={`${video.id}-${ch.timeLabel}`}
+                                        to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
+                                        title={`Watch "${ch.title}" starting at ${ch.timeLabel}`}
+                                        className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
+                                      >
+                                        <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
+                                        {ch.title}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
                 {/* Action Footer */}
-                <div className="mt-5 flex flex-col gap-3 border-t border-zinc-900 pt-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mx-5 mt-5 mb-5 flex flex-col gap-3 border-t border-zinc-900 pt-4 sm:mx-6 sm:mt-6 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
                   <Link
                     to={`/playlists/${playlist.id}?video=${firstVideo?.id ?? ''}`}
                     className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-zinc-200 sm:w-auto"
