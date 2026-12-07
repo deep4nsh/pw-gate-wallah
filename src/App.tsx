@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage';
 import { PlaylistPlayerPage } from './pages/PlaylistPlayerPage';
 import { ResultsPage } from './pages/ResultsPage';
 import { StartCounselingPage } from './pages/StartCounselingPage';
+import { StudentLeadPopup } from './components/StudentLeadPopup';
 import { initMetaPixel, trackPageView } from './lib/metaPixel';
 
 function RouteTracker() {
@@ -40,6 +41,7 @@ export function App() {
         </main>
         <Footer />
         <MobileBottomNav />
+        <StudentLeadPopup />
       </div>
     </BrowserRouter>
   );
