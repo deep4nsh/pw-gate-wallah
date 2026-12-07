@@ -22,6 +22,7 @@ import {
   parseTopicFromTitle,
 } from '../utils/youtubeParser';
 import { trackViewContent } from '../lib/metaPixel';
+import { SkeletonYouTubeEmbed } from '../components/Skeleton';
 
 const YT_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY as string | undefined;
 const COMPLETED_STORAGE_KEY = 'pw_gate_completed_videos';
@@ -225,17 +226,16 @@ export function PlaylistPlayerPage() {
               )}
 
               <div className="aspect-video w-full bg-black">
-                {activeVideo && (
-                  <iframe
-                    key={`${activeVideo.youtubeVideoId}-${startParam}-${shouldAutoplay}`}
-                    className="h-full w-full"
+                {activeVideo ? (
+                  <SkeletonYouTubeEmbed
+                    embedKey={`${activeVideo.youtubeVideoId}-${startParam}-${shouldAutoplay}`}
                     src={`https://www.youtube.com/embed/${activeVideo.youtubeVideoId}?start=${startParam}&autoplay=${
                       shouldAutoplay ? 1 : 0
                     }&rel=0&modestbranding=1`}
                     title={activeVideo.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
                   />
+                ) : (
+                  <div className="skeleton-shimmer h-full w-full" />
                 )}
               </div>
 

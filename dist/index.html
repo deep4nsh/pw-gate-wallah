@@ -13,14 +13,42 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.youtube.com" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <link rel="dns-prefetch" href="https://drive.google.com" />
+    <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-BNjZ1E4Q.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Fe7SIWcc.css">
+    <style>
+      @keyframes pwInitShimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      .pw-init-shimmer {
+        background: linear-gradient(90deg, #111318 0%, #1b1f2a 45%, #252b3b 50%, #1b1f2a 55%, #111318 100%);
+        background-size: 200% 100%;
+        animation: pwInitShimmer 1.5s ease-in-out infinite;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-Sm4M7MFW.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-vendor-DRiD4GhV.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-vendor-fB_giGYW.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-vendor-wJiq_GFe.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-W0E-nMme.css">
   </head>
   <body class="bg-black text-white antialiased selection:bg-white selection:text-black">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Instant initial shell skeleton before JS hydrates -->
+      <div style="min-height:100vh;background:#000;color:#fff;padding:16px">
+        <div style="max-width:1280px;margin:0 auto">
+          <div class="pw-init-shimmer" style="height:48px;border-radius:12px;margin-bottom:32px"></div>
+          <div class="pw-init-shimmer" style="height:28px;width:220px;border-radius:999px;margin-bottom:16px"></div>
+          <div class="pw-init-shimmer" style="height:56px;max-width:560px;border-radius:14px;margin-bottom:16px"></div>
+          <div class="pw-init-shimmer" style="height:240px;border-radius:16px;margin-bottom:24px"></div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

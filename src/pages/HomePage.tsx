@@ -28,6 +28,7 @@ import {
   EngineeringHeroGraphic,
   SectionHeader,
 } from '../components/EngineeringGraphics';
+import { SkeletonImage } from '../components/Skeleton';
 
 const BRANCHES: { id: GateBranch; label: string }[] = [
   { id: 'ALL', label: 'All Streams' },
@@ -66,12 +67,11 @@ function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }
   }
 
   return (
-    <img
+    <SkeletonImage
       src={thumb}
       alt={name}
-      loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onErrorFallback={() => setFailed(true)}
       className="h-full w-full object-cover object-top"
     />
   );
@@ -103,11 +103,11 @@ function FacultyBWPhoto({ name, photoUrl }: { name: string; photoUrl: string }) 
   }
 
   return (
-    <img
+    <SkeletonImage
       src={src}
       alt={name}
-      loading="lazy"
-      onError={() => setFailed(true)}
+      eager
+      onErrorFallback={() => setFailed(true)}
       className="h-full w-full object-contain object-bottom grayscale contrast-125 transition-all duration-500 group-hover:contrast-150"
     />
   );
@@ -362,10 +362,9 @@ export function HomePage() {
                 to={`/playlists/${playlist.id}?video=${firstVideo.id}`}
                 className="relative block aspect-video w-full overflow-hidden border-b border-zinc-800 bg-black"
               >
-                <img
+                <SkeletonImage
                   src={`https://i.ytimg.com/vi/${firstVideo.youtubeVideoId}/hqdefault.jpg`}
                   alt={playlist.title}
-                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/20" />
@@ -632,11 +631,11 @@ export function HomePage() {
               to="/results"
               className="group relative block overflow-hidden rounded-2xl border border-zinc-800 bg-black"
             >
-              <img
+              <SkeletonImage
                 src="/assets/celeb/DSC00081.jpg"
                 alt="GATE Wallah Result Celebration"
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                wrapperClassName="aspect-[16/10] w-full"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">

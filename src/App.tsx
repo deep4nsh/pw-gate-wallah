@@ -1,13 +1,27 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MobileBottomNav, Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
-import { PlaylistPlayerPage } from './pages/PlaylistPlayerPage';
-import { ResultsPage } from './pages/ResultsPage';
-import { StartCounselingPage } from './pages/StartCounselingPage';
 import { StudentLeadPopup } from './components/StudentLeadPopup';
+import { PageSkeleton } from './components/Skeleton';
 import { initMetaPixel, trackPageView } from './lib/metaPixel';
+
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
+);
+const PlaylistPlayerPage = lazy(() =>
+  import('./pages/PlaylistPlayerPage').then((m) => ({
+    default: m.PlaylistPlayerPage,
+  })),
+);
+const ResultsPage = lazy(() =>
+  import('./pages/ResultsPage').then((m) => ({ default: m.ResultsPage })),
+);
+const StartCounselingPage = lazy(() =>
+  import('./pages/StartCounselingPage').then((m) => ({
+    default: m.StartCounselingPage,
+  })),
+);
 
 function RouteTracker() {
   const location = useLocation();
@@ -31,13 +45,15 @@ export function App() {
       <div className="flex min-h-screen flex-col bg-black pb-16 text-white md:pb-0">
         <Navbar />
         <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/playlists" element={<PlaylistPlayerPage />} />
-            <Route path="/playlists/:playlistId" element={<PlaylistPlayerPage />} />
-            <Route path="/results" element={<ResultsPage />} />
-            <Route path="/start" element={<StartCounselingPage />} />
-          </Routes>
+          <Suspense fallback={<PageSkeleton />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/playlists" element={<PlaylistPlayerPage />} />
+              <Route path="/playlists/:playlistId" element={<PlaylistPlayerPage />} />
+              <Route path="/results" element={<ResultsPage />} />
+              <Route path="/start" element={<StartCounselingPage />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
         <MobileBottomNav />

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, ChevronDown, Sparkles, X } from 'lucide-react';
 import { trackLead } from '../lib/metaPixel';
-import { sanitizeIndianPhone } from '../pages/StartCounselingPage';
+import { sanitizeIndianPhone } from '../utils/phone';
 import type { GateBranch } from '../types/gate';
 
 const POPUP_DISMISSED_KEY = 'pw_gate_lead_popup_dismissed';

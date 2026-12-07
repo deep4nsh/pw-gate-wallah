@@ -23,6 +23,7 @@ import {
 import type { GateBranch } from '../types/gate';
 import { SectionHeader } from '../components/EngineeringGraphics';
 import { ConfettiCannons } from '../components/ConfettiCannons';
+import { SkeletonImage, SkeletonYouTubeEmbed } from '../components/Skeleton';
 
 const RANKER_BRANCH_FILTERS = [
   'ALL',
@@ -74,12 +75,11 @@ function RankerPhoto({ ranker }: { ranker: CsvRanker }) {
   }
 
   return (
-    <img
+    <SkeletonImage
       src={thumbUrl}
       alt={`${ranker.name} - AIR ${ranker.rank}`}
-      loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onErrorFallback={() => setFailed(true)}
       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
     />
   );
@@ -241,14 +241,15 @@ export function ResultsPage() {
             className="flex transition-transform duration-700 ease-out"
             style={{ transform: `translateX(-${slideIdx * 100}%)` }}
           >
-            {shuffledSlides.map((slide) => (
+            {shuffledSlides.map((slide, idx) => (
               <div
                 key={slide.id}
                 className="relative h-[230px] w-full shrink-0 sm:h-[420px] lg:h-[500px]"
               >
-                <img
+                <SkeletonImage
                   src={slide.imageUrl}
                   alt={slide.title}
+                  eager={idx === 0}
                   className="h-full w-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
@@ -462,14 +463,11 @@ export function ResultsPage() {
 
               <div className="grid lg:grid-cols-12">
                 <div className="aspect-video w-full min-w-0 bg-black lg:col-span-8">
-                  <iframe
-                    key={`${activeVideo.youtubeVideoId}-${shouldAutoplay}`}
-                    className="h-full w-full"
+                  <SkeletonYouTubeEmbed
+                    embedKey={`${activeVideo.youtubeVideoId}-${shouldAutoplay}`}
                     src={`https://www.youtube.com/embed/${activeVideo.youtubeVideoId}?autoplay=${shouldAutoplay ? 1 : 0
                       }&rel=0&modestbranding=1`}
                     title={activeVideo.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
                   />
                 </div>
                 <div className="flex min-w-0 flex-col justify-between border-t border-zinc-800 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
@@ -516,10 +514,9 @@ export function ResultsPage() {
                     }`}
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-black">
-                    <img
+                    <SkeletonImage
                       src={`https://i.ytimg.com/vi/${video.youtubeVideoId}/hqdefault.jpg`}
                       alt={video.title}
-                      loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />

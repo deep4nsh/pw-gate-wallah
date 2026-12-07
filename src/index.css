@@ -85,3 +85,25 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes pw-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #111318 0%,
+    #1b1f2a 45%,
+    #252b3b 50%,
+    #1b1f2a 55%,
+    #111318 100%
+  );
+  background-size: 200% 100%;
+  animation: pw-shimmer 1.5s ease-in-out infinite;
+}
