@@ -295,20 +295,21 @@ export function ResultsPage() {
           </button>
 
           {/* Dots */}
-          <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 sm:top-auto sm:right-8 sm:bottom-8">
-            {shuffledSlides.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setSlideIdx(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  idx === slideIdx ? 'w-6 bg-[#5A4BDA]' : 'w-2 bg-white/40 hover:bg-white/70'
-                }`}
-              />
-            ))}
+            <div className="absolute top-3 left-1/2 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center justify-center gap-1 rounded-full bg-black/50 px-2.5 py-1.5 backdrop-blur-sm sm:top-auto sm:right-8 sm:bottom-8 sm:left-auto sm:translate-x-0 sm:gap-1.5 sm:px-3 sm:py-2">
+              {shuffledSlides.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all sm:h-2 ${idx === slideIdx
+                      ? 'w-4 bg-[#5A4BDA] sm:w-6'
+                      : 'w-1.5 bg-white/45 hover:bg-white/75 sm:w-2'
+                    }`}
+                />
+              ))}
+            </div>
           </div>
-        </div>
       </section>
 
       {/* 2. SMOOTH HORIZONTAL STUDENT RANKERS SLIDESHOW (SORTED BY RANK) */}
@@ -326,11 +327,10 @@ export function ResultsPage() {
                 key={b}
                 type="button"
                 onClick={() => setRankerBranch(b)}
-                className={`min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium transition-all ${
-                  rankerBranch === b
+                className={`min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium transition-all ${rankerBranch === b
                     ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.3)]'
                     : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
-                }`}
+                  }`}
               >
                 {b === 'ALL' ? 'All Branches' : b}
               </button>
@@ -465,9 +465,8 @@ export function ResultsPage() {
                   <iframe
                     key={`${activeVideo.youtubeVideoId}-${shouldAutoplay}`}
                     className="h-full w-full"
-                    src={`https://www.youtube.com/embed/${activeVideo.youtubeVideoId}?autoplay=${
-                      shouldAutoplay ? 1 : 0
-                    }&rel=0&modestbranding=1`}
+                    src={`https://www.youtube.com/embed/${activeVideo.youtubeVideoId}?autoplay=${shouldAutoplay ? 1 : 0
+                      }&rel=0&modestbranding=1`}
                     title={activeVideo.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
@@ -475,7 +474,7 @@ export function ResultsPage() {
                 </div>
                 <div className="flex min-w-0 flex-col justify-between border-t border-zinc-800 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
                   <div>
-                  <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                    <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
                       <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-bold text-white">
                         {activeVideo.category}
                       </span>
@@ -511,11 +510,10 @@ export function ResultsPage() {
                   key={video.id}
                   type="button"
                   onClick={() => handleSelectVideo(video.id)}
-                  className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-all ${
-                    isSelected
+                  className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-all ${isSelected
                       ? 'border-[#5A4BDA] bg-[#5A4BDA]/10 shadow-[0_8px_24px_rgba(90,75,218,0.2)]'
                       : 'border-zinc-800 bg-[#111318] hover:border-[#5A4BDA]/50'
-                  }`}
+                    }`}
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-black">
                     <img
