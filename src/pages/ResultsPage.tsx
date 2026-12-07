@@ -252,7 +252,7 @@ export function ResultsPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
 
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8 lg:p-10">
-                  <span className="inline-block rounded bg-white px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-black sm:text-xs">
+                  <span className="inline-block rounded-full bg-[#FBDE47] px-3 py-0.5 font-mono-tech text-[10px] font-bold text-[#1B2124] sm:text-xs">
                     {slide.badge}
                   </span>
                   <h3 className="mt-2 max-w-3xl font-display text-lg font-bold text-white sm:text-2xl lg:text-3xl">
@@ -277,9 +277,9 @@ export function ResultsPage() {
               )
             }
             aria-label="Previous celebration slide"
-            className="absolute top-[40%] left-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black sm:top-1/2 sm:left-3 sm:h-10 sm:w-10"
+            className="absolute top-[36%] left-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-sm transition hover:border-[#5A4BDA] hover:bg-[#5A4BDA] sm:top-1/2 sm:left-4 sm:h-10 sm:w-10"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
           <button
             type="button"
@@ -287,13 +287,13 @@ export function ResultsPage() {
               setSlideIdx((prev) => (prev + 1) % shuffledSlides.length)
             }
             aria-label="Next celebration slide"
-            className="absolute top-[40%] right-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black sm:top-1/2 sm:right-3 sm:h-10 sm:w-10"
+            className="absolute top-[36%] right-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-sm transition hover:border-[#5A4BDA] hover:bg-[#5A4BDA] sm:top-1/2 sm:right-4 sm:h-10 sm:w-10"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
 
           {/* Dots */}
-          <div className="absolute right-4 bottom-4 flex items-center gap-1.5 sm:right-8 sm:bottom-8">
+          <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 sm:top-auto sm:right-8 sm:bottom-8">
             {shuffledSlides.map((s, idx) => (
               <button
                 key={s.id}
@@ -301,7 +301,7 @@ export function ResultsPage() {
                 onClick={() => setSlideIdx(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-2 rounded-full transition-all ${
-                  idx === slideIdx ? 'w-6 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
+                  idx === slideIdx ? 'w-6 bg-[#5A4BDA]' : 'w-2 bg-white/40 hover:bg-white/70'
                 }`}
               />
             ))}
@@ -325,10 +325,10 @@ export function ResultsPage() {
                 key={b}
                 type="button"
                 onClick={() => setRankerBranch(b)}
-                className={`min-h-[38px] shrink-0 rounded-lg border px-3 py-1.5 font-mono-tech text-xs font-medium transition-all ${
+                className={`min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium transition-all ${
                   rankerBranch === b
-                    ? 'border-white bg-white text-black'
-                    : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white'
+                    ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.3)]'
+                    : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
                 }`}
               >
                 {b === 'ALL' ? 'All Branches' : b}
@@ -336,40 +336,42 @@ export function ResultsPage() {
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+          <div className="flex w-full shrink-0 items-center justify-between gap-2 sm:w-auto sm:justify-end">
             <button
               type="button"
               onClick={() => setSlideshowPlaying((p) => !p)}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 font-mono-tech text-xs text-zinc-300 hover:border-zinc-600 hover:text-white"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-zinc-800 bg-[#1B2124]/60 px-3.5 py-1.5 font-mono-tech text-xs text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-[#D2CCFF]"
             >
               {slideshowPlaying ? (
                 <>
-                  <Pause className="h-3.5 w-3.5" />
+                  <Pause className="h-3.5 w-3.5 shrink-0" />
                   Pause Slide
                 </>
               ) : (
                 <>
-                  <Play className="h-3.5 w-3.5" />
+                  <Play className="h-3.5 w-3.5 shrink-0" />
                   Auto Slide
                 </>
               )}
             </button>
-            <button
-              type="button"
-              onClick={() => scrollTrackBy(-320)}
-              aria-label="Scroll rankers left"
-              className="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-white hover:text-white"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTrackBy(320)}
-              aria-label="Scroll rankers right"
-              className="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-white hover:text-white"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollTrackBy(-320)}
+                aria-label="Scroll rankers left"
+                className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-zinc-800 bg-[#1B2124]/60 text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrackBy(320)}
+                aria-label="Scroll rankers right"
+                className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-zinc-800 bg-[#1B2124]/60 text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -390,7 +392,7 @@ export function ResultsPage() {
               <div className="relative h-[220px] w-full overflow-hidden bg-black">
                 <RankerPhoto ranker={ranker} />
                 <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/90 to-transparent" />
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-mono-tech text-xs font-bold text-black shadow-md">
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#FBDE47] px-2.5 py-1 font-mono-tech text-xs font-bold text-[#1B2124] shadow-md">
                   <Trophy className="h-3 w-3" />
                   AIR {ranker.rank}
                 </span>
@@ -472,11 +474,11 @@ export function ResultsPage() {
                 </div>
                 <div className="flex flex-col justify-between border-t border-zinc-800 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
-                      <span className="rounded bg-white px-2 py-0.5 font-bold text-black">
+                  <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                      <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-bold text-white">
                         {activeVideo.category}
                       </span>
-                      <span className="rounded border border-zinc-700 px-2 py-0.5 text-zinc-300">
+                      <span className="rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/10 px-2.5 py-0.5 text-[#D2CCFF]">
                         {activeVideo.branch === 'ALL'
                           ? 'ALL STREAMS'
                           : `GATE ${activeVideo.branch}`}{' '}
@@ -510,8 +512,8 @@ export function ResultsPage() {
                   onClick={() => handleSelectVideo(video.id)}
                   className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-all ${
                     isSelected
-                      ? 'border-white bg-zinc-900'
-                      : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'
+                      ? 'border-[#5A4BDA] bg-[#5A4BDA]/10 shadow-[0_8px_24px_rgba(90,75,218,0.2)]'
+                      : 'border-zinc-800 bg-[#111318] hover:border-[#5A4BDA]/50'
                   }`}
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -523,15 +525,15 @@ export function ResultsPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                      <span className="rounded bg-black/80 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-white backdrop-blur-sm">
+                      <span className="rounded-full bg-black/80 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-white backdrop-blur-sm">
                         {video.branch === 'ALL' ? 'ALL' : video.branch} · {video.year}
                       </span>
-                      <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[10px] font-bold text-black">
+                      <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-white">
                         {video.category}
                       </span>
                     </div>
-                    <div className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform group-hover:scale-110">
-                      <Play className="ml-0.5 h-4 w-4 fill-black" />
+                    <div className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#5A4BDA] text-white shadow-lg transition-transform group-hover:scale-110">
+                      <Play className="ml-0.5 h-4 w-4 fill-white" />
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-4">
@@ -569,7 +571,7 @@ export function ResultsPage() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="inline-block rounded border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 font-mono-tech text-[11px] text-zinc-200">
+                    <span className="inline-block rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3 py-0.5 font-mono-tech text-[11px] text-[#D2CCFF]">
                       {story.highlight}
                     </span>
                     <h3 className="mt-3 font-display text-lg font-bold text-white">
@@ -605,13 +607,13 @@ export function ResultsPage() {
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 to="/playlists"
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-zinc-700 px-5 py-3 text-sm font-semibold text-white hover:border-white sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#5A4BDA]/40 bg-[#1B2124] px-6 py-3 text-sm font-semibold text-[#D2CCFF] hover:border-[#5A4BDA] hover:text-white sm:w-auto"
               >
                 Explore Playlists
               </Link>
               <Link
                 to="/start"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-zinc-200 sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-[#5A4BDA] px-6 py-3 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(90,75,218,0.35)] hover:bg-[#4938C8] sm:w-auto"
               >
                 Get Free Counseling
                 <ArrowUpRight className="h-4 w-4" />

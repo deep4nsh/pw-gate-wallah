@@ -7,7 +7,7 @@ interface BrandLogoProps {
 export function BrandLogo({ compact = false }: BrandLogoProps) {
   return (
     <Link to="/" className="group inline-flex items-center gap-2.5 sm:gap-3 focus:outline-none">
-      <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-white p-1 shadow-[0_0_20px_rgba(255,255,255,0.12)] transition-transform duration-300 group-hover:scale-105">
+      <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-[#5A4BDA]/50 bg-white p-1 shadow-[0_0_22px_rgba(90,75,218,0.35)] transition-transform duration-300 group-hover:scale-105">
         <img
           src="/assets/pw-logo.png"
           alt="Physics Wallah Logo"
@@ -20,7 +20,7 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
             <span className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
               GATE WALLAH
             </span>
-            <span className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 font-mono-tech text-[9px] sm:text-[10px] font-medium tracking-widest text-zinc-300 uppercase">
+            <span className="rounded-full border border-[#5A4BDA]/50 bg-[#5A4BDA]/20 px-2 py-0.5 font-mono-tech text-[9px] sm:text-[10px] font-semibold tracking-widest text-[#D2CCFF] uppercase">
               PW
             </span>
           </div>

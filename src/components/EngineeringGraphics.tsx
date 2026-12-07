@@ -17,21 +17,18 @@ const FLOATING_BADGES = [
 export function EngineeringHeroGraphic() {
   return (
     <div className="relative mx-auto flex h-[340px] w-full max-w-[480px] select-none items-end justify-center sm:h-[420px] lg:h-[460px]">
-      {/* Subtle ambient glow behind portrait */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.10),transparent_65%)]" />
+      {/* Subtle ambient PW Indigo glow behind portrait */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(90,75,218,0.28),transparent_68%)]" />
 
-      {/* Large unframed transparent portrait */}
+      {/* Large unframed transparent portrait with smooth bottom fade */}
       <motion.img
         src="/assets/alakh-pandey.png"
         alt="Alakh Pandey Sir — Founder, Physics Wallah"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative z-10 h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_0_32px_rgba(255,255,255,0.08)]"
+        className="relative z-10 h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_0_32px_rgba(90,75,218,0.18)] [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)]"
       />
-
-      {/* Bottom smooth fade to black */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-black via-black/70 to-transparent" />
 
       {/* Floating tilted GATE stream elements around Alakh Sir */}
       {FLOATING_BADGES.map((badge) => (
@@ -53,9 +50,17 @@ export function EngineeringHeroGraphic() {
               delay: badge.delay,
             },
           }}
-          className={`pointer-events-none absolute z-30 flex items-center gap-1.5 rounded-xl border border-zinc-700/80 bg-zinc-950/90 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-3.5 sm:py-2 sm:text-xs ${badge.className}`}
+          className={`pointer-events-none absolute z-30 flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs ${
+            badge.label === 'AIR 01'
+              ? 'border-[#FBDE47]/60 bg-[#FBDE47]/15 text-[#FBDE47]'
+              : 'border-[#5A4BDA]/45 bg-[#1B2124]/90 text-[#D2CCFF]'
+          } ${badge.className}`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              badge.label === 'AIR 01' ? 'bg-[#FBDE47]' : 'bg-[#5A4BDA]'
+            }`}
+          />
           {badge.label}
         </motion.div>
       ))}
@@ -111,9 +116,9 @@ export function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-7 flex flex-col gap-2.5 border-b border-zinc-800 pb-5 sm:mb-10 sm:gap-3 sm:pb-6 md:flex-row md:items-end md:justify-between">
+    <div className="mb-7 flex flex-col gap-2.5 border-b border-zinc-800/90 pb-5 sm:mb-10 sm:gap-3 sm:pb-6 md:flex-row md:items-end md:justify-between">
       <div>
-        <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-500 uppercase sm:mb-2 sm:text-xs">
+        <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-[#D2CCFF]/80 uppercase sm:mb-2 sm:text-xs">
           {code}
         </div>
         <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">

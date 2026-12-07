@@ -56,8 +56,8 @@ export function StartCounselingPage() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left: Value Prop */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 font-mono-tech text-[10px] text-zinc-300 sm:px-3.5 sm:py-1.5 sm:text-xs">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-white" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3 py-1 font-mono-tech text-[10px] text-[#D2CCFF] sm:px-3.5 sm:py-1.5 sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FBDE47]" />
             PW GATE WALLAH · ADMISSION &amp; ROADMAP DESK
           </div>
 
@@ -78,7 +78,7 @@ export function StartCounselingPage() {
               'PYQ & Mock Test schedule tailored to college or working hours',
             ].map((item) => (
               <li key={item} className="flex items-start gap-3 text-sm text-zinc-300">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-white" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5A4BDA]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -109,10 +109,10 @@ export function StartCounselingPage() {
 
         {/* Right: Lead Form */}
         <div className="lg:col-span-6">
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8">
+          <div className="rounded-2xl border border-[#5A4BDA]/35 bg-[#111318] p-6 shadow-[0_16px_48px_rgba(90,75,218,0.12)] sm:p-8">
             {submitted ? (
               <div className="py-8 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-black">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#5A4BDA] text-white shadow-[0_8px_24px_rgba(90,75,218,0.4)]">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <h2 className="mt-5 font-display text-2xl font-bold text-white">
@@ -126,15 +126,15 @@ export function StartCounselingPage() {
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <Link
                     to="/playlists"
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-zinc-200"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#5A4BDA] px-6 py-3 text-sm font-semibold text-white hover:bg-[#4938C8]"
                   >
-                    <Play className="h-4 w-4 fill-black" />
+                    <Play className="h-4 w-4 fill-white" />
                     Start Watching {branch} Playlists
                   </Link>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="rounded-xl border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-300 hover:border-white hover:text-white"
+                    className="rounded-full border border-zinc-700 px-6 py-3 text-sm font-semibold text-zinc-300 hover:border-[#5A4BDA] hover:text-white"
                   >
                     Submit Another
                   </button>
@@ -225,7 +225,7 @@ export function StartCounselingPage() {
 
                 <button
                   type="submit"
-                  className="min-h-[48px] w-full rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-black transition-all hover:bg-zinc-200"
+                  className="min-h-[48px] w-full rounded-full bg-[#5A4BDA] px-6 py-3.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(90,75,218,0.35)] transition-all hover:bg-[#4938C8]"
                 >
                   Get Free GATE {branch} Roadmap →
                 </button>

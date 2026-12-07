@@ -18,17 +18,17 @@ export function Navbar() {
         <BrandLogo />
 
         {/* Desktop navigation */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1.5 md:flex">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                `rounded-full px-4 py-2 text-sm font-medium transition-all ${
                   isActive
-                    ? 'bg-zinc-900 text-white'
-                    : 'text-zinc-400 hover:bg-zinc-900/60 hover:text-white'
+                    ? 'border border-[#5A4BDA]/50 bg-[#5A4BDA]/20 text-[#D2CCFF]'
+                    : 'text-zinc-400 hover:bg-[#1B2124] hover:text-white'
                 }`
               }
             >
@@ -40,7 +40,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             to="/start"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black transition-all hover:bg-zinc-200"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#5A4BDA] px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(90,75,218,0.35)] transition-all hover:bg-[#4938C8]"
           >
             Free GATE Counseling
             <ArrowUpRight className="h-4 w-4" />
@@ -81,7 +81,7 @@ export function Navbar() {
             <Link
               to="/start"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black active:bg-zinc-200"
+              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#5A4BDA] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(90,75,218,0.35)] active:bg-[#312596]"
             >
               Free GATE Counseling
               <ArrowUpRight className="h-4 w-4" />

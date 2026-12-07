@@ -165,14 +165,14 @@ export function HomePage() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/90 px-3.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 sm:text-xs">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#D2CCFF] sm:text-xs">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBDE47]" />
               <span>PHYSICS WALLAH · GATE WALLAH</span>
             </div>
 
             <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Engineered for{' '}
-              <span className="underline decoration-zinc-600 decoration-2 underline-offset-4 sm:underline-offset-8">
+              <span className="bg-gradient-to-r from-[#D2CCFF] via-white to-[#FBDE47] bg-clip-text text-transparent underline decoration-[#5A4BDA] decoration-2 underline-offset-4 sm:underline-offset-8">
                 Top AIRs
               </span>
               .
@@ -187,14 +187,14 @@ export function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
               <a
                 href="#playlists"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black transition-all hover:bg-zinc-200 sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#5A4BDA] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(90,75,218,0.38)] transition-all hover:bg-[#4938C8] sm:w-auto"
               >
-                <Play className="h-4 w-4 fill-black" />
+                <Play className="h-4 w-4 fill-white" />
                 Explore Playlists
               </a>
               <Link
                 to="/start"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-zinc-500 hover:bg-zinc-900 sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#1B2124]/80 px-7 py-3.5 text-sm font-semibold text-[#D2CCFF] transition-all hover:border-[#5A4BDA] hover:bg-[#5A4BDA]/15 hover:text-white sm:w-auto"
               >
                 Free GATE Roadmap
                 <ArrowUpRight className="h-4 w-4" />
@@ -253,14 +253,19 @@ export function HomePage() {
                   key={stream.branch}
                   type="button"
                   onClick={() => handleSelectStream(stream.branch)}
-                  className={`group flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${idx === STREAM_HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  className={`group flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${idx === STREAM_HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
                     } ${isActive
-                      ? 'border-white bg-zinc-900 text-white'
-                      : 'border-zinc-800/80 bg-black/70 text-zinc-300 hover:border-zinc-600 hover:text-white'
+                      ? 'border-[#5A4BDA] bg-[#5A4BDA]/15 text-white shadow-[0_4px_18px_rgba(90,75,218,0.2)]'
+                      : 'border-zinc-800/80 bg-[#1B2124]/60 text-zinc-300 hover:border-[#5A4BDA]/50 hover:bg-[#1B2124] hover:text-white'
                     }`}
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 transition-colors group-hover:border-zinc-600">
-                    <Icon className="h-4 w-4 text-white" />
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${isActive
+                        ? 'border-[#5A4BDA]/60 bg-[#5A4BDA]/25 text-[#D2CCFF]'
+                        : 'border-zinc-800 bg-black/60 text-[#D2CCFF] group-hover:border-[#5A4BDA]/50'
+                      }`}
+                  >
+                    <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="font-mono-tech text-[10px] font-bold tracking-wider text-zinc-500">
@@ -295,9 +300,9 @@ export function HomePage() {
                   key={branch.id}
                   type="button"
                   onClick={() => setSelectedBranch(branch.id)}
-                  className={`min-h-[40px] shrink-0 rounded-lg border px-3.5 py-2 font-mono-tech text-xs font-medium transition-all ${active
-                      ? 'border-white bg-white text-black'
-                      : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white'
+                  className={`min-h-[40px] shrink-0 rounded-full border px-4 py-2 font-mono-tech text-xs font-medium transition-all ${active
+                      ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.35)]'
+                      : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
                     }`}
                 >
                   {branch.label}
@@ -313,7 +318,7 @@ export function HomePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search topic (e.g. Hashing, K-Map)..."
-              className="min-h-[44px] w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-10 text-base text-white placeholder-zinc-500 focus:border-white focus:outline-none sm:text-sm"
+              className="min-h-[44px] w-full rounded-full border border-zinc-800 bg-[#1B2124]/60 py-2.5 pr-10 pl-10 text-base text-white placeholder-zinc-500 focus:border-[#5A4BDA] focus:outline-none sm:text-sm"
             />
             {query && (
               <button
@@ -345,7 +350,7 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/80 transition-colors hover:border-zinc-600"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] transition-colors hover:border-[#5A4BDA]/60"
               >
                 <div>
                   {/* Playlist Thumbnail */}
@@ -363,16 +368,16 @@ export function HomePage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/20" />
 
                       <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                        <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[11px] font-bold text-black shadow">
+                        <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-white shadow">
                           {playlist.branch}
                         </span>
-                        <span className="rounded border border-white/20 bg-black/75 px-2 py-0.5 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
+                        <span className="rounded-full border border-[#D2CCFF]/25 bg-black/75 px-2.5 py-0.5 font-mono-tech text-[11px] text-[#D2CCFF] backdrop-blur-sm">
                           {playlist.level}
                         </span>
                       </div>
 
-                      <div className="absolute right-3.5 bottom-3.5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform duration-300 group-hover:scale-110">
-                        <Play className="ml-0.5 h-4 w-4 fill-black" />
+                      <div className="absolute right-3.5 bottom-3.5 flex h-11 w-11 items-center justify-center rounded-full bg-[#5A4BDA] text-white shadow-[0_6px_20px_rgba(90,75,218,0.45)] transition-transform duration-300 group-hover:scale-110">
+                        <Play className="ml-0.5 h-4 w-4 fill-white" />
                       </div>
 
                       <div className="absolute bottom-3.5 left-3.5 flex items-center gap-1.5 rounded bg-black/75 px-2.5 py-1 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
@@ -422,9 +427,9 @@ export function HomePage() {
                                     <Link
                                       key={`${video.id}-${ch.timeLabel}`}
                                       to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
-                                      className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
+                                      className="rounded-full border border-zinc-800 bg-[#1B2124]/60 px-3 py-1 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:bg-[#5A4BDA]/15 hover:text-[#D2CCFF]"
                                     >
-                                      <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
+                                      <span className="text-[#D2CCFF]/70">{ch.timeLabel}</span>{' '}
                                       {ch.title}
                                     </Link>
                                   ))}
@@ -439,19 +444,19 @@ export function HomePage() {
                 </div>
 
                 {/* Clean Action Footer */}
-                <div className="mx-5 mt-5 mb-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-zinc-900 pt-4 sm:mx-6 sm:mt-6 sm:mb-6">
+                <div className="mx-4 mt-5 mb-4 flex items-center justify-between gap-2 border-t border-zinc-800/70 pt-4 sm:mx-6 sm:mt-6 sm:mb-6">
                   <Link
                     to={`/playlists/${playlist.id}?video=${firstVideo?.id ?? ''}`}
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#5A4BDA] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_16px_rgba(90,75,218,0.3)] transition-colors hover:bg-[#4938C8] sm:px-5"
                   >
-                    <Play className="h-3.5 w-3.5 fill-black" />
+                    <Play className="h-3.5 w-3.5 shrink-0 fill-white" />
                     Watch Playlist
                   </Link>
 
                   <button
                     type="button"
                     onClick={() => toggleExpand(playlist.id)}
-                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 font-mono-tech text-[11px] text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
+                    className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1 rounded-full border border-[#5A4BDA]/35 bg-[#5A4BDA]/10 px-3 py-1.5 font-mono-tech text-[11px] text-[#D2CCFF] transition-colors hover:border-[#5A4BDA] hover:bg-[#5A4BDA]/20 hover:text-white sm:px-3.5"
                   >
                     {isExpanded ? (
                       <>
@@ -499,8 +504,8 @@ export function HomePage() {
 
           {/* Unframed Group Photo Collage */}
           <div className="relative mx-auto mt-4 flex max-w-5xl items-end justify-center pt-6 sm:mt-6 sm:pt-10">
-            {/* Subtle stage spotlight behind the group */}
-            <div className="pointer-events-none absolute inset-x-8 bottom-0 h-40 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14),transparent_70%)] blur-2xl" />
+            {/* Subtle PW Indigo stage spotlight behind the group */}
+            <div className="pointer-events-none absolute inset-x-8 bottom-0 h-44 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,75,218,0.28),transparent_70%)] blur-2xl" />
 
             <div className="flex w-full items-end justify-center -space-x-4 sm:-space-x-7 md:-space-x-10">
               {GATE_FACULTY.map((member, idx) => {
@@ -514,13 +519,15 @@ export function HomePage() {
                     onFocus={() => setActiveFacultyId(member.id)}
                     onClick={() => setActiveFacultyId(member.id)}
                     animate={{
-                      y: isActive ? -14 : 0,
-                      scale: isActive ? 1.09 : 0.98,
+                      scale: isActive ? 1.07 : 0.97,
                     }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                    style={{ zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)) }}
+                    style={{
+                      zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)),
+                      transformOrigin: 'bottom center',
+                    }}
                     className={`group relative h-[175px] w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${isActive
-                        ? 'opacity-100 drop-shadow-[0_0_28px_rgba(255,255,255,0.22)]'
+                        ? 'opacity-100 drop-shadow-[0_0_28px_rgba(90,75,218,0.35)]'
                         : 'opacity-75 hover:opacity-95'
                       }`}
                   >
@@ -543,9 +550,9 @@ export function HomePage() {
                   key={member.id}
                   type="button"
                   onClick={() => setActiveFacultyId(member.id)}
-                  className={`min-h-[36px] shrink-0 rounded-full border px-3 py-1 font-mono-tech text-[11px] font-medium transition-all ${isActive
-                      ? 'border-white bg-white text-black'
-                      : 'border-zinc-800 bg-zinc-950 text-zinc-400'
+                  className={`min-h-[36px] shrink-0 rounded-full border px-3.5 py-1 font-mono-tech text-[11px] font-medium transition-all ${isActive
+                      ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white'
+                      : 'border-zinc-800 bg-[#1B2124] text-zinc-400'
                     }`}
                 >
                   {member.name.replace(' Sir', '')}
@@ -563,11 +570,11 @@ export function HomePage() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.22 }}
-                className="rounded-2xl border border-zinc-700 bg-black/95 p-5 shadow-[0_16px_48px_rgba(0,0,0,0.85)] sm:p-7"
+                className="rounded-2xl border border-[#5A4BDA]/40 bg-[#111318]/95 p-5 shadow-[0_16px_48px_rgba(90,75,218,0.15)] sm:p-7"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-black">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A4BDA] px-3 py-0.5 font-mono-tech text-[10px] font-bold text-white">
                       <GraduationCap className="h-3 w-3" />
                       {activeFaculty.badge}
                     </span>
@@ -585,8 +592,8 @@ export function HomePage() {
                         onClick={() => setActiveFacultyId(m.id)}
                         aria-label={`View ${m.name}`}
                         className={`h-2 rounded-full transition-all ${m.id === activeFaculty.id
-                            ? 'w-6 bg-white'
-                            : 'w-2 bg-zinc-700 hover:bg-zinc-500'
+                            ? 'w-6 bg-[#5A4BDA]'
+                            : 'w-2 bg-zinc-700 hover:bg-[#D2CCFF]/60'
                           }`}
                       />
                     ))}
@@ -599,7 +606,7 @@ export function HomePage() {
                       key={cred}
                       className="flex items-start gap-2.5 text-xs leading-relaxed text-zinc-200 sm:text-sm"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBDE47]" />
                       <span>{cred}</span>
                     </li>
                   ))}
@@ -629,14 +636,14 @@ export function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
                   <div>
-                    <span className="inline-block rounded bg-white px-2 py-0.5 font-mono-tech text-[10px] font-bold text-black">
+                    <span className="inline-block rounded-full bg-[#FBDE47] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#1B2124]">
                       HALL OF EXCELLENCE
                     </span>
                     <div className="mt-1.5 font-display text-lg font-bold text-white sm:text-xl">
                       PW GATE Wallah Celebrations
                     </div>
                   </div>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:scale-110">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#5A4BDA] text-white shadow-lg transition-transform group-hover:scale-110">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -645,7 +652,7 @@ export function HomePage() {
 
             {/* Right: Top Rankers Mini Strip + CTA */}
             <div className="lg:col-span-6">
-              <div className="font-mono-tech text-xs tracking-[0.2em] text-zinc-500 uppercase">
+              <div className="font-mono-tech text-xs tracking-[0.2em] text-[#D2CCFF]/80 uppercase">
                 // 03 · HALL OF RANKERS
               </div>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -662,12 +669,12 @@ export function HomePage() {
                   <Link
                     key={ranker.id}
                     to="/results"
-                    className="group relative overflow-hidden rounded-xl border border-zinc-800 bg-black p-2 text-center transition-colors hover:border-zinc-500"
+                    className="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-[#111318] p-2 text-center transition-colors hover:border-[#5A4BDA]/60"
                   >
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-zinc-800 bg-zinc-950 font-display text-xs font-bold text-white">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#5A4BDA]/40 bg-zinc-950 font-display text-xs font-bold text-white">
                       <MiniRankerAvatar name={ranker.name} photoUrl={ranker.photoUrl} />
                     </div>
-                    <div className="mt-2 inline-flex items-center gap-0.5 font-mono-tech text-[10px] font-bold text-white">
+                    <div className="mt-2 inline-flex items-center gap-0.5 font-mono-tech text-[10px] font-bold text-[#FBDE47]">
                       <Trophy className="h-2.5 w-2.5" />
                       AIR {ranker.rank}
                     </div>
@@ -681,7 +688,7 @@ export function HomePage() {
               <div className="mt-7">
                 <Link
                   to="/results"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 sm:w-auto"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#5A4BDA] px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(90,75,218,0.35)] transition-colors hover:bg-[#4938C8] sm:w-auto"
                 >
                   Explore Past Results &amp; Celebrations
                   <ArrowRight className="h-4 w-4" />

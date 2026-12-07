@@ -185,10 +185,10 @@ export function PlaylistPlayerPage() {
                 <Link
                   key={pl.id}
                   to={`/playlists/${pl.id}`}
-                  className={`shrink-0 rounded-lg border px-3.5 py-2 text-xs font-medium transition-all ${
+                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition-all ${
                     isSelected
-                      ? 'border-white bg-white text-black'
-                      : 'border-zinc-800 bg-black text-zinc-400 hover:border-zinc-600 hover:text-white'
+                      ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.3)]'
+                      : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
                   }`}
                 >
                   <span className="mr-1.5 font-mono-tech font-bold">[{pl.branch}]</span>
@@ -210,7 +210,7 @@ export function PlaylistPlayerPage() {
               {activeVideo && (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-black px-3 py-2 font-mono-tech text-[11px] sm:px-4 sm:py-2.5">
                   <div className="flex min-w-0 items-center gap-2 text-zinc-300">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-white" />
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#5A4BDA]" />
                     <span className="truncate">
                       LECTURE {activeIndex + 1} OF {videos.length}
                       {activeChapter ? ` · CHAPTER: ${activeChapter.title}` : ''}
@@ -247,7 +247,7 @@ export function PlaylistPlayerPage() {
                       type="button"
                       disabled={!prevVideo}
                       onClick={() => prevVideo && selectVideo(prevVideo.id, 0)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full border border-zinc-800 bg-[#1B2124]/60 px-4 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-[#D2CCFF] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                       Previous
@@ -256,7 +256,7 @@ export function PlaylistPlayerPage() {
                       type="button"
                       disabled={!nextVideo}
                       onClick={() => nextVideo && selectVideo(nextVideo.id, 0)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full border border-zinc-800 bg-[#1B2124]/60 px-4 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-[#D2CCFF] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Next Lecture
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -266,10 +266,10 @@ export function PlaylistPlayerPage() {
                   <button
                     type="button"
                     onClick={() => toggleCompleted(activeVideo.id)}
-                    className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all sm:w-auto ${
+                    className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all sm:w-auto ${
                       completedIds.includes(activeVideo.id)
-                        ? 'border-white bg-white text-black'
-                        : 'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-white'
+                        ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.3)]'
+                        : 'border-[#5A4BDA]/40 bg-[#1B2124] text-[#D2CCFF] hover:border-[#5A4BDA] hover:text-white'
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -284,7 +284,7 @@ export function PlaylistPlayerPage() {
               {activeVideo && (
                 <div className="border-t border-zinc-800 p-4 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
-                    <span className="rounded bg-white px-2 py-0.5 font-bold text-black">
+                    <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-bold text-white">
                       {activePlaylist.branch}
                     </span>
                     {parsedMeta.lectureCode && (
@@ -339,10 +339,10 @@ export function PlaylistPlayerPage() {
                               key={`${ch.timeLabel}-${ch.title}`}
                               type="button"
                               onClick={() => selectVideo(activeVideo.id, ch.seconds)}
-                              className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-xs transition-all ${
+                              className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-xs transition-all ${
                                 isCurrent
-                                  ? 'border-white bg-zinc-900 text-white'
-                                  : 'border-zinc-800/80 bg-zinc-950 text-zinc-300 hover:border-zinc-600 hover:text-white'
+                                  ? 'border-[#5A4BDA] bg-[#5A4BDA]/15 text-white'
+                                  : 'border-zinc-800/80 bg-[#111318] text-zinc-300 hover:border-[#5A4BDA]/50 hover:text-white'
                               }`}
                             >
                               <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 font-mono-tech text-[11px] text-white">
@@ -393,21 +393,21 @@ export function PlaylistPlayerPage() {
                       onClick={() => selectVideo(video.id, 0)}
                       className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
                         isActive
-                          ? 'border-white bg-zinc-900'
-                          : 'border-zinc-800/80 bg-black hover:border-zinc-600'
+                          ? 'border-[#5A4BDA] bg-[#5A4BDA]/15'
+                          : 'border-zinc-800/80 bg-black hover:border-[#5A4BDA]/50'
                       }`}
                     >
                       <div
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono-tech text-xs font-bold ${
                           isActive
-                            ? 'bg-white text-black'
+                            ? 'bg-[#5A4BDA] text-white'
                             : isDone
-                            ? 'border border-zinc-600 bg-zinc-900 text-white'
+                            ? 'border border-[#5A4BDA]/50 bg-[#5A4BDA]/20 text-[#D2CCFF]'
                             : 'bg-zinc-900 text-zinc-400'
                         }`}
                       >
                         {isActive ? (
-                          <Play className="h-3.5 w-3.5 fill-black" />
+                          <Play className="h-3.5 w-3.5 fill-white" />
                         ) : isDone ? (
                           <CheckCircle2 className="h-3.5 w-3.5" />
                         ) : (
@@ -439,7 +439,7 @@ export function PlaylistPlayerPage() {
                 </p>
                 <Link
                   to="/start"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-black hover:bg-zinc-200"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#5A4BDA] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_4px_16px_rgba(90,75,218,0.3)] hover:bg-[#4938C8]"
                 >
                   Get Free GATE Roadmap
                   <ArrowUpRight className="h-3.5 w-3.5" />
