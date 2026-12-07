@@ -20,14 +20,14 @@ export function EngineeringHeroGraphic() {
       {/* Subtle ambient glow behind portrait */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.10),transparent_65%)]" />
 
-      {/* Large unframed portrait seamlessly blended into black */}
+      {/* Large unframed transparent portrait */}
       <motion.img
-        src="/assets/alakh-pandey.jpg"
+        src="/assets/alakh-pandey.png"
         alt="Alakh Pandey Sir — Founder, Physics Wallah"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative z-10 h-full w-auto max-w-full object-contain object-bottom [mask-image:radial-gradient(ellipse_78%_84%_at_50%_45%,black_58%,transparent_100%)]"
+        className="relative z-10 h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_0_32px_rgba(255,255,255,0.08)]"
       />
 
       {/* Bottom smooth fade to black */}
