@@ -4,18 +4,22 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   ChevronDown,
   ChevronUp,
   Clock,
   Compass,
+  Cpu,
+  Database,
+  Flame,
   Play,
+  Radio,
   Search,
-  Sparkles,
   Trophy,
   X,
+  Zap,
 } from 'lucide-react';
-import { GATE_PLAYLISTS, GATE_RESULTS } from '../data/gateData';
+import { GATE_PLAYLISTS } from '../data/gateData';
+import { CSV_RANKERS_SORTED, getDriveThumbnailUrl } from '../data/gateResultsCsvData';
 import type { GateBranch } from '../types/gate';
 import { parseChaptersFromDescription, parseTopicFromTitle } from '../utils/youtubeParser';
 import {
@@ -28,10 +32,49 @@ const BRANCHES: { id: GateBranch; label: string }[] = [
   { id: 'ALL', label: 'All Streams' },
   { id: 'CS', label: 'CS & IT' },
   { id: 'EC', label: 'ECE' },
-  { id: 'EE', label: 'Electrical (EE)' },
-  { id: 'ME', label: 'Mechanical (ME)' },
-  { id: 'DA', label: 'Data Science (DA)' },
+  { id: 'EE', label: 'Electrical' },
+  { id: 'ME', label: 'Mechanical' },
+  { id: 'DA', label: 'Data Science' },
 ];
+
+const STREAM_HIGHLIGHTS: {
+  branch: Exclude<GateBranch, 'ALL'>;
+  name: string;
+  icon: typeof Cpu;
+}[] = [
+  { branch: 'CS', name: 'Computer Science', icon: Cpu },
+  { branch: 'EC', name: 'Electronics', icon: Radio },
+  { branch: 'EE', name: 'Electrical', icon: Zap },
+  { branch: 'ME', name: 'Mechanical', icon: Flame },
+  { branch: 'DA', name: 'Data Science & AI', icon: Database },
+];
+
+function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }) {
+  const [failed, setFailed] = useState(false);
+  const thumb = getDriveThumbnailUrl(photoUrl, 300);
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('')
+    .toUpperCase();
+
+  if (!thumb || failed) {
+    return <span>{initials}</span>;
+  }
+
+  return (
+    <img
+      src={thumb}
+      alt={name}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="h-full w-full object-cover object-top"
+    />
+  );
+}
 
 export function HomePage() {
   const [selectedBranch, setSelectedBranch] = useState<GateBranch>('ALL');
@@ -40,6 +83,11 @@ export function HomePage() {
 
   const toggleExpand = (id: string) => {
     setExpandedPlaylists((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleSelectStream = (branch: GateBranch) => {
+    setSelectedBranch(branch);
+    document.getElementById('playlists')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const filteredPlaylists = useMemo(() => {
@@ -60,24 +108,26 @@ export function HomePage() {
     });
   }, [selectedBranch, query]);
 
+  const topRankersPreview = useMemo(() => CSV_RANKERS_SORTED.slice(0, 6), []);
+
   return (
     <div className="bg-black text-white">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden border-b border-zinc-800 bg-engineering-grid">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/90 px-3 py-1 font-mono-tech text-[10px] text-zinc-300 sm:mb-5 sm:px-3.5 sm:py-1.5 sm:text-xs">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white sm:h-2 sm:w-2" />
-              <span>PHYSICS WALLAH · GATE WALLAH FREE LEARNING HUB</span>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/90 px-3.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 sm:text-xs">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+              <span>PHYSICS WALLAH · GATE WALLAH</span>
             </div>
 
-            <h1 className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Engineered for{' '}
               <span className="underline decoration-zinc-600 decoration-2 underline-offset-4 sm:underline-offset-8">
                 Top AIRs
@@ -87,32 +137,31 @@ export function HomePage() {
               Every Playlist. Every Chapter.
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
-              Pick your GATE stream, jump to any timestamped chapter, and learn
-              distraction-free from official GATE Wallah playlists.
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Jump straight to any timestamped GATE topic and learn distraction-free.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
               <a
                 href="#playlists"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black transition-all hover:bg-zinc-200 sm:w-auto"
               >
                 <Play className="h-4 w-4 fill-black" />
-                Browse Playlists &amp; Chapters
+                Explore Playlists
               </a>
               <Link
                 to="/start"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-zinc-500 hover:bg-zinc-900 sm:w-auto"
               >
-                Get Free GATE Roadmap
+                Free GATE Roadmap
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
             {/* Quick stats */}
-            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-zinc-800/80 pt-6 sm:mt-10 sm:gap-6 sm:pt-7">
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-zinc-800/80 pt-7 sm:gap-8">
               <div>
-                <div className="font-display text-xl font-bold text-white sm:text-3xl">
+                <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                   <AnimatedCounter target={1500} suffix="+" />
                 </div>
                 <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
@@ -120,7 +169,7 @@ export function HomePage() {
                 </div>
               </div>
               <div>
-                <div className="font-display text-xl font-bold text-white sm:text-3xl">
+                <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                   <AnimatedCounter target={420} suffix="+" />
                 </div>
                 <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
@@ -128,7 +177,7 @@ export function HomePage() {
                 </div>
               </div>
               <div>
-                <div className="font-display text-xl font-bold text-white sm:text-3xl">
+                <div className="font-display text-2xl font-bold text-white sm:text-3xl">
                   <AnimatedCounter target={5} />
                 </div>
                 <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
@@ -149,52 +198,52 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3-STEP STUDENT GUIDE */}
-      <section className="border-b border-zinc-800 bg-zinc-950/50">
-        <div className="mx-auto grid max-w-7xl gap-3 px-4 py-5 sm:grid-cols-3 sm:gap-4 sm:px-6 sm:py-6 lg:px-8">
-          {[
-            {
-              step: '01',
-              title: 'Pick Your Stream',
-              desc: 'CS, EC, EE, ME, or Data Science.',
-            },
-            {
-              step: '02',
-              title: 'Find Your Topic',
-              desc: 'Search or preview lecture chapters.',
-            },
-            {
-              step: '03',
-              title: 'Watch Distraction-Free',
-              desc: 'Jump straight to the exact minute.',
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="flex items-center gap-3 rounded-xl border border-zinc-800/70 bg-black/70 px-4 py-3.5"
-            >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white font-mono-tech text-xs font-bold text-black">
-                {item.step}
-              </span>
-              <div>
-                <div className="text-sm font-semibold text-white">{item.title}</div>
-                <p className="text-xs text-zinc-400">{item.desc}</p>
-              </div>
-            </div>
-          ))}
+      {/* INTERACTIVE STREAM QUICK-SELECT */}
+      <section className="border-b border-zinc-800/80 bg-zinc-950/40">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {STREAM_HIGHLIGHTS.map((stream) => {
+              const Icon = stream.icon;
+              const isActive = selectedBranch === stream.branch;
+              return (
+                <button
+                  key={stream.branch}
+                  type="button"
+                  onClick={() => handleSelectStream(stream.branch)}
+                  className={`group flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all ${
+                    isActive
+                      ? 'border-white bg-zinc-900 text-white'
+                      : 'border-zinc-800/80 bg-black/70 text-zinc-300 hover:border-zinc-600 hover:text-white'
+                  }`}
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 transition-colors group-hover:border-zinc-600">
+                    <Icon className="h-4 w-4 text-white" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-mono-tech text-[10px] font-bold tracking-wider text-zinc-500">
+                      GATE {stream.branch}
+                    </div>
+                    <div className="truncate text-xs font-semibold text-white sm:text-sm">
+                      {stream.name}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* PLAYLISTS & PARSED CHAPTERS DIRECTORY */}
-      <section id="playlists" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+      {/* PLAYLISTS DIRECTORY */}
+      <section id="playlists" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8">
         <SectionHeader
-          code="// 01 · PLAYLIST & CHAPTER INDEX"
-          title="GATE Wallah Playlists & Chapters"
-          subtitle="Click any lecture or timestamped chapter below to open the YouTube player at that exact topic."
+          code="// 01 · PLAYLIST INDEX"
+          title="Free GATE Playlists"
+          subtitle="Tap any playlist to launch the chapter-indexed player."
         />
 
         {/* Filter & Search Bar */}
-        <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {BRANCHES.map((branch) => {
               const active = selectedBranch === branch.id;
@@ -221,7 +270,7 @@ export function HomePage() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search chapter (e.g. Hashing, K-Map)..."
+              placeholder="Search topic (e.g. Hashing, K-Map)..."
               className="min-h-[44px] w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-10 text-base text-white placeholder-zinc-500 focus:border-white focus:outline-none sm:text-sm"
             />
             {query && (
@@ -237,8 +286,8 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Playlist Cards Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
+        {/* Spacious Playlist Cards Grid */}
+        <div className="grid gap-7 md:grid-cols-2">
           {filteredPlaylists.map((playlist, idx) => {
             const firstVideo = playlist.videos[0];
             const isExpanded =
@@ -269,9 +318,9 @@ export function HomePage() {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/25" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/20" />
 
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
                         <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[11px] font-bold text-black shadow">
                           {playlist.branch}
                         </span>
@@ -280,11 +329,11 @@ export function HomePage() {
                         </span>
                       </div>
 
-                      <div className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform duration-300 group-hover:scale-110">
+                      <div className="absolute right-3.5 bottom-3.5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform duration-300 group-hover:scale-110">
                         <Play className="ml-0.5 h-4 w-4 fill-black" />
                       </div>
 
-                      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded bg-black/75 px-2.5 py-1 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
+                      <div className="absolute bottom-3.5 left-3.5 flex items-center gap-1.5 rounded bg-black/75 px-2.5 py-1 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
                         <Clock className="h-3 w-3" />
                         {playlist.totalHours} · {playlist.videos.length} Lectures
                       </div>
@@ -292,108 +341,86 @@ export function HomePage() {
                   )}
 
                   <div className="p-5 pb-0 sm:p-6 sm:pb-0">
-                    <h3 className="font-display text-xl font-bold leading-snug text-white">
+                    <h3 className="line-clamp-2 font-display text-lg font-bold leading-snug text-white sm:text-xl">
                       {playlist.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                      {playlist.tagline}
-                    </p>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-zinc-500">
-                      <span>{playlist.channelName}</span>
-                      <span>•</span>
-                      <span className="text-zinc-300">{playlist.instructor}</span>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-zinc-400">
+                      <span className="text-zinc-200">{playlist.instructor}</span>
+                      <span className="text-zinc-600">•</span>
+                      <span>{allChapters.length} Chapters</span>
                     </div>
 
-                    {/* Clean Collapsible Chapter Preview */}
-                    <div className="mt-4 rounded-xl border border-zinc-800/80 bg-black/60 px-3.5 py-2.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleExpand(playlist.id)}
-                        className="flex w-full items-center justify-between gap-2 py-1 text-left font-mono-tech text-xs text-zinc-300 hover:text-white"
-                      >
-                        <span className="flex items-center gap-2">
-                          <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
-                          <span>
-                            {playlist.videos.length} Lectures · {allChapters.length} Chapters
-                          </span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
-                          {isExpanded ? (
-                            <>
-                              Hide <ChevronUp className="h-3.5 w-3.5" />
-                            </>
-                          ) : (
-                            <>
-                              Preview <ChevronDown className="h-3.5 w-3.5" />
-                            </>
-                          )}
-                        </span>
-                      </button>
+                    {isExpanded && (
+                      <div className="mt-4 space-y-3 rounded-xl border border-zinc-800/80 bg-black/60 p-3.5">
+                        {playlist.videos.map((video) => {
+                          const meta = parseTopicFromTitle(video.title);
+                          const chapters = parseChaptersFromDescription(video.description);
 
-                      {isExpanded && (
-                        <div className="mt-3 space-y-3 border-t border-zinc-900 pt-3">
-                          {playlist.videos.map((video) => {
-                            const meta = parseTopicFromTitle(video.title);
-                            const chapters = parseChaptersFromDescription(video.description);
-
-                            return (
-                              <div
-                                key={video.id}
-                                className="border-b border-zinc-900 pb-3 last:border-b-0 last:pb-0"
+                          return (
+                            <div
+                              key={video.id}
+                              className="border-b border-zinc-900 pb-3 last:border-b-0 last:pb-0"
+                            >
+                              <Link
+                                to={`/playlists/${playlist.id}?video=${video.id}`}
+                                className="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-100 hover:text-white"
                               >
-                                <Link
-                                  to={`/playlists/${playlist.id}?video=${video.id}`}
-                                  className="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-100 hover:text-white"
-                                >
-                                  <span className="truncate">
-                                    {meta.lectureCode ? `${meta.lectureCode} · ` : ''}
-                                    {meta.topic}
-                                  </span>
-                                  <span className="shrink-0 font-mono-tech text-[11px] text-zinc-500">
-                                    {video.duration}
-                                  </span>
-                                </Link>
-                                {chapters.length > 0 && (
-                                  <div className="mt-2 flex flex-wrap gap-1.5">
-                                    {chapters.map((ch) => (
-                                      <Link
-                                        key={`${video.id}-${ch.timeLabel}`}
-                                        to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
-                                        title={`Watch "${ch.title}" starting at ${ch.timeLabel}`}
-                                        className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
-                                      >
-                                        <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
-                                        {ch.title}
-                                      </Link>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
+                                <span className="truncate">
+                                  {meta.lectureCode ? `${meta.lectureCode} · ` : ''}
+                                  {meta.topic}
+                                </span>
+                                <span className="shrink-0 font-mono-tech text-[11px] text-zinc-500">
+                                  {video.duration}
+                                </span>
+                              </Link>
+                              {chapters.length > 0 && (
+                                <div className="mt-2 flex flex-wrap gap-1.5">
+                                  {chapters.map((ch) => (
+                                    <Link
+                                      key={`${video.id}-${ch.timeLabel}`}
+                                      to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
+                                      className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
+                                    >
+                                      <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
+                                      {ch.title}
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Action Footer */}
-                <div className="mx-5 mt-5 mb-5 flex flex-col gap-3 border-t border-zinc-900 pt-4 sm:mx-6 sm:mt-6 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+                {/* Clean Action Footer */}
+                <div className="mx-5 mt-5 mb-5 flex items-center justify-between gap-3 border-t border-zinc-900 pt-4 sm:mx-6 sm:mt-6 sm:mb-6">
                   <Link
                     to={`/playlists/${playlist.id}?video=${firstVideo?.id ?? ''}`}
-                    className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-zinc-200 sm:w-auto"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
                   >
                     <Play className="h-3.5 w-3.5 fill-black" />
-                    Start Watching Playlist
+                    Watch Playlist
                   </Link>
-                  <Link
-                    to={`/playlists/${playlist.id}`}
-                    className="inline-flex min-h-[36px] items-center justify-center gap-1 font-mono-tech text-xs text-zinc-400 hover:text-white sm:justify-start"
+
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(playlist.id)}
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 font-mono-tech text-[11px] text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
                   >
-                    Open Player
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                    {isExpanded ? (
+                      <>
+                        Hide Chapters <ChevronUp className="h-3.5 w-3.5" />
+                      </>
+                    ) : (
+                      <>
+                        Chapters ({allChapters.length}) <ChevronDown className="h-3.5 w-3.5" />
+                      </>
+                    )}
+                  </button>
                 </div>
               </motion.article>
             );
@@ -405,9 +432,6 @@ export function HomePage() {
             <Compass className="mx-auto h-8 w-8 text-zinc-600" />
             <p className="mt-3 font-display text-lg text-white">
               No matching playlists or chapters found.
-            </p>
-            <p className="mt-1 text-sm text-zinc-400">
-              Try clearing your search or switching back to &ldquo;All Streams&rdquo;.
             </p>
             <button
               type="button"
@@ -423,58 +447,84 @@ export function HomePage() {
         )}
       </section>
 
-      {/* RESULTS PREVIEW STRIP */}
+      {/* VISUAL RESULTS & CELEBRATION SHOWCASE */}
       <section className="border-t border-zinc-800 bg-zinc-950/60">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-          <SectionHeader
-            code="// 02 · PROVEN OUTCOMES"
-            title="Past Results & GATE Wallah Appreciation"
-            subtitle="Real All India Rankers who turned free GATE Wallah playlists and structured mentorship into IIT & PSU offers."
-          />
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {GATE_RESULTS.slice(0, 3).map((res) => (
-              <div
-                key={res.id}
-                className="rounded-2xl border border-zinc-800 bg-black p-6 transition-colors hover:border-zinc-600"
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            {/* Left: Celebration Visual */}
+            <div className="lg:col-span-6">
+              <Link
+                to="/results"
+                className="group relative block overflow-hidden rounded-2xl border border-zinc-800 bg-black"
               >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded bg-white px-2.5 py-1 font-mono-tech text-xs font-bold text-black">
-                    <Trophy className="h-3.5 w-3.5" />
-                    AIR {res.air}
-                  </span>
-                  <span className="font-mono-tech text-xs text-zinc-400">
-                    GATE {res.branch} · {res.year}
+                <img
+                  src="/assets/celeb/DSC00081.jpg"
+                  alt="GATE Wallah Result Celebration"
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
+                  <div>
+                    <span className="inline-block rounded bg-white px-2 py-0.5 font-mono-tech text-[10px] font-bold text-black">
+                      3 YEARS OF RESULTS
+                    </span>
+                    <div className="mt-1.5 font-display text-lg font-bold text-white sm:text-xl">
+                      PW GATE Wallah Celebrations
+                    </div>
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:scale-110">
+                    <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-bold text-white">{res.name}</h3>
-                <p className="font-mono-tech text-xs text-zinc-400">{res.college}</p>
-                <p className="mt-4 text-sm leading-relaxed text-zinc-300">“{res.quote}”</p>
-              </div>
-            ))}
-          </div>
+              </Link>
+            </div>
 
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-800 bg-black p-5 sm:mt-10 sm:flex-row sm:items-center sm:p-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950">
-                <Sparkles className="h-5 w-5 text-white" />
+            {/* Right: Top Rankers Mini Strip + CTA */}
+            <div className="lg:col-span-6">
+              <div className="font-mono-tech text-xs tracking-[0.2em] text-zinc-500 uppercase">
+                // 02 · HALL OF RANKERS
               </div>
-              <div>
-                <div className="font-display text-base font-semibold text-white">
-                  Explore All Rankers &amp; Student Appreciation Wall
-                </div>
-                <div className="text-xs text-zinc-400">
-                  Filter by CS, EC, EE, ME &amp; DA to see verified scorecards and stories.
-                </div>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Proven All India Rankers
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Explore 81+ verified top rankers, celebration galleries, and official PW topper
+                interviews.
+              </p>
+
+              {/* Compact Top Rankers Strip */}
+              <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-6">
+                {topRankersPreview.map((ranker) => (
+                  <Link
+                    key={ranker.id}
+                    to="/results"
+                    className="group relative overflow-hidden rounded-xl border border-zinc-800 bg-black p-2 text-center transition-colors hover:border-zinc-500"
+                  >
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-zinc-800 bg-zinc-950 font-display text-xs font-bold text-white">
+                      <MiniRankerAvatar name={ranker.name} photoUrl={ranker.photoUrl} />
+                    </div>
+                    <div className="mt-2 inline-flex items-center gap-0.5 font-mono-tech text-[10px] font-bold text-white">
+                      <Trophy className="h-2.5 w-2.5" />
+                      AIR {ranker.rank}
+                    </div>
+                    <div className="truncate font-mono-tech text-[9px] text-zinc-500">
+                      {ranker.branch}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-7">
+                <Link
+                  to="/results"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 sm:w-auto"
+                >
+                  Explore Past Results &amp; Celebrations
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
-            <Link
-              to="/results"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 sm:w-auto"
-            >
-              View Results Page
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>
