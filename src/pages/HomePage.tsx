@@ -509,12 +509,6 @@ export function HomePage() {
             <div className="flex w-full items-end justify-center -space-x-4 sm:-space-x-7 md:-space-x-10">
               {GATE_FACULTY.map((member, idx) => {
                 const isActive = member.id === activeFaculty.id;
-                const heightClass =
-                  idx === 2
-                    ? 'h-[175px] sm:h-[300px] md:h-[360px]'
-                    : idx === 1 || idx === 3
-                    ? 'h-[165px] sm:h-[280px] md:h-[335px]'
-                    : 'h-[155px] sm:h-[260px] md:h-[310px]';
 
                 return (
                   <motion.button
@@ -525,14 +519,14 @@ export function HomePage() {
                     onClick={() => setActiveFacultyId(member.id)}
                     animate={{
                       y: isActive ? -14 : 0,
-                      scale: isActive ? 1.09 : 0.96,
+                      scale: isActive ? 1.09 : 0.98,
                     }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                     style={{ zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)) }}
-                    className={`group relative w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none ${heightClass} ${
+                    className={`group relative h-[175px] w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${
                       isActive
                         ? 'opacity-100 drop-shadow-[0_0_28px_rgba(255,255,255,0.22)]'
-                        : 'opacity-70 hover:opacity-95'
+                        : 'opacity-75 hover:opacity-95'
                     }`}
                   >
                     <FacultyBWPhoto name={member.name} photoUrl={member.photoUrl} />
