@@ -43,12 +43,12 @@ const STREAM_HIGHLIGHTS: {
   name: string;
   icon: typeof Cpu;
 }[] = [
-  { branch: 'CS', name: 'Computer Science', icon: Cpu },
-  { branch: 'EC', name: 'Electronics', icon: Radio },
-  { branch: 'EE', name: 'Electrical', icon: Zap },
-  { branch: 'ME', name: 'Mechanical', icon: Flame },
-  { branch: 'DA', name: 'Data Science & AI', icon: Database },
-];
+    { branch: 'CS', name: 'Computer Science', icon: Cpu },
+    { branch: 'EC', name: 'Electronics', icon: Radio },
+    { branch: 'EE', name: 'Electrical', icon: Zap },
+    { branch: 'ME', name: 'Mechanical', icon: Flame },
+    { branch: 'DA', name: 'Data Science & AI', icon: Database },
+  ];
 
 function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }) {
   const [failed, setFailed] = useState(false);
@@ -253,13 +253,11 @@ export function HomePage() {
                   key={stream.branch}
                   type="button"
                   onClick={() => handleSelectStream(stream.branch)}
-                  className={`group flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${
-                    idx === STREAM_HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                  } ${
-                    isActive
+                  className={`group flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${idx === STREAM_HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                    } ${isActive
                       ? 'border-white bg-zinc-900 text-white'
                       : 'border-zinc-800/80 bg-black/70 text-zinc-300 hover:border-zinc-600 hover:text-white'
-                  }`}
+                    }`}
                 >
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 transition-colors group-hover:border-zinc-600">
                     <Icon className="h-4 w-4 text-white" />
@@ -297,11 +295,10 @@ export function HomePage() {
                   key={branch.id}
                   type="button"
                   onClick={() => setSelectedBranch(branch.id)}
-                  className={`min-h-[40px] shrink-0 rounded-lg border px-3.5 py-2 font-mono-tech text-xs font-medium transition-all ${
-                    active
+                  className={`min-h-[40px] shrink-0 rounded-lg border px-3.5 py-2 font-mono-tech text-xs font-medium transition-all ${active
                       ? 'border-white bg-white text-black'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {branch.label}
                 </button>
@@ -498,7 +495,6 @@ export function HomePage() {
           <SectionHeader
             code="// 02 · INDIA'S TOP GATE EDUCATORS"
             title="Learn From Proven Mentors"
-            subtitle="Hover on desktop or tap on mobile to spotlight each faculty member."
           />
 
           {/* Unframed Group Photo Collage */}
@@ -523,11 +519,10 @@ export function HomePage() {
                     }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                     style={{ zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)) }}
-                    className={`group relative h-[175px] w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${
-                      isActive
+                    className={`group relative h-[175px] w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${isActive
                         ? 'opacity-100 drop-shadow-[0_0_28px_rgba(255,255,255,0.22)]'
                         : 'opacity-75 hover:opacity-95'
-                    }`}
+                      }`}
                   >
                     <FacultyBWPhoto name={member.name} photoUrl={member.photoUrl} />
                   </motion.button>
@@ -548,11 +543,10 @@ export function HomePage() {
                   key={member.id}
                   type="button"
                   onClick={() => setActiveFacultyId(member.id)}
-                  className={`min-h-[36px] shrink-0 rounded-full border px-3 py-1 font-mono-tech text-[11px] font-medium transition-all ${
-                    isActive
+                  className={`min-h-[36px] shrink-0 rounded-full border px-3 py-1 font-mono-tech text-[11px] font-medium transition-all ${isActive
                       ? 'border-white bg-white text-black'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400'
-                  }`}
+                    }`}
                 >
                   {member.name.replace(' Sir', '')}
                 </button>
@@ -590,11 +584,10 @@ export function HomePage() {
                         type="button"
                         onClick={() => setActiveFacultyId(m.id)}
                         aria-label={`View ${m.name}`}
-                        className={`h-2 rounded-full transition-all ${
-                          m.id === activeFaculty.id
+                        className={`h-2 rounded-full transition-all ${m.id === activeFaculty.id
                             ? 'w-6 bg-white'
                             : 'w-2 bg-zinc-700 hover:bg-zinc-500'
-                        }`}
+                          }`}
                       />
                     ))}
                   </div>
