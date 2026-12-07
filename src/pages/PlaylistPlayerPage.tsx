@@ -153,9 +153,9 @@ export function PlaylistPlayerPage() {
   const completedCount = videos.filter((v) => completedIds.includes(v.id)).length;
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-black text-white">
       {/* Top Breadcrumb + Playlist Switcher Strip */}
-      <div className="border-b border-zinc-800 bg-zinc-950/80">
+      <div className="overflow-hidden border-b border-zinc-800 bg-zinc-950/80">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
             <Link
@@ -178,7 +178,7 @@ export function PlaylistPlayerPage() {
             </div>
           </div>
 
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0">
+          <div className="flex w-full gap-2 overflow-x-auto pb-1 no-scrollbar">
             {GATE_PLAYLISTS.map((pl) => {
               const isSelected = pl.id === activePlaylist.id;
               return (
@@ -204,7 +204,7 @@ export function PlaylistPlayerPage() {
       <div ref={playerTopRef} className="mx-auto max-w-7xl px-0 pt-0 pb-8 sm:px-6 sm:py-8 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* LEFT: YouTube Video Player + Parsed Chapters */}
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <div className="overflow-hidden border-y border-zinc-800 bg-zinc-950 shadow-2xl sm:rounded-2xl sm:border">
               {/* Now Playing Banner */}
               {activeVideo && (
@@ -339,7 +339,7 @@ export function PlaylistPlayerPage() {
                               key={`${ch.timeLabel}-${ch.title}`}
                               type="button"
                               onClick={() => selectVideo(activeVideo.id, ch.seconds)}
-                              className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-xs transition-all ${
+                              className={`flex w-full min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-xs transition-all ${
                                 isCurrent
                                   ? 'border-[#5A4BDA] bg-[#5A4BDA]/15 text-white'
                                   : 'border-zinc-800/80 bg-[#111318] text-zinc-300 hover:border-[#5A4BDA]/50 hover:text-white'
@@ -348,7 +348,7 @@ export function PlaylistPlayerPage() {
                               <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 font-mono-tech text-[11px] text-white">
                                 {ch.timeLabel}
                               </span>
-                              <span className="line-clamp-2">{ch.title}</span>
+                              <span className="min-w-0 flex-1 line-clamp-2">{ch.title}</span>
                             </button>
                           );
                         })}
@@ -365,7 +365,7 @@ export function PlaylistPlayerPage() {
           </div>
 
           {/* RIGHT: Playlist Video Queue + Lead CTA */}
-          <aside className="px-4 sm:px-0 lg:col-span-4">
+          <aside className="min-w-0 px-4 sm:px-0 lg:col-span-4">
             <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5 lg:sticky lg:top-20">
               <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">

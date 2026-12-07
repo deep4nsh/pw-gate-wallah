@@ -52,10 +52,10 @@ export function StartCounselingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black bg-engineering-grid text-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-black bg-engineering-grid text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left: Value Prop */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3 py-1 font-mono-tech text-[10px] text-[#D2CCFF] sm:px-3.5 sm:py-1.5 sm:text-xs">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FBDE47]" />
             PW GATE WALLAH · ADMISSION &amp; ROADMAP DESK
@@ -108,7 +108,7 @@ export function StartCounselingPage() {
         </div>
 
         {/* Right: Lead Form */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <div className="rounded-2xl border border-[#5A4BDA]/35 bg-[#111318] p-6 shadow-[0_16px_48px_rgba(90,75,218,0.12)] sm:p-8">
             {submitted ? (
               <div className="py-8 text-center">

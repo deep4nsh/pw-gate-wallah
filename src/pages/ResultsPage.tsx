@@ -201,7 +201,7 @@ export function ResultsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-black text-white">
       {/* Header Banner */}
       <section className="border-b border-zinc-800 bg-engineering-grid">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -460,7 +460,7 @@ export function ResultsPage() {
               </div>
 
               <div className="grid lg:grid-cols-12">
-                <div className="aspect-video w-full bg-black lg:col-span-8">
+                <div className="aspect-video w-full min-w-0 bg-black lg:col-span-8">
                   <iframe
                     key={`${activeVideo.youtubeVideoId}-${shouldAutoplay}`}
                     className="h-full w-full"
@@ -472,7 +472,7 @@ export function ResultsPage() {
                     allowFullScreen
                   />
                 </div>
-                <div className="flex flex-col justify-between border-t border-zinc-800 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
+                <div className="flex min-w-0 flex-col justify-between border-t border-zinc-800 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
                   <div>
                   <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
                       <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-bold text-white">

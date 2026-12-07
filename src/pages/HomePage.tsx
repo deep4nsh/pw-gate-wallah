@@ -154,7 +154,7 @@ export function HomePage() {
   const topRankersPreview = useMemo(() => CSV_RANKERS_SORTED.slice(0, 6), []);
 
   return (
-    <div className="bg-black text-white">
+    <div className="w-full overflow-x-hidden bg-black text-white">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden border-b border-zinc-800 bg-engineering-grid">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
@@ -163,7 +163,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#D2CCFF] sm:text-xs">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBDE47]" />
@@ -237,7 +237,7 @@ export function HomePage() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
         >
           <EngineeringHeroGraphic />
         </motion.div>
@@ -531,7 +531,7 @@ export function HomePage() {
                     zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)),
                     transformOrigin: 'bottom center',
                   }}
-                  className={`group relative h-[175px] w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${isActive
+                  className={`group relative h-[165px] w-1/5 min-w-0 max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${isActive
                     ? 'opacity-100 drop-shadow-[0_0_28px_rgba(90,75,218,0.35)]'
                     : 'opacity-75 hover:opacity-95'
                     }`}
