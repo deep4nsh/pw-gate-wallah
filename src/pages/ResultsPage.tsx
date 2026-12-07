@@ -21,7 +21,7 @@ import {
   type CsvRanker,
 } from '../data/gateResultsCsvData';
 import type { GateBranch } from '../types/gate';
-import { AnimatedCounter, SectionHeader } from '../components/EngineeringGraphics';
+import { SectionHeader } from '../components/EngineeringGraphics';
 
 const RANKER_BRANCH_FILTERS = [
   'ALL',
@@ -207,50 +207,15 @@ export function ResultsPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div className="max-w-3xl">
             <div className="mb-2.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-400 uppercase sm:mb-3 sm:text-xs">
-              // HALL OF EXCELLENCE · 3 YEARS OF GATE WALLAH RESULTS
+              // HALL OF EXCELLENCE · GATE WALLAH RESULTS
             </div>
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
               Past Results &amp; Rankers Showcase
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
-              Three years of verified All India Rankers across every GATE stream—from AIR 1
-              toppers to working professionals and 3rd-year students.
+              Verified All India Rankers across every GATE stream—from AIR 1 toppers to
+              working professionals and 3rd-year students.
             </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-zinc-800 pt-6 sm:mt-10 sm:grid-cols-4 sm:gap-6 sm:pt-8">
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                AIR <AnimatedCounter target={1} />
-              </div>
-              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">
-                HIGHEST RANK
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={140} suffix="+" />
-              </div>
-              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">
-                TOP 100 RANKS
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={1500} suffix="+" />
-              </div>
-              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">
-                TOP 1000 RANKS
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={3} suffix=" YRS" />
-              </div>
-              <div className="mt-1 font-mono-tech text-[11px] text-zinc-500 sm:text-xs">
-                PROVEN LEGACY
-              </div>
-            </div>
           </div>
         </div>
       </section>

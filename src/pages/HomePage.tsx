@@ -630,7 +630,7 @@ export function HomePage() {
                 <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
                   <div>
                     <span className="inline-block rounded bg-white px-2 py-0.5 font-mono-tech text-[10px] font-bold text-black">
-                      3 YEARS OF RESULTS
+                      HALL OF EXCELLENCE
                     </span>
                     <div className="mt-1.5 font-display text-lg font-bold text-white sm:text-xl">
                       PW GATE Wallah Celebrations
@@ -652,7 +652,7 @@ export function HomePage() {
                 Proven All India Rankers
               </h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Explore 81+ verified top rankers, celebration galleries, and official PW topper
+                Explore verified top rankers, celebration galleries, and official PW topper
                 interviews.
               </p>
 
