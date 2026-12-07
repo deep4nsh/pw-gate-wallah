@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   ChevronUp,
   Clock,
   Compass,
@@ -81,7 +79,7 @@ function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }
 
 function FacultyBWPhoto({ name, photoUrl }: { name: string; photoUrl: string }) {
   const [failed, setFailed] = useState(false);
-  const thumb = getDriveThumbnailUrl(photoUrl, 800);
+  const src = photoUrl.startsWith('/') ? photoUrl : getDriveThumbnailUrl(photoUrl, 800);
   const initials = name
     .replace(/^(Dr\.|Mr\.|Ms\.)\s+/i, '')
     .trim()
@@ -91,7 +89,7 @@ function FacultyBWPhoto({ name, photoUrl }: { name: string; photoUrl: string }) 
     .join('')
     .toUpperCase();
 
-  if (!thumb || failed) {
+  if (!src || failed) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-black">
         <span className="font-display text-4xl font-bold tracking-tight text-white">
@@ -106,10 +104,9 @@ function FacultyBWPhoto({ name, photoUrl }: { name: string; photoUrl: string }) 
 
   return (
     <img
-      src={thumb}
+      src={src}
       alt={name}
       loading="lazy"
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className="h-full w-full object-cover object-top grayscale contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:contrast-150"
     />
@@ -120,33 +117,12 @@ export function HomePage() {
   const [selectedBranch, setSelectedBranch] = useState<GateBranch>('ALL');
   const [query, setQuery] = useState('');
   const [expandedPlaylists, setExpandedPlaylists] = useState<Record<string, boolean>>({});
-  const [facultyHover, setFacultyHover] = useState(false);
-  const facultyTrackRef = useRef<HTMLDivElement | null>(null);
+  const [activeFacultyId, setActiveFacultyId] = useState<string>(GATE_FACULTY[2].id);
 
-  useEffect(() => {
-    if (facultyHover) return;
-    let rafId = 0;
-    const step = () => {
-      const el = facultyTrackRef.current;
-      if (el) {
-        const maxScroll = el.scrollWidth - el.clientWidth;
-        if (maxScroll > 0) {
-          if (el.scrollLeft >= maxScroll - 1) {
-            el.scrollLeft = 0;
-          } else {
-            el.scrollLeft += 0.55;
-          }
-        }
-      }
-      rafId = requestAnimationFrame(step);
-    };
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [facultyHover]);
-
-  const scrollFacultyBy = (delta: number) => {
-    facultyTrackRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
-  };
+  const activeFaculty = useMemo(
+    () => GATE_FACULTY.find((f) => f.id === activeFacultyId) ?? GATE_FACULTY[0],
+    [activeFacultyId]
+  );
 
   const toggleExpand = (id: string) => {
     setExpandedPlaylists((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -514,78 +490,125 @@ export function HomePage() {
         )}
       </section>
 
-      {/* MOVING B&W FACULTY SHOWCASE */}
+      {/* INTERACTIVE B&W FACULTY GROUP COLLAGE */}
       <section className="border-t border-zinc-800 bg-zinc-950/30">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="mb-8 flex flex-col gap-4 border-b border-zinc-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-500 uppercase sm:text-xs">
-                // 02 · INDIA&apos;S TOP GATE EDUCATORS
-              </div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
-                Learn From Proven Mentors
-              </h2>
-            </div>
+          <SectionHeader
+            code="// 02 · INDIA'S TOP GATE EDUCATORS"
+            title="Learn From Proven Mentors"
+            subtitle="Hover on desktop or tap on mobile to spotlight each faculty member."
+          />
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollFacultyBy(-340)}
-                aria-label="Scroll faculty left"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-white hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollFacultyBy(340)}
-                aria-label="Scroll faculty right"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-white hover:text-white"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
+          {/* Group Photo Collage */}
+          <div className="relative mx-auto mt-6 flex max-w-5xl items-end justify-center pt-8 pb-4">
+            {/* Subtle stage spotlight behind the group */}
+            <div className="pointer-events-none absolute inset-x-12 bottom-0 h-44 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12),transparent_70%)] blur-xl" />
+
+            <div className="flex w-full items-end justify-center -space-x-3 sm:-space-x-6 md:-space-x-8">
+              {GATE_FACULTY.map((member, idx) => {
+                const isActive = member.id === activeFaculty.id;
+                // Slight height stagger so the 5 portraits read like a natural group photo
+                const heightClass =
+                  idx === 2
+                    ? 'h-[190px] sm:h-[290px] md:h-[340px]'
+                    : idx === 1 || idx === 3
+                    ? 'h-[175px] sm:h-[265px] md:h-[310px]'
+                    : 'h-[160px] sm:h-[240px] md:h-[280px]';
+
+                return (
+                  <motion.button
+                    key={member.id}
+                    type="button"
+                    onMouseEnter={() => setActiveFacultyId(member.id)}
+                    onFocus={() => setActiveFacultyId(member.id)}
+                    onClick={() => setActiveFacultyId(member.id)}
+                    animate={{
+                      y: isActive ? -16 : 0,
+                      scale: isActive ? 1.07 : 0.96,
+                    }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                    style={{ zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)) }}
+                    className={`group relative w-1/5 min-w-[68px] max-w-[210px] cursor-pointer overflow-hidden rounded-2xl border bg-zinc-950 text-left focus:outline-none ${heightClass} ${
+                      isActive
+                        ? 'border-white shadow-[0_20px_50px_rgba(255,255,255,0.16)]'
+                        : 'border-zinc-800/90 opacity-75 hover:opacity-95'
+                    }`}
+                  >
+                    <FacultyBWPhoto name={member.name} photoUrl={member.photoUrl} />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+
+                    {/* Name tag at bottom of each portrait */}
+                    <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3">
+                      <div
+                        className={`truncate font-display text-[10px] font-bold sm:text-xs md:text-sm ${
+                          isActive ? 'text-white' : 'text-zinc-300'
+                        }`}
+                      >
+                        {member.name.replace(' Sir', '')}
+                      </div>
+                      <div className="hidden truncate font-mono-tech text-[9px] text-zinc-400 sm:block">
+                        {member.badge}
+                      </div>
+                    </div>
+                  </motion.button>
+                );
+              })}
             </div>
           </div>
 
-          <div
-            ref={facultyTrackRef}
-            onMouseEnter={() => setFacultyHover(true)}
-            onMouseLeave={() => setFacultyHover(false)}
-            onTouchStart={() => setFacultyHover(true)}
-            onTouchEnd={() => setFacultyHover(false)}
-            className="-mx-4 flex gap-6 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:px-0"
-          >
-            {GATE_FACULTY.map((member) => (
-              <motion.article
-                key={member.id}
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.25 }}
-                className="group flex w-[285px] shrink-0 flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-black transition-colors hover:border-zinc-500 sm:w-[320px]"
+          {/* Pop-up Details Card for Active Faculty */}
+          <div className="mx-auto mt-6 max-w-3xl">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeFaculty.id}
+                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                transition={{ duration: 0.22 }}
+                className="rounded-2xl border border-zinc-700 bg-black/95 p-5 shadow-[0_16px_48px_rgba(0,0,0,0.8)] sm:p-7"
               >
-                <div className="relative h-[260px] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950">
-                  <FacultyBWPhoto name={member.name} photoUrl={member.photoUrl} />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 font-mono-tech text-[10px] font-bold text-black shadow">
-                    <GraduationCap className="h-3 w-3" />
-                    {member.badge}
-                  </span>
-                  <div className="absolute right-4 bottom-3.5 left-4">
-                    <h3 className="font-display text-xl font-bold text-white">
-                      {member.name}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-black">
+                      <GraduationCap className="h-3 w-3" />
+                      {activeFaculty.badge}
+                    </span>
+                    <h3 className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
+                      {activeFaculty.name}
                     </h3>
+                  </div>
+
+                  {/* Quick mobile-friendly selector dots */}
+                  <div className="flex items-center gap-1.5">
+                    {GATE_FACULTY.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setActiveFacultyId(m.id)}
+                        aria-label={`View ${m.name}`}
+                        className={`h-2 rounded-full transition-all ${
+                          m.id === activeFaculty.id
+                            ? 'w-6 bg-white'
+                            : 'w-2 bg-zinc-700 hover:bg-zinc-500'
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
 
-                <ul className="flex flex-1 flex-col gap-2 p-5 text-xs leading-relaxed text-zinc-300">
-                  {member.credentials.map((cred) => (
-                    <li key={cred} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-500 transition-colors group-hover:bg-white" />
+                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  {activeFaculty.credentials.map((cred) => (
+                    <li
+                      key={cred}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-zinc-200 sm:text-sm"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
                       <span>{cred}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.article>
-            ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>

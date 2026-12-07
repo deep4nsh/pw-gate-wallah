@@ -490,7 +490,7 @@ export const GATE_FACULTY: FacultyMember[] = [
     id: 'fac-ankit',
     name: 'Ankit Sharma Sir',
     badge: 'EX. IES · 15+ YRS',
-    photoUrl: 'https://drive.google.com/file/d/11U3-wcsqEPu3rWwrM3RSFbbxhXCzJ6AG/view?usp=drive_link',
+    photoUrl: '/assets/faculty/ankitSharmaSir.png',
     credentials: [
       'Ex. IES Officer',
       '15+ years of teaching experience',
@@ -502,7 +502,7 @@ export const GATE_FACULTY: FacultyMember[] = [
     id: 'fac-apuroop',
     name: 'Apuroop Telidevara Sir',
     badge: 'IIT KGP · AIR 320',
-    photoUrl: 'https://drive.google.com/file/d/1MavmHcqa85sRM9dxdmX19h_aylEzdvsi/view?usp=drive_link',
+    photoUrl: '/assets/faculty/apuroopSir.png',
     credentials: [
       'M.Tech in Mechanical Systems Design, IIT Kharagpur',
       'AIR 320 in GATE Mechanical',
@@ -515,7 +515,7 @@ export const GATE_FACULTY: FacultyMember[] = [
     id: 'fac-pankaj',
     name: 'Pankaj Shukla Sir',
     badge: 'NIT HAMIRPUR · 13+ YRS',
-    photoUrl: 'https://drive.google.com/file/d/1lMevMg19i477BlRcgQeLEWeSkic0QRE-/view?usp=drive_link',
+    photoUrl: '/assets/faculty/pankajShuklaSir.png',
     credentials: [
       'M.Tech NIT Hamirpur',
       'Research paper in IEEE',
@@ -528,7 +528,7 @@ export const GATE_FACULTY: FacultyMember[] = [
     id: 'fac-tejay',
     name: 'Dr. Tejay Lanjewar Sir',
     badge: 'M.TECH, PHD · 8+ YRS',
-    photoUrl: 'https://drive.google.com/file/d/1VNV4pco86WkDg157yAH3Mo1QW3vovZhj/view?usp=drive_link',
+    photoUrl: '/assets/faculty/tejaysir.png',
     credentials: [
       'M.Tech, PhD',
       '8+ years experience',
@@ -538,7 +538,7 @@ export const GATE_FACULTY: FacultyMember[] = [
     id: 'fac-vishvadeep',
     name: 'Vishvadeep Gothi Sir',
     badge: 'IISC · AIR 19 · 17+ YRS',
-    photoUrl: 'https://drive.google.com/file/d/15E8gAaidEZ1sHRvn00Iwv8kr0oSVEItz/view?usp=drive_link',
+    photoUrl: '/assets/faculty/gothisir.png',
     credentials: [
       'GATE AIR-19, 119, 440, 682',
       'Masters IISc Bangalore',
