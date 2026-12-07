@@ -190,21 +190,6 @@ export function ResultsPage() {
     playerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleWatchCelebrationVideo = (youtubeVideoId: string) => {
-    const match = OFFICIAL_RESULT_VIDEOS.find(
-      (v) => v.youtubeVideoId === youtubeVideoId
-    );
-    if (match) {
-      handleSelectVideo(match.id);
-    } else {
-      window.open(
-        `https://www.youtube.com/watch?v=${youtubeVideoId}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-    }
-  };
-
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Header Banner */}
@@ -282,14 +267,14 @@ export function ResultsPage() {
             {PW_CELEBRATION_SLIDES.map((slide) => (
               <div
                 key={slide.id}
-                className="relative h-[260px] w-full shrink-0 sm:h-[380px] lg:h-[440px]"
+                className="relative h-[280px] w-full shrink-0 sm:h-[420px] lg:h-[500px]"
               >
                 <img
                   src={slide.imageUrl}
                   alt={slide.title}
                   className="h-full w-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
 
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8 lg:p-10">
                   <span className="inline-block rounded bg-white px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-black sm:text-xs">
@@ -301,16 +286,6 @@ export function ResultsPage() {
                   <p className="mt-1.5 hidden max-w-2xl text-sm text-zinc-300 sm:block">
                     {slide.subtitle}
                   </p>
-                  <div className="mt-3 sm:mt-4">
-                    <button
-                      type="button"
-                      onClick={() => handleWatchCelebrationVideo(slide.youtubeVideoId)}
-                      className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-black" />
-                      Watch Celebration Video
-                    </button>
-                  </div>
                 </div>
               </div>
             ))}

@@ -9,7 +9,6 @@ export interface CsvRanker {
 
 export interface CelebrationSlide {
   id: string;
-  youtubeVideoId: string;
   imageUrl: string;
   badge: string;
   title: string;
@@ -33,48 +32,73 @@ export function getDriveThumbnailUrl(url: string, size = 600): string | null {
 export const PW_CELEBRATION_SLIDES: CelebrationSlide[] = [
   {
     id: 'cel-1',
-    youtubeVideoId: 'kxTVEcUevYI',
-    imageUrl: 'https://i.ytimg.com/vi/kxTVEcUevYI/maxresdefault.jpg',
-    badge: 'GATE 2026 FELICITATION',
-    title: 'Engineers Ka Mahotsav · GATE 2026 Result Celebration',
-    subtitle:
-      'Honoring Physics Wallah & GATE Wallah All India Rankers across CS, EC, EE, ME, CE, IN, CH & DA.',
+    imageUrl: '/assets/celeb/DSC00081.jpg',
+    badge: 'GATE WALLAH CELEBRATION',
+    title: 'Engineers Ka Mahotsav · GATE Result Celebration',
+    subtitle: 'Celebrating Physics Wallah & GATE Wallah All India Rankers with faculty and mentors.',
   },
   {
     id: 'cel-2',
-    youtubeVideoId: 'HemAKIaQABE',
-    imageUrl: 'https://i.ytimg.com/vi/HemAKIaQABE/maxresdefault.jpg',
-    badge: 'OFFICIAL RESULT LIVE',
-    title: 'GATE 2026 Result Celebration With GATE Wallah',
-    subtitle:
-      'Live ranker reactions, mentor celebrations, and top-100 AIR announcements from the PW GATE family.',
+    imageUrl: '/assets/celeb/DSC00106.jpg',
+    badge: 'RANKERS FELICITATION',
+    title: 'Honoring Top AIR Achievers Across All Streams',
+    subtitle: 'CS, EC, EE, ME, IN, CE, CH & DA rankers recognized on stage at the PW celebration.',
   },
   {
     id: 'cel-3',
-    youtubeVideoId: '_epAvbd8hFw',
-    imageUrl: 'https://i.ytimg.com/vi/_epAvbd8hFw/maxresdefault.jpg',
-    badge: 'AIR 1 CELEBRATION',
-    title: 'GATE AIR 1 Celebration With GATE Wallah Rankers',
-    subtitle:
-      'All India Rank 1 achievers from Parakram, Vijay & Shreshth batches sharing the stage with PW mentors.',
+    imageUrl: '/assets/celeb/DSC00147.jpg',
+    badge: 'PW GATE FAMILY',
+    title: 'Moments of Pride · Mentors & Rankers Together',
+    subtitle: 'Turning months of disciplined preparation and PYQ practice into IIT & PSU admits.',
   },
   {
     id: 'cel-4',
-    youtubeVideoId: '3ksD6I45P0g',
-    imageUrl: 'https://i.ytimg.com/vi/3ksD6I45P0g/maxresdefault.jpg',
-    badge: 'TOPPERS AWARD CEREMONY',
-    title: 'GATE Toppers Award Ceremony · Physics Wallah',
-    subtitle:
-      'Celebrating consistency, late-night PYQ marathons, and 3 years of top-100 GATE selections.',
+    imageUrl: '/assets/celeb/DSC00190.jpg',
+    badge: 'TOPPERS STAGE',
+    title: 'Live Felicitation & Award Ceremony Highlights',
+    subtitle: 'Parakram, Vijay & Shreshth batch rankers celebrated by the GATE Wallah community.',
   },
   {
     id: 'cel-5',
-    youtubeVideoId: '_lJWRjuJSdA',
-    imageUrl: 'https://i.ytimg.com/vi/_lJWRjuJSdA/maxresdefault.jpg',
+    imageUrl: '/assets/celeb/DSC00386.jpg',
+    badge: 'STUDENT APPRECIATION',
+    title: 'Unfiltered Joy & Gratitude From GATE Rankers',
+    subtitle: 'Real stories of consistency from college students and working professionals.',
+  },
+  {
+    id: 'cel-6',
+    imageUrl: '/assets/celeb/DSC00406.jpg',
+    badge: 'CAMPUS CELEBRATION',
+    title: 'GATE Wallah Sharda University Celebration',
+    subtitle: 'Packed auditorium celebrating engineering excellence and top All India Ranks.',
+  },
+  {
+    id: 'cel-7',
+    imageUrl: '/assets/celeb/DSC00436.jpg',
+    badge: 'HALL OF EXCELLENCE',
+    title: 'Three Years of Consistent Top-100 Selections',
+    subtitle: 'Proven track record across every core and interdisciplinary GATE branch.',
+  },
+  {
+    id: 'cel-8',
+    imageUrl: '/assets/celeb/DSC00576.jpg',
+    badge: 'PW MENTORSHIP',
+    title: 'Faculty & Students Celebrating Together',
+    subtitle: 'Guided by India’s top GATE educators with free and structured learning paths.',
+  },
+  {
+    id: 'cel-9',
+    imageUrl: '/assets/celeb/DSC00607.jpg',
     badge: 'ENGINEERS MAHOTSAV',
-    title: 'Engineers Mahotsav · GATE Wallah Rankers Showcase',
-    subtitle:
-      'From tier-3 campuses and full-time jobs to IISc, IITs, and PSUs across India.',
+    title: 'Grand Finale & Rankers Group Showcase',
+    subtitle: 'Every ranker’s journey inspiring the next batch of GATE 2027 & 2028 aspirants.',
+  },
+  {
+    id: 'cel-10',
+    imageUrl: '/assets/celeb/DSC00651.jpg',
+    badge: 'GATE WALLAH · PW',
+    title: 'Celebrating India’s Next Generation of Engineers',
+    subtitle: 'From free YouTube playlists to top IITs, IISc, and leading PSUs.',
   },
 ];
 
