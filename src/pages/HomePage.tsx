@@ -1,16 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Clock,
   Compass,
   Cpu,
   Database,
   Flame,
+  GraduationCap,
   Play,
   Radio,
   Search,
@@ -18,7 +21,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { GATE_PLAYLISTS } from '../data/gateData';
+import { GATE_FACULTY, GATE_PLAYLISTS } from '../data/gateData';
 import { CSV_RANKERS_SORTED, getDriveThumbnailUrl } from '../data/gateResultsCsvData';
 import type { GateBranch } from '../types/gate';
 import { parseChaptersFromDescription, parseTopicFromTitle } from '../utils/youtubeParser';
@@ -76,10 +79,74 @@ function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }
   );
 }
 
+function FacultyBWPhoto({ name, photoUrl }: { name: string; photoUrl: string }) {
+  const [failed, setFailed] = useState(false);
+  const thumb = getDriveThumbnailUrl(photoUrl, 800);
+  const initials = name
+    .replace(/^(Dr\.|Mr\.|Ms\.)\s+/i, '')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('')
+    .toUpperCase();
+
+  if (!thumb || failed) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-black">
+        <span className="font-display text-4xl font-bold tracking-tight text-white">
+          {initials}
+        </span>
+        <span className="mt-1.5 font-mono-tech text-[10px] tracking-widest text-zinc-500 uppercase">
+          PW GATE FACULTY
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={thumb}
+      alt={name}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="h-full w-full object-cover object-top grayscale contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:contrast-150"
+    />
+  );
+}
+
 export function HomePage() {
   const [selectedBranch, setSelectedBranch] = useState<GateBranch>('ALL');
   const [query, setQuery] = useState('');
   const [expandedPlaylists, setExpandedPlaylists] = useState<Record<string, boolean>>({});
+  const [facultyHover, setFacultyHover] = useState(false);
+  const facultyTrackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (facultyHover) return;
+    let rafId = 0;
+    const step = () => {
+      const el = facultyTrackRef.current;
+      if (el) {
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        if (maxScroll > 0) {
+          if (el.scrollLeft >= maxScroll - 1) {
+            el.scrollLeft = 0;
+          } else {
+            el.scrollLeft += 0.55;
+          }
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [facultyHover]);
+
+  const scrollFacultyBy = (delta: number) => {
+    facultyTrackRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
 
   const toggleExpand = (id: string) => {
     setExpandedPlaylists((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -447,6 +514,82 @@ export function HomePage() {
         )}
       </section>
 
+      {/* MOVING B&W FACULTY SHOWCASE */}
+      <section className="border-t border-zinc-800 bg-zinc-950/30">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="mb-8 flex flex-col gap-4 border-b border-zinc-800 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-500 uppercase sm:text-xs">
+                // 02 · INDIA&apos;S TOP GATE EDUCATORS
+              </div>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+                Learn From Proven Mentors
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollFacultyBy(-340)}
+                aria-label="Scroll faculty left"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-white hover:text-white"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollFacultyBy(340)}
+                aria-label="Scroll faculty right"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-white hover:text-white"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={facultyTrackRef}
+            onMouseEnter={() => setFacultyHover(true)}
+            onMouseLeave={() => setFacultyHover(false)}
+            onTouchStart={() => setFacultyHover(true)}
+            onTouchEnd={() => setFacultyHover(false)}
+            className="-mx-4 flex gap-6 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:px-0"
+          >
+            {GATE_FACULTY.map((member) => (
+              <motion.article
+                key={member.id}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.25 }}
+                className="group flex w-[285px] shrink-0 flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-black transition-colors hover:border-zinc-500 sm:w-[320px]"
+              >
+                <div className="relative h-[260px] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950">
+                  <FacultyBWPhoto name={member.name} photoUrl={member.photoUrl} />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 font-mono-tech text-[10px] font-bold text-black shadow">
+                    <GraduationCap className="h-3 w-3" />
+                    {member.badge}
+                  </span>
+                  <div className="absolute right-4 bottom-3.5 left-4">
+                    <h3 className="font-display text-xl font-bold text-white">
+                      {member.name}
+                    </h3>
+                  </div>
+                </div>
+
+                <ul className="flex flex-1 flex-col gap-2 p-5 text-xs leading-relaxed text-zinc-300">
+                  {member.credentials.map((cred) => (
+                    <li key={cred} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-500 transition-colors group-hover:bg-white" />
+                      <span>{cred}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* VISUAL RESULTS & CELEBRATION SHOWCASE */}
       <section className="border-t border-zinc-800 bg-zinc-950/60">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
@@ -483,7 +626,7 @@ export function HomePage() {
             {/* Right: Top Rankers Mini Strip + CTA */}
             <div className="lg:col-span-6">
               <div className="font-mono-tech text-xs tracking-[0.2em] text-zinc-500 uppercase">
-                // 02 · HALL OF RANKERS
+                // 03 · HALL OF RANKERS
               </div>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Proven All India Rankers

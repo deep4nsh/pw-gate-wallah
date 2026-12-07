@@ -82,3 +82,11 @@ export interface UtmParams {
   utm_term?: string;
   fbclid?: string;
 }
+
+export interface FacultyMember {
+  id: string;
+  name: string;
+  badge: string;
+  photoUrl: string;
+  credentials: string[];
+}

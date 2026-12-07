@@ -1,5 +1,6 @@
 import type {
   AppreciationStory,
+  FacultyMember,
   OfficialResultVideo,
   Playlist,
   RankerResult,
@@ -481,5 +482,68 @@ export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
     channelName: 'GATE Wallah',
     description:
       'Highlights from the official GATE Wallah Toppers Award Ceremony honoring All India Rankers and mentors.',
+  },
+];
+
+export const GATE_FACULTY: FacultyMember[] = [
+  {
+    id: 'fac-ankit',
+    name: 'Ankit Sharma Sir',
+    badge: 'EX. IES · 15+ YRS',
+    photoUrl: 'https://drive.google.com/file/d/11U3-wcsqEPu3rWwrM3RSFbbxhXCzJ6AG/view?usp=drive_link',
+    credentials: [
+      'Ex. IES Officer',
+      '15+ years of teaching experience',
+      'Author of 10+ guide books for GATE & ESE',
+      'Mentored top 10 rankers of GATE & ESE every year consistently',
+    ],
+  },
+  {
+    id: 'fac-apuroop',
+    name: 'Apuroop Telidevara Sir',
+    badge: 'IIT KGP · AIR 320',
+    photoUrl: 'https://drive.google.com/file/d/1MavmHcqa85sRM9dxdmX19h_aylEzdvsi/view?usp=drive_link',
+    credentials: [
+      'M.Tech in Mechanical Systems Design, IIT Kharagpur',
+      'AIR 320 in GATE Mechanical',
+      '8+ Years Teaching Experience for GATE & ESE',
+      'Mentored over 50k GATE & ESE aspirants',
+      '2+ Years Research & Analysis in Automobile',
+    ],
+  },
+  {
+    id: 'fac-pankaj',
+    name: 'Pankaj Shukla Sir',
+    badge: 'NIT HAMIRPUR · 13+ YRS',
+    photoUrl: 'https://drive.google.com/file/d/1lMevMg19i477BlRcgQeLEWeSkic0QRE-/view?usp=drive_link',
+    credentials: [
+      'M.Tech NIT Hamirpur',
+      'Research paper in IEEE',
+      '13+ years of experience in GATE',
+      'Mentored 3 lakh plus students',
+      'Authored Amazon top selling PYQ book',
+    ],
+  },
+  {
+    id: 'fac-tejay',
+    name: 'Dr. Tejay Lanjewar Sir',
+    badge: 'M.TECH, PHD · 8+ YRS',
+    photoUrl: 'https://drive.google.com/file/d/1VNV4pco86WkDg157yAH3Mo1QW3vovZhj/view?usp=drive_link',
+    credentials: [
+      'M.Tech, PhD',
+      '8+ years experience',
+    ],
+  },
+  {
+    id: 'fac-vishvadeep',
+    name: 'Vishvadeep Gothi Sir',
+    badge: 'IISC · AIR 19 · 17+ YRS',
+    photoUrl: 'https://drive.google.com/file/d/15E8gAaidEZ1sHRvn00Iwv8kr0oSVEItz/view?usp=drive_link',
+    credentials: [
+      'GATE AIR-19, 119, 440, 682',
+      'Masters IISc Bangalore',
+      'M.Tech BITS Pilani',
+      '17+ Years Teaching Experience',
+    ],
   },
 ];
