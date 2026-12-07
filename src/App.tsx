@@ -22,6 +22,9 @@ const StartCounselingPage = lazy(() =>
     default: m.StartCounselingPage,
   })),
 );
+const FaqsPage = lazy(() =>
+  import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage })),
+);
 
 function RouteTracker() {
   const location = useLocation();
@@ -51,6 +54,7 @@ export function App() {
               <Route path="/playlists" element={<PlaylistPlayerPage />} />
               <Route path="/playlists/:playlistId" element={<PlaylistPlayerPage />} />
               <Route path="/results" element={<ResultsPage />} />
+              <Route path="/faqs" element={<FaqsPage />} />
               <Route path="/start" element={<StartCounselingPage />} />
             </Routes>
           </Suspense>

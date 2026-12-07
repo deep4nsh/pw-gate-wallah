@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {
   ArrowUpRight,
+  HelpCircle,
   Home,
   Menu,
   PlaySquare,
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/playlists', label: 'Learn' },
   { to: '/results', label: 'Results' },
+  { to: '/faqs', label: 'FAQs' },
 ];
 
 export function Navbar() {
@@ -108,6 +110,7 @@ const MOBILE_TABS = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/playlists', label: 'Learn', icon: PlaySquare, end: false },
   { to: '/results', label: 'Results', icon: Trophy, end: false },
+  { to: '/faqs', label: 'FAQs', icon: HelpCircle, end: false },
   { to: '/start', label: 'Roadmap', icon: Sparkles, end: false },
 ];
 
@@ -117,7 +120,7 @@ export function MobileBottomNav() {
       aria-label="Mobile bottom navigation"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-800/90 bg-black/92 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <div className="grid h-16 grid-cols-4">
+      <div className="grid h-16 grid-cols-5">
         {MOBILE_TABS.map((tab) => {
           const Icon = tab.icon;
           return (

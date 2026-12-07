@@ -39,6 +39,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/faqs" className="hover:text-white">
+                  Student FAQs
+                </Link>
+              </li>
+              <li>
                 <Link to="/start" className="hover:text-white">
                   Free GATE Counseling
                 </Link>
