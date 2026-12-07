@@ -48,7 +48,7 @@ export function SkeletonImage({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#111318] ${wrapperClassName}`}>
+    <div className={`relative overflow-hidden ${wrapperClassName}`}>
       {!loaded && !failed && (
         <div
           aria-hidden="true"
