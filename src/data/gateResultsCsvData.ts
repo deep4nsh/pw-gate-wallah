@@ -75,7 +75,7 @@ export const PW_CELEBRATION_SLIDES: CelebrationSlide[] = [
   {
     id: 'cel-7',
     imageUrl: '/assets/celeb/DSC00436.jpg',
-    badge: 'HALL OF EXCELLENCE',
+    badge: 'PW Celebrations',
     title: 'Consistent Top-100 GATE Selections',
     subtitle: 'Proven track record across every core and interdisciplinary GATE branch.',
   },

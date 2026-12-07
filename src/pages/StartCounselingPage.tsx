@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, Clock, Play, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Clock, Play } from 'lucide-react';
 import { trackLead } from '../lib/metaPixel';
 import { sanitizeIndianPhone } from '../utils/phone';
 import type { GateBranch } from '../types/gate';
@@ -43,10 +43,9 @@ export function StartCounselingPage() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-6 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left on desktop, below form on mobile: Value Prop */}
         <div className="order-2 min-w-0 lg:order-1 lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3 py-1 font-mono-tech text-[10px] text-[#D2CCFF] sm:px-3.5 sm:py-1.5 sm:text-xs">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FBDE47]" />
-            PW GATE WALLAH · ADMISSION &amp; ROADMAP DESK
-          </div>
+          <p className="text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase">
+            1-on-1 GATE Mentorship
+          </p>
 
           <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:mt-6 sm:text-5xl">
             Get Your Personalized GATE {targetYear} Roadmap.

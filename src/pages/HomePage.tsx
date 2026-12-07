@@ -165,10 +165,9 @@ export function HomePage() {
             transition={{ duration: 0.5 }}
             className="min-w-0 lg:col-span-7"
           >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1.5 font-mono-tech text-[11px] text-[#D2CCFF] sm:text-xs">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBDE47]" />
-              <span>PHYSICS WALLAH · GATE WALLAH</span>
-            </div>
+            <p className="mb-3 text-sm font-semibold tracking-wide text-[#D2CCFF]">
+              Physics Wallah · GATE Wallah
+            </p>
 
             <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Engineered for{' '}
@@ -288,7 +287,7 @@ export function HomePage() {
     {/* PLAYLISTS DIRECTORY */ }
     < section id = "playlists" className = "mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8" >
       <SectionHeader
-        code="// 01 · PLAYLIST INDEX"
+        code="Free Playlists"
         title="Free GATE Playlists"
         subtitle="Tap any playlist to launch the chapter-indexed player."
       />
@@ -502,7 +501,7 @@ export function HomePage() {
     < section className = "overflow-hidden border-t border-zinc-800 bg-zinc-950/30" >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8">
         <SectionHeader
-          code="// 02 · INDIA'S TOP GATE EDUCATORS"
+          code="Faculty"
           title="Learn From Proven Mentors"
         />
 
@@ -640,8 +639,8 @@ export function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
                 <div>
-                  <span className="inline-block rounded-full bg-[#FBDE47] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#1B2124]">
-                    HALL OF EXCELLENCE
+                  <span className="inline-block rounded-full bg-[#FBDE47] px-2.5 py-0.5 text-[11px] font-bold text-[#1B2124]">
+                    PW Celebrations
                   </span>
                   <div className="mt-1.5 font-display text-lg font-bold text-white sm:text-xl">
                     PW GATE Wallah Celebrations
@@ -656,8 +655,8 @@ export function HomePage() {
 
           {/* Right: Top Rankers Mini Strip + CTA */}
           <div className="lg:col-span-6">
-            <div className="font-mono-tech text-xs tracking-[0.2em] text-[#D2CCFF]/80 uppercase">
-                // 03 · HALL OF RANKERS
+            <div className="text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase">
+              Verified Rankers
             </div>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Proven All India Rankers

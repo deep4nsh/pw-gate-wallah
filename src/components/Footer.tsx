@@ -82,7 +82,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-zinc-900 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} GATE Wallah · Physics Wallah. Built for GATE Aspirants.</p>
-          <p className="font-mono-tech">PHYSICS WALLAH · GATE ENGINEERING HUB</p>
+          <p>Physics Wallah · GATE Wallah</p>
         </div>
       </div>
     </footer>

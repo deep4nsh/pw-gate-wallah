@@ -118,7 +118,7 @@ export function SectionHeader({
   return (
     <div className="mb-7 flex flex-col gap-2.5 border-b border-zinc-800/90 pb-5 sm:mb-10 sm:gap-3 sm:pb-6 md:flex-row md:items-end md:justify-between">
       <div>
-        <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-[#D2CCFF]/80 uppercase sm:mb-2 sm:text-xs">
+        <div className="mb-1.5 text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase sm:mb-2">
           {code}
         </div>
         <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">

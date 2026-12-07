@@ -208,9 +208,9 @@ export function ResultsPage() {
       <section className="border-b border-zinc-800 bg-engineering-grid">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1 font-mono-tech text-[11px] tracking-[0.2em] text-[#D2CCFF] uppercase sm:mb-3 sm:text-xs">
-              // HALL OF EXCELLENCE · GATE WALLAH RESULTS
-            </div>
+            <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase sm:mb-3">
+              GATE Wallah Results
+            </p>
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Past Results &amp; Rankers Showcase
             </h1>
@@ -236,7 +236,7 @@ export function ResultsPage() {
       {/* 1. LARGE PW GATE WALLAH CELEBRATION CAROUSEL */}
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <SectionHeader
-          code="// 01 · PW GATE WALLAH CELEBRATIONS"
+          code="Celebrations"
           title="Result Celebrations & Felicitation"
           subtitle="Official Physics Wallah & GATE Wallah celebration highlights honoring our All India Rankers."
         />
@@ -327,7 +327,7 @@ export function ResultsPage() {
       {/* 2. SMOOTH HORIZONTAL STUDENT RANKERS SLIDESHOW (SORTED BY RANK) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <SectionHeader
-          code="// 02 · TOP RANKERS HORIZONTAL SLIDESHOW"
+          code="Top Rankers"
           title={`All India Rankers (${filteredRankers.length} Verified)`}
         />
 
@@ -446,7 +446,7 @@ export function ResultsPage() {
       <section className="border-t border-zinc-800 bg-zinc-950/40">
         <div ref={playerRef} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <SectionHeader
-            code="// 03 · OFFICIAL PW YOUTUBE ARCHIVE"
+            code="Video Archive"
             title="Topper Interviews & Result Ceremonies"
             subtitle="Watch verified Physics Wallah / GATE Wallah YouTube result ceremonies, AIR 1 interviews, and ranker journeys."
           />
@@ -565,7 +565,7 @@ export function ResultsPage() {
       <section className="border-t border-zinc-800 bg-zinc-950/60">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <SectionHeader
-            code="// 04 · APPRECIATION WALL"
+            code="Student Stories"
             title="Why Students Trust GATE Wallah"
             subtitle="Notes from rankers who built their foundation on our free YouTube playlists and structured mentorship."
           />
