@@ -3,208 +3,193 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Precision monochrome engineering & GATE schematic graphic:
- * Combines logic-gate paths, signal waveform, binary/graph nodes, and coordinate grid.
+ * Features Alakh Pandey Sir's portrait framed by orbital rings, circuit lines, and stream nodes.
  */
 export function EngineeringHeroGraphic() {
   return (
-    <div className="relative h-full w-full select-none overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/90 p-4 sm:min-h-[340px] sm:p-5">
-      {/* Subtle coordinate header */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 border-b border-zinc-800/80 pb-2.5 font-mono-tech text-[10px] sm:text-[11px] text-zinc-500">
-        <span>GATE WALLAH · SYLLABUS ARCHITECTURE</span>
-        <span className="flex items-center gap-1.5 text-zinc-300">
-          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-          5 STREAMS INDEXED
-        </span>
-      </div>
-
-      {/* Main animated SVG schematic */}
+    <div className="relative flex w-full select-none items-center justify-center">
       <svg
-        viewBox="0 0 480 320"
-        className="h-[195px] w-full sm:h-[240px] lg:h-[260px]"
+        viewBox="0 0 440 400"
+        className="h-[300px] w-full max-w-[440px] sm:h-[370px] lg:h-[410px]"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Background fine grid */}
         <defs>
-          <pattern id="techGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-          </pattern>
           <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="rgba(255,255,255,0.05)" />
-            <stop offset="50%" stopColor="rgba(255,255,255,0.9)" />
+            <stop offset="50%" stopColor="rgba(255,255,255,0.85)" />
             <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
           </linearGradient>
           <clipPath id="alakhPortraitClip">
-            <circle cx="240" cy="148" r="56" />
+            <circle cx="220" cy="196" r="102" />
           </clipPath>
           <radialGradient id="portraitGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="60%" stopColor="rgba(255,255,255,0.12)" />
+            <stop offset="45%" stopColor="rgba(255,255,255,0.14)" />
             <stop offset="100%" stopColor="rgba(255,255,255,0)" />
           </radialGradient>
         </defs>
-        <rect width="480" height="320" fill="url(#techGrid)" />
 
         {/* Subtle radial glow behind portrait */}
-        <circle cx="240" cy="148" r="88" fill="url(#portraitGlow)" />
+        <circle cx="220" cy="196" r="165" fill="url(#portraitGlow)" />
 
-        {/* Orbital / Rotor Engineering Rings around Alakh Sir */}
+        {/* Concentric rotating orbital rings */}
         <motion.circle
-          cx="240"
-          cy="148"
-          r="104"
-          stroke="rgba(255,255,255,0.16)"
+          cx="220"
+          cy="196"
+          r="164"
+          stroke="rgba(255,255,255,0.14)"
           strokeWidth="1"
-          strokeDasharray="6 6"
+          strokeDasharray="6 8"
           animate={{ rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '240px 148px' }}
+          transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+          style={{ transformOrigin: '220px 196px' }}
         />
         <motion.circle
-          cx="240"
-          cy="148"
-          r="80"
-          stroke="rgba(255,255,255,0.26)"
+          cx="220"
+          cy="196"
+          r="134"
+          stroke="rgba(255,255,255,0.24)"
           strokeWidth="1"
-          strokeDasharray="2 8"
+          strokeDasharray="2 9"
           animate={{ rotate: -360 }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '240px 148px' }}
+          transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+          style={{ transformOrigin: '220px 196px' }}
         />
         <motion.circle
-          cx="240"
-          cy="148"
-          r="64"
+          cx="220"
+          cy="196"
+          r="114"
           stroke="rgba(255,255,255,0.45)"
-          strokeWidth="1"
-          strokeDasharray="18 6 4 6"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '240px 148px' }}
-        />
-
-        {/* Circuit Bus Lines (EC / EE / CS / ME) */}
-        <motion.path
-          d="M 24 88 H 124 L 154 118 H 184"
-          stroke="rgba(255,255,255,0.38)"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.4, ease: 'easeOut' }}
-        />
-        <motion.path
-          d="M 24 216 H 120 L 152 184 H 186"
-          stroke="rgba(255,255,255,0.38)"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.6, ease: 'easeOut', delay: 0.15 }}
-        />
-        <motion.path
-          d="M 296 148 H 356 L 384 126 H 456"
-          stroke="rgba(255,255,255,0.45)"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.4, ease: 'easeOut', delay: 0.25 }}
-        />
-        <motion.path
-          d="M 292 174 H 348 L 378 198 H 432"
-          stroke="rgba(255,255,255,0.28)"
           strokeWidth="1.2"
+          strokeDasharray="24 8 6 8"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+          style={{ transformOrigin: '220px 196px' }}
+        />
+
+        {/* Tech circuit lines radiating from portrait */}
+        <motion.path
+          d="M 28 110 H 92 L 118 136"
+          stroke="rgba(255,255,255,0.35)"
+          strokeWidth="1.4"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 1.5, ease: 'easeOut', delay: 0.35 }}
+          transition={{ duration: 1.3, ease: 'easeOut' }}
+        />
+        <motion.path
+          d="M 28 282 H 92 L 118 256"
+          stroke="rgba(255,255,255,0.35)"
+          strokeWidth="1.4"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.5, ease: 'easeOut', delay: 0.15 }}
+        />
+        <motion.path
+          d="M 326 144 L 354 116 H 412"
+          stroke="rgba(255,255,255,0.42)"
+          strokeWidth="1.4"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.3, ease: 'easeOut', delay: 0.25 }}
+        />
+        <motion.path
+          d="M 332 238 L 360 266 H 412"
+          stroke="rgba(255,255,255,0.32)"
+          strokeWidth="1.4"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.4, ease: 'easeOut', delay: 0.35 }}
         />
 
-        {/* Animated Signal Pulse along bus */}
+        {/* Animated signal pulses */}
         <motion.circle
           r="3.5"
           fill="#FFFFFF"
-          initial={{ offsetDistance: '0%' }}
-          animate={{ cx: [24, 124, 154, 184], cy: [88, 88, 118, 118] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}
+          animate={{ cx: [28, 92, 118], cy: [110, 110, 136] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
         />
         <motion.circle
           r="3.5"
           fill="#FFFFFF"
-          animate={{ cx: [296, 356, 384, 456], cy: [148, 148, 126, 126] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'linear', delay: 0.8 }}
+          animate={{ cx: [326, 354, 412], cy: [144, 116, 116] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'linear', delay: 0.7 }}
         />
 
-        {/* Central Portrait: Alakh Pandey Sir */}
+        {/* Big Central Portrait: Alakh Pandey Sir */}
         <circle
-          cx="240"
-          cy="148"
-          r="57"
+          cx="220"
+          cy="196"
+          r="103"
           fill="#09090B"
           stroke="#FFFFFF"
-          strokeWidth="1.6"
+          strokeWidth="1.8"
         />
         <image
           href="/assets/alakh-pandey.jpg"
-          x="184"
-          y="92"
-          width="112"
-          height="112"
+          x="118"
+          y="94"
+          width="204"
+          height="204"
           preserveAspectRatio="xMidYMin slice"
           clipPath="url(#alakhPortraitClip)"
         />
-        {/* Tech HUD Corner Brackets around Portrait */}
-        <path d="M 176 112 V 96 H 192" stroke="#FFFFFF" strokeWidth="1.4" opacity="0.8" />
-        <path d="M 304 112 V 96 H 288" stroke="#FFFFFF" strokeWidth="1.4" opacity="0.8" />
-        <path d="M 176 184 V 200 H 192" stroke="#FFFFFF" strokeWidth="1.4" opacity="0.8" />
-        <path d="M 304 184 V 200 H 288" stroke="#FFFFFF" strokeWidth="1.4" opacity="0.8" />
 
-        {/* Founder Caption Pill */}
+        {/* HUD Corner Brackets */}
+        <path d="M 102 126 V 102 H 126" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
+        <path d="M 338 126 V 102 H 314" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
+        <path d="M 102 266 V 290 H 126" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
+        <path d="M 338 266 V 290 H 314" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
+
+        {/* Subtle Founder Tag */}
         <rect
-          x="176"
-          y="210"
-          width="128"
-          height="20"
-          rx="4"
-          fill="#000000"
+          x="148"
+          y="308"
+          width="144"
+          height="22"
+          rx="5"
+          fill="#09090B"
           stroke="rgba(255,255,255,0.35)"
           strokeWidth="1"
         />
         <text
-          x="240"
-          y="223.5"
+          x="220"
+          y="322.5"
           textAnchor="middle"
           fill="#FFFFFF"
-          fontSize="8.5"
+          fontSize="9.5"
           fontWeight="600"
           fontFamily="JetBrains Mono, monospace"
-          letterSpacing="0.8"
+          letterSpacing="1"
         >
           ALAKH PANDEY · PW
         </text>
 
-        {/* Graph / Binary Tree Nodes (CS / DA) */}
+        {/* Floating Stream Nodes */}
         {[
-          { cx: 384, cy: 126, label: 'CS' },
-          { cx: 432, cy: 84, label: 'DA' },
-          { cx: 432, cy: 198, label: 'EC' },
-          { cx: 64, cy: 88, label: 'EE' },
-          { cx: 64, cy: 216, label: 'ME' },
+          { cx: 52, cy: 110, label: 'EE' },
+          { cx: 52, cy: 282, label: 'ME' },
+          { cx: 386, cy: 116, label: 'CS' },
+          { cx: 386, cy: 266, label: 'EC' },
+          { cx: 220, cy: 36, label: 'DA' },
         ].map((node, i) => (
           <g key={node.label}>
             <motion.circle
               cx={node.cx}
               cy={node.cy}
-              r="18"
+              r="19"
               fill="#000000"
-              stroke="rgba(255,255,255,0.55)"
-              strokeWidth="1.2"
+              stroke="rgba(255,255,255,0.6)"
+              strokeWidth="1.3"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2 + i * 0.1, duration: 0.4 }}
+              transition={{ delay: 0.15 + i * 0.08, duration: 0.4 }}
             />
             <text
               x={node.cx}
               y={node.cy + 3.5}
               textAnchor="middle"
               fill="#FFFFFF"
-              fontSize="10"
+              fontSize="10.5"
               fontFamily="JetBrains Mono, monospace"
               fontWeight="600"
             >
@@ -213,32 +198,16 @@ export function EngineeringHeroGraphic() {
           </g>
         ))}
 
-        {/* Oscilloscope Sine Waveform at bottom */}
+        {/* Subtle Oscilloscope Sine Waveform at bottom */}
         <motion.path
-          d="M 24 284 Q 54 258, 84 284 T 144 284 T 204 284 T 264 284 T 324 284 T 384 284 T 444 284"
+          d="M 40 368 Q 70 346, 100 368 T 160 368 T 220 368 T 280 368 T 340 368 T 400 368"
           stroke="url(#pulseGrad)"
-          strokeWidth="1.6"
+          strokeWidth="1.5"
           fill="none"
           animate={{ x: [0, -24, 0] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
         />
       </svg>
-
-      {/* Bottom telemetry bar */}
-      <div className="mt-2 grid grid-cols-2 gap-3 border-t border-zinc-800/80 pt-3 font-mono-tech text-[10px] sm:grid-cols-3 sm:gap-2 sm:text-[11px]">
-        <div>
-          <div className="text-zinc-500">STREAMS</div>
-          <div className="text-white">CS · EC · EE · ME · DA</div>
-        </div>
-        <div>
-          <div className="text-zinc-500">NAVIGATION</div>
-          <div className="text-white">CHAPTER-TIMESTAMPED</div>
-        </div>
-        <div className="col-span-2 sm:col-span-1">
-          <div className="text-zinc-500">ACCESS</div>
-          <div className="text-white">100% FREE ON YOUTUBE</div>
-        </div>
-      </div>
     </div>
   );
 }
