@@ -2,12 +2,12 @@ import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
 const FLOATING_BADGES = [
-  { label: 'CS & IT', className: 'top-8 left-2 sm:left-4 -rotate-6', delay: 0 },
-  { label: 'ECE', className: 'top-6 right-4 sm:right-8 rotate-6', delay: 0.4 },
-  { label: 'EE', className: 'top-1/2 -left-1 sm:left-0 -translate-y-8 -rotate-12', delay: 0.8 },
-  { label: 'ME', className: 'top-1/2 right-0 sm:right-2 -translate-y-4 rotate-12', delay: 1.1 },
-  { label: 'DA & AI', className: 'bottom-14 left-3 sm:left-8 rotate-6', delay: 0.6 },
-  { label: 'AIR 01', className: 'bottom-12 right-2 sm:right-6 -rotate-6', delay: 1.4 },
+  { label: 'CS & IT', className: 'top-6 left-1 sm:top-8 sm:left-4 -rotate-6', delay: 0 },
+  { label: 'ECE', className: 'top-5 right-1 sm:top-6 sm:right-8 rotate-6', delay: 0.4 },
+  { label: 'EE', className: 'top-1/2 left-0 -translate-y-8 -rotate-12', delay: 0.8 },
+  { label: 'ME', className: 'top-1/2 right-0 -translate-y-4 rotate-12', delay: 1.1 },
+  { label: 'DA & AI', className: 'bottom-12 left-1 sm:bottom-14 sm:left-8 rotate-6', delay: 0.6 },
+  { label: 'AIR 01', className: 'bottom-10 right-1 sm:bottom-12 sm:right-6 -rotate-6', delay: 1.4 },
 ];
 
 /**

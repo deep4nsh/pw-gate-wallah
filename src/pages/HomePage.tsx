@@ -108,7 +108,7 @@ function FacultyBWPhoto({ name, photoUrl }: { name: string; photoUrl: string }) 
       alt={name}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="h-full w-full object-cover object-top grayscale contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:contrast-150"
+      className="h-full w-full object-contain object-bottom grayscale contrast-125 transition-all duration-500 group-hover:contrast-150"
     />
   );
 }
@@ -244,8 +244,8 @@ export function HomePage() {
       {/* INTERACTIVE STREAM QUICK-SELECT */}
       <section className="border-b border-zinc-800/80 bg-zinc-950/40">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {STREAM_HIGHLIGHTS.map((stream) => {
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+            {STREAM_HIGHLIGHTS.map((stream, idx) => {
               const Icon = stream.icon;
               const isActive = selectedBranch === stream.branch;
               return (
@@ -253,7 +253,9 @@ export function HomePage() {
                   key={stream.branch}
                   type="button"
                   onClick={() => handleSelectStream(stream.branch)}
-                  className={`group flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all ${
+                  className={`group flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${
+                    idx === STREAM_HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  } ${
                     isActive
                       ? 'border-white bg-zinc-900 text-white'
                       : 'border-zinc-800/80 bg-black/70 text-zinc-300 hover:border-zinc-600 hover:text-white'
@@ -440,7 +442,7 @@ export function HomePage() {
                 </div>
 
                 {/* Clean Action Footer */}
-                <div className="mx-5 mt-5 mb-5 flex items-center justify-between gap-3 border-t border-zinc-900 pt-4 sm:mx-6 sm:mt-6 sm:mb-6">
+                <div className="mx-5 mt-5 mb-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-zinc-900 pt-4 sm:mx-6 sm:mt-6 sm:mb-6">
                   <Link
                     to={`/playlists/${playlist.id}?video=${firstVideo?.id ?? ''}`}
                     className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
@@ -491,29 +493,28 @@ export function HomePage() {
       </section>
 
       {/* INTERACTIVE B&W FACULTY GROUP COLLAGE */}
-      <section className="border-t border-zinc-800 bg-zinc-950/30">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section className="overflow-hidden border-t border-zinc-800 bg-zinc-950/30">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8">
           <SectionHeader
             code="// 02 · INDIA'S TOP GATE EDUCATORS"
             title="Learn From Proven Mentors"
             subtitle="Hover on desktop or tap on mobile to spotlight each faculty member."
           />
 
-          {/* Group Photo Collage */}
-          <div className="relative mx-auto mt-6 flex max-w-5xl items-end justify-center pt-8 pb-4">
+          {/* Unframed Group Photo Collage */}
+          <div className="relative mx-auto mt-4 flex max-w-5xl items-end justify-center pt-6 sm:mt-6 sm:pt-10">
             {/* Subtle stage spotlight behind the group */}
-            <div className="pointer-events-none absolute inset-x-12 bottom-0 h-44 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12),transparent_70%)] blur-xl" />
+            <div className="pointer-events-none absolute inset-x-8 bottom-0 h-40 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14),transparent_70%)] blur-2xl" />
 
-            <div className="flex w-full items-end justify-center -space-x-3 sm:-space-x-6 md:-space-x-8">
+            <div className="flex w-full items-end justify-center -space-x-4 sm:-space-x-7 md:-space-x-10">
               {GATE_FACULTY.map((member, idx) => {
                 const isActive = member.id === activeFaculty.id;
-                // Slight height stagger so the 5 portraits read like a natural group photo
                 const heightClass =
                   idx === 2
-                    ? 'h-[190px] sm:h-[290px] md:h-[340px]'
+                    ? 'h-[175px] sm:h-[300px] md:h-[360px]'
                     : idx === 1 || idx === 3
-                    ? 'h-[175px] sm:h-[265px] md:h-[310px]'
-                    : 'h-[160px] sm:h-[240px] md:h-[280px]';
+                    ? 'h-[165px] sm:h-[280px] md:h-[335px]'
+                    : 'h-[155px] sm:h-[260px] md:h-[310px]';
 
                 return (
                   <motion.button
@@ -523,41 +524,50 @@ export function HomePage() {
                     onFocus={() => setActiveFacultyId(member.id)}
                     onClick={() => setActiveFacultyId(member.id)}
                     animate={{
-                      y: isActive ? -16 : 0,
-                      scale: isActive ? 1.07 : 0.96,
+                      y: isActive ? -14 : 0,
+                      scale: isActive ? 1.09 : 0.96,
                     }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                     style={{ zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)) }}
-                    className={`group relative w-1/5 min-w-[68px] max-w-[210px] cursor-pointer overflow-hidden rounded-2xl border bg-zinc-950 text-left focus:outline-none ${heightClass} ${
+                    className={`group relative w-[24%] min-w-[74px] max-w-[230px] cursor-pointer bg-transparent focus:outline-none ${heightClass} ${
                       isActive
-                        ? 'border-white shadow-[0_20px_50px_rgba(255,255,255,0.16)]'
-                        : 'border-zinc-800/90 opacity-75 hover:opacity-95'
+                        ? 'opacity-100 drop-shadow-[0_0_28px_rgba(255,255,255,0.22)]'
+                        : 'opacity-70 hover:opacity-95'
                     }`}
                   >
                     <FacultyBWPhoto name={member.name} photoUrl={member.photoUrl} />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-                    {/* Name tag at bottom of each portrait */}
-                    <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3">
-                      <div
-                        className={`truncate font-display text-[10px] font-bold sm:text-xs md:text-sm ${
-                          isActive ? 'text-white' : 'text-zinc-300'
-                        }`}
-                      >
-                        {member.name.replace(' Sir', '')}
-                      </div>
-                      <div className="hidden truncate font-mono-tech text-[9px] text-zinc-400 sm:block">
-                        {member.badge}
-                      </div>
-                    </div>
                   </motion.button>
                 );
               })}
             </div>
+
+            {/* Smooth bottom fade into dark card */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-12 bg-gradient-to-t from-black via-black/60 to-transparent sm:h-16" />
+          </div>
+
+          {/* Mobile Quick-Tap Name Pills */}
+          <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar sm:hidden">
+            {GATE_FACULTY.map((member) => {
+              const isActive = member.id === activeFaculty.id;
+              return (
+                <button
+                  key={member.id}
+                  type="button"
+                  onClick={() => setActiveFacultyId(member.id)}
+                  className={`min-h-[36px] shrink-0 rounded-full border px-3 py-1 font-mono-tech text-[11px] font-medium transition-all ${
+                    isActive
+                      ? 'border-white bg-white text-black'
+                      : 'border-zinc-800 bg-zinc-950 text-zinc-400'
+                  }`}
+                >
+                  {member.name.replace(' Sir', '')}
+                </button>
+              );
+            })}
           </div>
 
           {/* Pop-up Details Card for Active Faculty */}
-          <div className="mx-auto mt-6 max-w-3xl">
+          <div className="relative z-40 mx-auto mt-3 max-w-3xl sm:mt-4">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeFaculty.id}
@@ -565,7 +575,7 @@ export function HomePage() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.22 }}
-                className="rounded-2xl border border-zinc-700 bg-black/95 p-5 shadow-[0_16px_48px_rgba(0,0,0,0.8)] sm:p-7"
+                className="rounded-2xl border border-zinc-700 bg-black/95 p-5 shadow-[0_16px_48px_rgba(0,0,0,0.85)] sm:p-7"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                   <div>
@@ -578,8 +588,8 @@ export function HomePage() {
                     </h3>
                   </div>
 
-                  {/* Quick mobile-friendly selector dots */}
-                  <div className="flex items-center gap-1.5">
+                  {/* Quick selector dots (desktop/tablet) */}
+                  <div className="hidden items-center gap-1.5 sm:flex">
                     {GATE_FACULTY.map((m) => (
                       <button
                         key={m.id}

@@ -5,8 +5,8 @@ import { BrandLogo } from './BrandLogo';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
-  { to: '/playlists', label: 'Playlists & Player' },
-  { to: '/results', label: 'Past Results' },
+  { to: '/playlists', label: 'Learn' },
+  { to: '/results', label: 'Results' },
 ];
 
 export function Navbar() {

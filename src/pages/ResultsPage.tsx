@@ -312,7 +312,7 @@ export function ResultsPage() {
               )
             }
             aria-label="Previous celebration slide"
-            className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
+            className="absolute top-[40%] left-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black sm:top-1/2 sm:left-3 sm:h-10 sm:w-10"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -322,7 +322,7 @@ export function ResultsPage() {
               setSlideIdx((prev) => (prev + 1) % shuffledSlides.length)
             }
             aria-label="Next celebration slide"
-            className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
+            className="absolute top-[40%] right-2.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-white hover:text-black sm:top-1/2 sm:right-3 sm:h-10 sm:w-10"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
