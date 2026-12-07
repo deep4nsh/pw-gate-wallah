@@ -207,17 +207,28 @@ export function ResultsPage() {
       {/* Header Banner */}
       <section className="border-b border-zinc-800 bg-engineering-grid">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-2.5 font-mono-tech text-[11px] tracking-[0.2em] text-zinc-400 uppercase sm:mb-3 sm:text-xs">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1 font-mono-tech text-[11px] tracking-[0.2em] text-[#D2CCFF] uppercase sm:mb-3 sm:text-xs">
               // HALL OF EXCELLENCE · GATE WALLAH RESULTS
             </div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Past Results &amp; Rankers Showcase
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
               Verified All India Rankers across every GATE stream—from AIR 1 toppers to
               working professionals and 3rd-year students.
             </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              <span className="rounded-full border border-[#FBDE47]/40 bg-[#FBDE47]/10 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#FBDE47]">
+                AIR 1 TOPPERS
+              </span>
+              <span className="rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#D2CCFF]">
+                {CSV_RANKERS_SORTED.length}+ VERIFIED RANKERS
+              </span>
+              <span className="rounded-full border border-zinc-800 bg-zinc-950/90 px-3.5 py-1.5 font-mono-tech text-xs text-zinc-300">
+                CS · ECE · EE · ME · IN · DA
+              </span>
+            </div>
           </div>
         </div>
       </section>
