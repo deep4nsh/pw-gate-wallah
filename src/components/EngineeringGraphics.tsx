@@ -1,213 +1,64 @@
 import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
+const FLOATING_BADGES = [
+  { label: 'CS & IT', className: 'top-8 left-2 sm:left-4 -rotate-6', delay: 0 },
+  { label: 'ECE', className: 'top-6 right-4 sm:right-8 rotate-6', delay: 0.4 },
+  { label: 'EE', className: 'top-1/2 -left-1 sm:left-0 -translate-y-8 -rotate-12', delay: 0.8 },
+  { label: 'ME', className: 'top-1/2 right-0 sm:right-2 -translate-y-4 rotate-12', delay: 1.1 },
+  { label: 'DA & AI', className: 'bottom-14 left-3 sm:left-8 rotate-6', delay: 0.6 },
+  { label: 'AIR 01', className: 'bottom-12 right-2 sm:right-6 -rotate-6', delay: 1.4 },
+];
+
 /**
- * Precision monochrome engineering & GATE schematic graphic:
- * Features Alakh Pandey Sir's portrait framed by orbital rings, circuit lines, and stream nodes.
+ * Hero showcase featuring a large, unframed portrait of Alakh Pandey Sir
+ * seamlessly blended into the dark background with floating GATE stream badges.
  */
 export function EngineeringHeroGraphic() {
   return (
-    <div className="relative flex w-full select-none items-center justify-center">
-      <svg
-        viewBox="0 0 440 400"
-        className="h-[300px] w-full max-w-[440px] sm:h-[370px] lg:h-[410px]"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.05)" />
-            <stop offset="50%" stopColor="rgba(255,255,255,0.85)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
-          </linearGradient>
-          <clipPath id="alakhPortraitClip">
-            <circle cx="220" cy="196" r="102" />
-          </clipPath>
-          <radialGradient id="portraitGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="45%" stopColor="rgba(255,255,255,0.14)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-          </radialGradient>
-        </defs>
+    <div className="relative mx-auto flex h-[340px] w-full max-w-[480px] select-none items-end justify-center sm:h-[420px] lg:h-[460px]">
+      {/* Subtle ambient glow behind portrait */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.10),transparent_65%)]" />
 
-        {/* Subtle radial glow behind portrait */}
-        <circle cx="220" cy="196" r="165" fill="url(#portraitGlow)" />
+      {/* Large unframed portrait seamlessly blended into black */}
+      <motion.img
+        src="/assets/alakh-pandey.jpg"
+        alt="Alakh Pandey Sir — Founder, Physics Wallah"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative z-10 h-full w-auto max-w-full object-contain object-bottom [mask-image:radial-gradient(ellipse_78%_84%_at_50%_45%,black_58%,transparent_100%)]"
+      />
 
-        {/* Concentric rotating orbital rings */}
-        <motion.circle
-          cx="220"
-          cy="196"
-          r="164"
-          stroke="rgba(255,255,255,0.14)"
-          strokeWidth="1"
-          strokeDasharray="6 8"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '220px 196px' }}
-        />
-        <motion.circle
-          cx="220"
-          cy="196"
-          r="134"
-          stroke="rgba(255,255,255,0.24)"
-          strokeWidth="1"
-          strokeDasharray="2 9"
-          animate={{ rotate: -360 }}
-          transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '220px 196px' }}
-        />
-        <motion.circle
-          cx="220"
-          cy="196"
-          r="114"
-          stroke="rgba(255,255,255,0.45)"
-          strokeWidth="1.2"
-          strokeDasharray="24 8 6 8"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '220px 196px' }}
-        />
+      {/* Bottom smooth fade to black */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-black via-black/70 to-transparent" />
 
-        {/* Tech circuit lines radiating from portrait */}
-        <motion.path
-          d="M 28 110 H 92 L 118 136"
-          stroke="rgba(255,255,255,0.35)"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.3, ease: 'easeOut' }}
-        />
-        <motion.path
-          d="M 28 282 H 92 L 118 256"
-          stroke="rgba(255,255,255,0.35)"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.5, ease: 'easeOut', delay: 0.15 }}
-        />
-        <motion.path
-          d="M 326 144 L 354 116 H 412"
-          stroke="rgba(255,255,255,0.42)"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.3, ease: 'easeOut', delay: 0.25 }}
-        />
-        <motion.path
-          d="M 332 238 L 360 266 H 412"
-          stroke="rgba(255,255,255,0.32)"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.4, ease: 'easeOut', delay: 0.35 }}
-        />
-
-        {/* Animated signal pulses */}
-        <motion.circle
-          r="3.5"
-          fill="#FFFFFF"
-          animate={{ cx: [28, 92, 118], cy: [110, 110, 136] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
-        />
-        <motion.circle
-          r="3.5"
-          fill="#FFFFFF"
-          animate={{ cx: [326, 354, 412], cy: [144, 116, 116] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'linear', delay: 0.7 }}
-        />
-
-        {/* Big Central Portrait: Alakh Pandey Sir */}
-        <circle
-          cx="220"
-          cy="196"
-          r="103"
-          fill="#09090B"
-          stroke="#FFFFFF"
-          strokeWidth="1.8"
-        />
-        <image
-          href="/assets/alakh-pandey.jpg"
-          x="118"
-          y="94"
-          width="204"
-          height="204"
-          preserveAspectRatio="xMidYMin slice"
-          clipPath="url(#alakhPortraitClip)"
-        />
-
-        {/* HUD Corner Brackets */}
-        <path d="M 102 126 V 102 H 126" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
-        <path d="M 338 126 V 102 H 314" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
-        <path d="M 102 266 V 290 H 126" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
-        <path d="M 338 266 V 290 H 314" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" />
-
-        {/* Subtle Founder Tag */}
-        <rect
-          x="148"
-          y="308"
-          width="144"
-          height="22"
-          rx="5"
-          fill="#09090B"
-          stroke="rgba(255,255,255,0.35)"
-          strokeWidth="1"
-        />
-        <text
-          x="220"
-          y="322.5"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="9.5"
-          fontWeight="600"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="1"
+      {/* Floating tilted GATE stream elements around Alakh Sir */}
+      {FLOATING_BADGES.map((badge) => (
+        <motion.div
+          key={badge.label}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            y: [0, -6, 0],
+          }}
+          transition={{
+            opacity: { duration: 0.4, delay: badge.delay * 0.25 },
+            scale: { duration: 0.4, delay: badge.delay * 0.25 },
+            y: {
+              duration: 3.6 + badge.delay * 0.4,
+              repeat: Infinity,
+              ease: 'easeInOut',
+              delay: badge.delay,
+            },
+          }}
+          className={`pointer-events-none absolute z-30 flex items-center gap-1.5 rounded-xl border border-zinc-700/80 bg-zinc-950/90 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-3.5 sm:py-2 sm:text-xs ${badge.className}`}
         >
-          ALAKH PANDEY · PW
-        </text>
-
-        {/* Floating Stream Nodes */}
-        {[
-          { cx: 52, cy: 110, label: 'EE' },
-          { cx: 52, cy: 282, label: 'ME' },
-          { cx: 386, cy: 116, label: 'CS' },
-          { cx: 386, cy: 266, label: 'EC' },
-          { cx: 220, cy: 36, label: 'DA' },
-        ].map((node, i) => (
-          <g key={node.label}>
-            <motion.circle
-              cx={node.cx}
-              cy={node.cy}
-              r="19"
-              fill="#000000"
-              stroke="rgba(255,255,255,0.6)"
-              strokeWidth="1.3"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.15 + i * 0.08, duration: 0.4 }}
-            />
-            <text
-              x={node.cx}
-              y={node.cy + 3.5}
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="10.5"
-              fontFamily="JetBrains Mono, monospace"
-              fontWeight="600"
-            >
-              {node.label}
-            </text>
-          </g>
-        ))}
-
-        {/* Subtle Oscilloscope Sine Waveform at bottom */}
-        <motion.path
-          d="M 40 368 Q 70 346, 100 368 T 160 368 T 220 368 T 280 368 T 340 368 T 400 368"
-          stroke="url(#pulseGrad)"
-          strokeWidth="1.5"
-          fill="none"
-          animate={{ x: [0, -24, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </svg>
+          <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          {badge.label}
+        </motion.div>
+      ))}
     </div>
   );
 }
