@@ -22,6 +22,7 @@ import {
 } from '../data/gateResultsCsvData';
 import type { GateBranch } from '../types/gate';
 import { SectionHeader } from '../components/EngineeringGraphics';
+import { ConfettiCannons } from '../components/ConfettiCannons';
 
 const RANKER_BRANCH_FILTERS = [
   'ALL',
@@ -202,6 +203,7 @@ export function ResultsPage() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-black text-white">
+      <ConfettiCannons />
       {/* Header Banner */}
       <section className="border-b border-zinc-800 bg-engineering-grid">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
