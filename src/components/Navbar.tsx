@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Home,
+  Menu,
+  PlaySquare,
+  Sparkles,
+  Trophy,
+  X,
+} from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_ITEMS = [
@@ -90,5 +98,54 @@ export function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+const MOBILE_TABS = [
+  { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/playlists', label: 'Learn', icon: PlaySquare, end: false },
+  { to: '/results', label: 'Results', icon: Trophy, end: false },
+  { to: '/start', label: 'Roadmap', icon: Sparkles, end: false },
+];
+
+export function MobileBottomNav() {
+  return (
+    <nav
+      aria-label="Mobile bottom navigation"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-800/90 bg-black/92 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] md:hidden"
+    >
+      <div className="grid h-16 grid-cols-4">
+        {MOBILE_TABS.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <NavLink
+              key={tab.to}
+              to={tab.to}
+              end={tab.end}
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
+                  isActive
+                    ? 'text-[#D2CCFF]'
+                    : 'text-zinc-500 active:text-zinc-200'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span
+                    className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
+                      isActive ? 'bg-[#5A4BDA] text-white shadow-[0_2px_12px_rgba(90,75,218,0.45)]' : ''
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span>{tab.label}</span>
+                </>
+              )}
+            </NavLink>
+          );
+        })}
+      </div>
+    </nav>
   );
 }

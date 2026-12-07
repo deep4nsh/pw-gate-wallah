@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { Navbar } from './components/Navbar';
+import { MobileBottomNav, Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { PlaylistPlayerPage } from './pages/PlaylistPlayerPage';
@@ -27,7 +27,7 @@ export function App() {
   return (
     <BrowserRouter>
       <RouteTracker />
-      <div className="flex min-h-screen flex-col bg-black text-white">
+      <div className="flex min-h-screen flex-col bg-black pb-16 text-white md:pb-0">
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -39,6 +39,7 @@ export function App() {
           </Routes>
         </main>
         <Footer />
+        <MobileBottomNav />
       </div>
     </BrowserRouter>
   );

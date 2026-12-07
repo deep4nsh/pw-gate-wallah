@@ -242,7 +242,7 @@ export function ResultsPage() {
             {shuffledSlides.map((slide) => (
               <div
                 key={slide.id}
-                className="relative h-[280px] w-full shrink-0 sm:h-[420px] lg:h-[500px]"
+                className="relative h-[230px] w-full shrink-0 sm:h-[420px] lg:h-[500px]"
               >
                 <img
                   src={slide.imageUrl}
@@ -387,9 +387,9 @@ export function ResultsPage() {
           {filteredRankers.map((ranker) => (
             <article
               key={ranker.id}
-              className="group flex w-[230px] shrink-0 flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-500 sm:w-[250px]"
+              className="group flex w-[195px] shrink-0 flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-500 sm:w-[250px]"
             >
-              <div className="relative h-[220px] w-full overflow-hidden bg-black">
+              <div className="relative h-[185px] w-full overflow-hidden bg-black sm:h-[220px]">
                 <RankerPhoto ranker={ranker} />
                 <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/90 to-transparent" />
                 <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#FBDE47] px-2.5 py-1 font-mono-tech text-xs font-bold text-[#1B2124] shadow-md">
@@ -440,7 +440,7 @@ export function ResultsPage() {
 
           {/* Featured Inline Video Player */}
           {activeVideo && (
-            <div className="mb-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+            <div className="-mx-4 mb-6 overflow-hidden border-y border-zinc-800 bg-zinc-950 sm:mx-0 sm:rounded-2xl sm:border">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-black px-4 py-2.5 font-mono-tech text-[11px]">
                 <div className="flex min-w-0 items-center gap-2 text-zinc-300">
                   <Youtube className="h-4 w-4 shrink-0 text-white" />

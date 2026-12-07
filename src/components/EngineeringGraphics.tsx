@@ -50,7 +50,7 @@ export function EngineeringHeroGraphic() {
               delay: badge.delay,
             },
           }}
-          className={`pointer-events-none absolute z-30 flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs ${
+          className={`pointer-events-none absolute z-30 flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono-tech text-[10px] font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs ${
             badge.label === 'AIR 01'
               ? 'border-[#FBDE47]/60 bg-[#FBDE47]/15 text-[#FBDE47]'
               : 'border-[#5A4BDA]/45 bg-[#1B2124]/90 text-[#D2CCFF]'
