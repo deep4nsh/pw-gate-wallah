@@ -87,10 +87,9 @@ export function HomePage() {
               Every Playlist. Every Chapter.
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
-              Don&apos;t get lost in hundreds of random videos. Pick your GATE stream below to
-              see every subject playlist broken down into clear, timestamped chapters—and jump
-              straight to the exact topic you need.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
+              Pick your GATE stream, jump to any timestamped chapter, and learn
+              distraction-free from official GATE Wallah playlists.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -152,34 +151,34 @@ export function HomePage() {
 
       {/* 3-STEP STUDENT GUIDE */}
       <section className="border-b border-zinc-800 bg-zinc-950/50">
-        <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-3 px-4 py-5 sm:grid-cols-3 sm:gap-4 sm:px-6 sm:py-6 lg:px-8">
           {[
             {
               step: '01',
-              title: 'Choose Your GATE Stream',
-              desc: 'Filter playlists for CS, EC, EE, ME, or Data Science (DA).',
+              title: 'Pick Your Stream',
+              desc: 'CS, EC, EE, ME, or Data Science.',
             },
             {
               step: '02',
-              title: 'Scan Chapters & Topics',
-              desc: 'Every lecture’s chapters are extracted from its YouTube title & description.',
+              title: 'Find Your Topic',
+              desc: 'Search or preview lecture chapters.',
             },
             {
               step: '03',
-              title: 'Click Timestamp to Watch',
-              desc: 'Jump directly to that exact minute inside our distraction-free player.',
+              title: 'Watch Distraction-Free',
+              desc: 'Jump straight to the exact minute.',
             },
           ].map((item) => (
             <div
               key={item.step}
-              className="flex items-start gap-3.5 rounded-xl border border-zinc-800/80 bg-black/70 p-4"
+              className="flex items-center gap-3 rounded-xl border border-zinc-800/70 bg-black/70 px-4 py-3.5"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white font-mono-tech text-xs font-bold text-black">
                 {item.step}
               </span>
               <div>
                 <div className="text-sm font-semibold text-white">{item.title}</div>
-                <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">{item.desc}</p>
+                <p className="text-xs text-zinc-400">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -242,8 +241,8 @@ export function HomePage() {
         <div className="grid gap-6 md:grid-cols-2">
           {filteredPlaylists.map((playlist, idx) => {
             const firstVideo = playlist.videos[0];
-            const isExpanded = Boolean(expandedPlaylists[playlist.id]);
-            const visibleVideos = isExpanded ? playlist.videos : playlist.videos.slice(0, 2);
+            const isExpanded =
+              Boolean(expandedPlaylists[playlist.id]) || query.trim().length > 0;
             const allChapters = playlist.videos.flatMap((v) =>
               parseChaptersFromDescription(v.description)
             );
@@ -255,11 +254,11 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 transition-colors hover:border-zinc-600 sm:p-6"
+                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 transition-colors hover:border-zinc-600 sm:p-6"
               >
                 <div>
                   {/* Meta Header */}
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="rounded bg-white px-2 py-0.5 font-mono-tech text-[11px] font-bold text-black">
                         {playlist.branch}
@@ -274,89 +273,87 @@ export function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="font-display text-xl font-bold text-white">
+                  <h3 className="font-display text-xl font-bold leading-snug text-white">
                     {playlist.title}
                   </h3>
-                  <p className="mt-2 text-sm text-zinc-400">{playlist.tagline}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                    {playlist.tagline}
+                  </p>
 
-                  <div className="mt-3 flex items-center gap-2 font-mono-tech text-xs text-zinc-500">
+                  <div className="mt-3 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-zinc-500">
                     <span>{playlist.channelName}</span>
                     <span>•</span>
                     <span className="text-zinc-300">{playlist.instructor}</span>
                   </div>
 
-                  {/* Extracted Lecture & Chapter Preview */}
-                  <div className="mt-4 rounded-xl border border-zinc-800/80 bg-black/70 p-3 sm:mt-5 sm:p-4">
-                    <div className="mb-3 flex items-center justify-between font-mono-tech text-[11px] text-zinc-500 uppercase">
-                      <span className="flex items-center gap-1.5">
+                  {/* Clean Collapsible Chapter Preview */}
+                  <div className="mt-4 rounded-xl border border-zinc-800/80 bg-black/60 px-3.5 py-2.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(playlist.id)}
+                      className="flex w-full items-center justify-between gap-2 py-1 text-left font-mono-tech text-xs text-zinc-300 hover:text-white"
+                    >
+                      <span className="flex items-center gap-2">
                         <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
-                        Lectures &amp; Chapters Inside
+                        <span>
+                          {playlist.videos.length} Lectures · {allChapters.length} Chapters
+                        </span>
                       </span>
-                      <span>{allChapters.length} Topics</span>
-                    </div>
-
-                    <div className="space-y-3">
-                      {visibleVideos.map((video) => {
-                        const meta = parseTopicFromTitle(video.title);
-                        const chapters = parseChaptersFromDescription(video.description);
-                        const shownChapters = isExpanded ? chapters : chapters.slice(0, 3);
-
-                        return (
-                          <div
-                            key={video.id}
-                            className="border-b border-zinc-900 pb-3 last:border-b-0 last:pb-0"
-                          >
-                            <Link
-                              to={`/playlists/${playlist.id}?video=${video.id}`}
-                              className="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-100 hover:text-white"
-                            >
-                              <span className="truncate">
-                                {meta.lectureCode ? `${meta.lectureCode} · ` : ''}
-                                {meta.topic}
-                              </span>
-                              <span className="shrink-0 font-mono-tech text-[11px] text-zinc-500">
-                                {video.duration}
-                              </span>
-                            </Link>
-                            {shownChapters.length > 0 && (
-                              <div className="mt-2 flex flex-wrap gap-1.5">
-                                {shownChapters.map((ch) => (
-                                  <Link
-                                    key={`${video.id}-${ch.timeLabel}`}
-                                    to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
-                                    title={`Watch "${ch.title}" starting at ${ch.timeLabel}`}
-                                    className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
-                                  >
-                                    <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
-                                    {ch.title.length > 26 && !isExpanded
-                                      ? `${ch.title.slice(0, 26)}…`
-                                      : ch.title}
-                                  </Link>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {(playlist.videos.length > 2 || allChapters.length > 6) && (
-                      <button
-                        type="button"
-                        onClick={() => toggleExpand(playlist.id)}
-                        className="mt-3 inline-flex items-center gap-1 font-mono-tech text-[11px] text-zinc-400 hover:text-white"
-                      >
+                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
                         {isExpanded ? (
                           <>
-                            Show fewer chapters <ChevronUp className="h-3.5 w-3.5" />
+                            Hide <ChevronUp className="h-3.5 w-3.5" />
                           </>
                         ) : (
                           <>
-                            View all {playlist.videos.length} lectures &amp; {allChapters.length}{' '}
-                            chapters <ChevronDown className="h-3.5 w-3.5" />
+                            Preview <ChevronDown className="h-3.5 w-3.5" />
                           </>
                         )}
-                      </button>
+                      </span>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-3 space-y-3 border-t border-zinc-900 pt-3">
+                        {playlist.videos.map((video) => {
+                          const meta = parseTopicFromTitle(video.title);
+                          const chapters = parseChaptersFromDescription(video.description);
+
+                          return (
+                            <div
+                              key={video.id}
+                              className="border-b border-zinc-900 pb-3 last:border-b-0 last:pb-0"
+                            >
+                              <Link
+                                to={`/playlists/${playlist.id}?video=${video.id}`}
+                                className="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-100 hover:text-white"
+                              >
+                                <span className="truncate">
+                                  {meta.lectureCode ? `${meta.lectureCode} · ` : ''}
+                                  {meta.topic}
+                                </span>
+                                <span className="shrink-0 font-mono-tech text-[11px] text-zinc-500">
+                                  {video.duration}
+                                </span>
+                              </Link>
+                              {chapters.length > 0 && (
+                                <div className="mt-2 flex flex-wrap gap-1.5">
+                                  {chapters.map((ch) => (
+                                    <Link
+                                      key={`${video.id}-${ch.timeLabel}`}
+                                      to={`/playlists/${playlist.id}?video=${video.id}&t=${ch.seconds}`}
+                                      title={`Watch "${ch.title}" starting at ${ch.timeLabel}`}
+                                      className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono-tech text-[11px] text-zinc-300 transition-colors hover:border-white hover:bg-zinc-900 hover:text-white"
+                                    >
+                                      <span className="text-zinc-500">{ch.timeLabel}</span>{' '}
+                                      {ch.title}
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     )}
                   </div>
                 </div>
