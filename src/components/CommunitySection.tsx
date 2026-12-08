@@ -137,6 +137,7 @@ export function CommunitySection() {
                         alt={ch.name}
                         referrerPolicy="no-referrer"
                         loading="lazy"
+                        decoding="async"
                         className="h-9 w-9 shrink-0 rounded-full border border-zinc-700 object-cover"
                       />
                       <div className="min-w-0">
@@ -207,6 +208,7 @@ export function CommunitySection() {
                       alt="PW GATE Wallah Instagram"
                       referrerPolicy="no-referrer"
                       loading="lazy"
+                      decoding="async"
                       className="h-14 w-14 rounded-full border-2 border-black object-cover"
                     />
                   </div>

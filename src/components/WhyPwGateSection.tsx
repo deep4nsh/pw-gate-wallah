@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpenCheck, CheckCircle2, Layers, Play, Target, Users } from 'lucide-react';
 import { SectionHeader } from './EngineeringGraphics';
@@ -57,22 +57,40 @@ const WHY_ITEMS: WhyItem[] = [
 ];
 
 export function WhyPwGateSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '80px' }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView) return;
     const timer = window.setInterval(() => {
+      if (document.hidden) return;
       setActiveIndex((prev) => (prev + 1) % WHY_ITEMS.length);
     }, 3800);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, inView]);
 
   const active = WHY_ITEMS[activeIndex];
   const ActiveIcon = active.icon;
 
   return (
     <section
+      ref={sectionRef}
       className="border-t border-zinc-800 bg-zinc-950/30"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
