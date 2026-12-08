@@ -499,11 +499,11 @@ export function HomePage() {
         <SectionHeader title="Learn From Proven Mentors" />
 
         {/* Unframed Group Photo Collage */}
-        <div className="relative mx-auto mt-2 flex max-w-5xl items-end justify-center pt-3 sm:mt-3 sm:pt-4">
+        <div className="relative mx-auto mt-1 flex max-w-5xl items-end justify-center pt-1 sm:mt-3 sm:pt-4">
           {/* Subtle PW Indigo stage spotlight behind the group */}
-          <div className="pointer-events-none absolute inset-x-8 bottom-0 h-44 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,75,218,0.28),transparent_70%)] blur-2xl" />
+          <div className="pointer-events-none absolute inset-x-8 bottom-0 h-24 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,75,218,0.28),transparent_70%)] blur-2xl sm:h-44" />
 
-          <div className="flex w-full items-end justify-center -space-x-4 sm:-space-x-7 md:-space-x-10">
+          <div className="flex w-full items-end justify-center -space-x-3 sm:-space-x-7 md:-space-x-10">
             {GATE_FACULTY.map((member, idx) => {
               const isActive = member.id === activeFaculty.id;
 
@@ -522,7 +522,7 @@ export function HomePage() {
                     zIndex: isActive ? 30 : 10 + (2 - Math.abs(2 - idx)),
                     transformOrigin: 'bottom center',
                   }}
-                  className={`group relative h-[165px] w-1/5 min-w-0 max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[290px] md:h-[340px] ${isActive
+                  className={`group relative h-[96px] w-1/5 min-w-0 max-w-[230px] cursor-pointer bg-transparent focus:outline-none sm:h-[270px] md:h-[320px] ${isActive
                     ? 'opacity-100 drop-shadow-[0_0_28px_rgba(90,75,218,0.35)]'
                     : 'opacity-75 hover:opacity-95'
                     }`}
@@ -534,7 +534,7 @@ export function HomePage() {
           </div>
 
           {/* Smooth bottom fade into dark card */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-12 bg-gradient-to-t from-black via-black/60 to-transparent sm:h-16" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-8 bg-gradient-to-t from-black via-black/60 to-transparent sm:h-16" />
         </div>
 
         {/* Mobile Quick-Tap Name Pills */}
