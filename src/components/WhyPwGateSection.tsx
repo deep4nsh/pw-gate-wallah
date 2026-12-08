@@ -15,44 +15,44 @@ interface WhyItem {
 
 const WHY_ITEMS: WhyItem[] = [
   {
-    id: 'free-ecosystem',
+    id: 'batches',
     num: '01',
-    tag: 'YOUTUBE ECOSYSTEM',
-    title: 'Free Across 12 Branches',
+    tag: 'FLAGSHIP BATCHES',
+    title: 'Parakram, Shreshth & Vijay',
     description:
-      'Access complete subject series, 100 Days 100 Marks marathons, and latest GATE 2027 lectures across 6 official PW GATE & BTech Wallah channels—at zero cost.',
+      'Dedicated live & recorded batches tailored by timeline—Parakram (1-year intensive), Shreshth (2-year foundation for college students), and Vijay rank-booster.',
     icon: Layers,
-    nodes: ['6 Official YT Channels', '12 GATE Branches', 'Latest 2027 Lectures', '100% Free Access'],
+    nodes: ['Parakram 1-Year Track', 'Shreshth 2-Year Track', 'Vijay Rank-Booster', 'Live + Recorded Access'],
   },
   {
-    id: 'air-precision',
+    id: 'practice-tests',
     num: '02',
-    tag: 'RANKER PEDAGOGY',
-    title: 'Built for AIR 1 Precision',
+    tag: 'ASSESSMENT & PRACTICE',
+    title: 'DPPs & GATE Test Series',
     description:
-      'Go beyond formulas with multi-concept PYQ drills, MSQ elimination strategies, and numerical accuracy designed for top All India Ranks.',
+      'Daily Practice Problems (DPPs) with video solutions after every lecture, structured PDF class notes, and All-India Mock Tests (AIMT) on the real GATE interface.',
     icon: Target,
-    nodes: ['GATE PYQ Marathons', 'MSQ & NAT Mastery', 'Concept-to-Numerical', 'Mock Test Readiness'],
+    nodes: ['DPPs + Video Solutions', 'PDF Class Notes', 'AIMT & Subject Tests', 'Real GATE Interface'],
   },
   {
-    id: 'chapter-indexing',
+    id: 'khazana-doubts',
     num: '03',
-    tag: 'CHAPTER INDEXING',
-    title: 'Zero-Distraction Playlists',
+    tag: 'INFINITY & DOUBT ENGINE',
+    title: 'Khazana & 24×7 Doubt Solving',
     description:
-      'Jump directly to the exact lecture and topic timestamp you need—no endless scrolling, no algorithm rabbit holes.',
+      'Unlock Khazana’s multi-faculty recorded library to learn at your own pace, backed by a dedicated Doubt Engine and regular revision modules.',
     icon: BookOpenCheck,
-    nodes: ['Chapter Timestamps', 'Branch-Wise Filters', 'Watch Progress Saved', 'Fast Revision Flow'],
+    nodes: ['Khazana Lecture Vault', 'Dedicated Doubt Engine', 'PYQ Video Archive', 'Flexible Pace Switching'],
   },
   {
-    id: 'pw-mentorship',
+    id: 'mentorship-igp',
     num: '04',
-    tag: 'PW MENTORSHIP',
-    title: 'IIT, IISc & Ex-IES Faculty',
+    tag: 'CAREER & MENTORSHIP',
+    title: 'IIT, IISc & PSU Guidance (IGP)',
     description:
-      'Learn from mentors who have cracked GATE & ESE themselves and guided verified Top-1000 AIRs into IISc, top IITs, and leading PSUs.',
+      'Learn from Ex-IES, IIT & IISc mentors with complete GATE, ESE & PSU coverage—plus Interview Guidance Programme (IGP) and 1-on-1 ranker mentorship.',
     icon: Users,
-    nodes: ['AIR-Holding Mentors', '15+ Yrs Experience', '1-on-1 Counseling', 'PSU & IIT Pathways'],
+    nodes: ['IIT, IISc & Ex-IES Faculty', 'GATE + ESE + PSU Prep', 'Interview Guidance (IGP)', '1-on-1 Mentorship'],
   },
 ];
 
