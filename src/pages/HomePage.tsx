@@ -31,7 +31,6 @@ import { CSV_RANKERS_SORTED, getDriveThumbnailUrl } from '../data/gateResultsCsv
 import type { GateBranch } from '../types/gate';
 import { parseChaptersFromDescription, parseTopicFromTitle } from '../utils/youtubeParser';
 import {
-  AnimatedCounter,
   EngineeringHeroGraphic,
   SectionHeader,
 } from '../components/EngineeringGraphics';
@@ -75,10 +74,6 @@ const STREAM_HIGHLIGHTS: {
   { branch: 'PI', name: 'Production Engineering', icon: Cog },
   { branch: 'RA', name: 'Robotics & Automation', icon: Bot },
 ];
-
-const TOTAL_FREE_YT_HOURS = Math.floor(
-  GATE_PLAYLISTS.reduce((sum, pl) => sum + (parseFloat(pl.totalHours) || 0), 0)
-);
 
 function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }) {
   const [failed, setFailed] = useState(false);
@@ -226,26 +221,6 @@ export function HomePage() {
               Free GATE Roadmap
               <ArrowUpRight className="h-4 w-4" />
             </Link>
-          </div>
-
-          {/* Quick stats */}
-          <div className="mt-7 grid grid-cols-2 gap-4 border-t border-zinc-800/80 pt-5 sm:gap-8">
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={CSV_RANKERS_SORTED.length} suffix="+" />
-              </div>
-              <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
-                Verified Top-1000 AIRs
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={TOTAL_FREE_YT_HOURS} suffix="+" />
-              </div>
-              <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
-                Free YT Hours
-              </div>
-            </div>
           </div>
         </motion.div>
 

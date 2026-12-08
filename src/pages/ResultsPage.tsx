@@ -105,7 +105,6 @@ export function ResultsPage() {
   const [slideshowPlaying, setSlideshowPlaying] = useState(true);
   const [slideshowHover, setSlideshowHover] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const storiesTrackRef = useRef<HTMLDivElement | null>(null);
 
   // Official YouTube Video Player State
   const [selectedVideoId, setSelectedVideoId] = useState<string>(
@@ -167,12 +166,6 @@ export function ResultsPage() {
     el.scrollBy({ left: delta, behavior: 'smooth' });
   };
 
-  const scrollStoriesBy = (delta: number) => {
-    const el = storiesTrackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: delta, behavior: 'smooth' });
-  };
-
   const mappedGateBranch = mapToGateBranch(rankerBranch);
 
   const filteredVideos = useMemo(() => {
@@ -218,20 +211,13 @@ export function ResultsPage() {
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Past Results &amp; Rankers Showcase
             </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
-              Verified All India Rankers across every GATE stream—from AIR 1 toppers to
-              working professionals and 3rd-year students.
-            </p>
           </div>
         </div>
       </section>
 
       {/* 1. LARGE PW GATE WALLAH CELEBRATION CAROUSEL */}
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-        <SectionHeader
-          title="Result Celebrations & Felicitation"
-          subtitle="Official Physics Wallah & GATE Wallah celebration highlights honoring our All India Rankers."
-        />
+        <SectionHeader title="Result Celebrations & Felicitation" />
 
         <div
           className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950"
@@ -442,10 +428,7 @@ export function ResultsPage() {
       {/* 3. OFFICIAL PW / GATE WALLAH YOUTUBE VIDEOS */}
       <section className="border-t border-zinc-800 bg-zinc-950/40">
         <div ref={playerRef} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-          <SectionHeader
-            title="Topper Interviews & Result Ceremonies"
-            subtitle="Watch verified Physics Wallah / GATE Wallah YouTube result ceremonies, AIR 1 interviews, and ranker journeys."
-          />
+          <SectionHeader title="Topper Interviews & Result Ceremonies" />
 
           {/* Featured Inline Video Player */}
           {activeVideo && (
@@ -560,38 +543,18 @@ export function ResultsPage() {
       {/* 4. GATE WALLAH APPRECIATION WALL */}
       <section className="border-t border-zinc-800 bg-zinc-950/60">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-          <SectionHeader
-            title="Why Students Trust GATE Wallah"
-            subtitle="Notes from rankers who built their foundation on our free YouTube playlists and structured mentorship."
-          />
+          <SectionHeader title="Why Students Trust GATE Wallah" />
 
-          <div className="mb-4 flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => scrollStoriesBy(-440)}
-              aria-label="Previous testimonials"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollStoriesBy(440)}
-              aria-label="Next testimonials"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div
-            ref={storiesTrackRef}
-            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:gap-5 sm:px-0"
+          <AutoSlidingRow
+            speed={34}
+            scrollStep={440}
+            trackClassName="gap-4 sm:gap-5 items-stretch"
+            ariaLabel="Student testimonials"
           >
             {filteredStories.map((story) => (
               <div
                 key={story.id}
-                className="flex w-[86vw] shrink-0 snap-start flex-col justify-between rounded-2xl border border-zinc-800 bg-black p-5 sm:w-[420px] sm:p-6 lg:w-[460px]"
+                className="flex w-[86vw] shrink-0 flex-col justify-between rounded-2xl border border-zinc-800 bg-black p-5 sm:w-[420px] sm:p-6 lg:w-[460px]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -619,7 +582,7 @@ export function ResultsPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </AutoSlidingRow>
 
           <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-zinc-800 bg-black p-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
             <div>
