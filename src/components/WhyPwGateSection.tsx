@@ -94,7 +94,7 @@ export function WhyPwGateSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`flex w-full flex-1 items-center justify-between gap-4 border-b border-zinc-800/80 px-5 py-5 text-left transition-all last:border-b-0 sm:px-6 ${
+                  className={`flex w-full flex-1 items-center justify-between gap-3 border-b border-zinc-800/80 px-4 py-3.5 text-left transition-all last:border-b-0 sm:gap-4 sm:px-6 sm:py-5 ${
                     isActive
                       ? 'border-l-2 border-l-[#5A4BDA] bg-gradient-to-r from-[#5A4BDA]/20 via-[#5A4BDA]/10 to-transparent text-white'
                       : 'text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200'
@@ -121,7 +121,7 @@ export function WhyPwGateSection() {
           </div>
 
           {/* Right: Active Detail + Connected Step Visual */}
-          <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] bg-engineering-grid p-6 sm:p-8 lg:col-span-7">
+          <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] bg-engineering-grid p-4 sm:p-8 lg:col-span-7">
             <div className="pointer-events-none absolute -right-12 -bottom-12 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(90,75,218,0.22),transparent_70%)] blur-2xl" />
 
             <AnimatePresence mode="wait">

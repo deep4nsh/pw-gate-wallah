@@ -64,7 +64,7 @@ export function AutoSlidingRow({
 
   return (
     <div
-      className={`relative flex items-center gap-2 ${className}`}
+      className={`relative flex items-center gap-0 sm:gap-2 ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
@@ -76,14 +76,14 @@ export function AutoSlidingRow({
         type="button"
         onClick={() => handleManualScroll(-scrollStep)}
         aria-label={`Scroll ${ariaLabel} left`}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-800 bg-[#111318] text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
+        className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-800 bg-[#111318] text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white sm:flex"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
 
       <div
         ref={trackRef}
-        className={`flex min-w-0 flex-1 items-center overflow-x-auto no-scrollbar ${trackClassName}`}
+        className={`flex min-w-0 flex-1 touch-pan-x items-center overflow-x-auto no-scrollbar ${trackClassName}`}
       >
         {children}
       </div>
@@ -92,7 +92,7 @@ export function AutoSlidingRow({
         type="button"
         onClick={() => handleManualScroll(scrollStep)}
         aria-label={`Scroll ${ariaLabel} right`}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-800 bg-[#111318] text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
+        className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-800 bg-[#111318] text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white sm:flex"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

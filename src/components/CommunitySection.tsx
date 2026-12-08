@@ -89,11 +89,11 @@ export function CommunitySection() {
 
         <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
           {/* Left Card: All 5 PW GATE Wallah YouTube Channels */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-800/90 bg-[#111318] p-6 sm:p-7">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-800/90 bg-[#111318] p-4 sm:p-7">
             <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,0,0,0.14),transparent_70%)] blur-2xl" />
 
             <div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-zinc-800 bg-black/70 px-3.5 py-1.5">
                   <YouTubeLogo />
                   <span className="font-mono-tech text-[11px] font-semibold text-zinc-200">
@@ -165,11 +165,11 @@ export function CommunitySection() {
           </div>
 
           {/* Right Card: Official @pwgatewallah Instagram */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-800/90 bg-[#111318] p-6 sm:p-7">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-800/90 bg-[#111318] p-4 sm:p-7">
             <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(221,42,123,0.16),transparent_70%)] blur-2xl" />
 
             <div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-zinc-800 bg-black/70 px-3.5 py-1.5">
                   <InstagramLogo />
                   <span className="font-mono-tech text-[11px] font-semibold text-zinc-200">
@@ -256,7 +256,7 @@ export function CommunitySection() {
                         <div className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950 font-display text-sm font-bold text-white transition-colors group-hover:border-pink-400">
                           {item.short}
                         </div>
-                        <span className="truncate font-mono-tech text-[10px] text-zinc-400 group-hover:text-zinc-200">
+                        <span className="max-w-full truncate font-mono-tech text-[9px] text-zinc-400 group-hover:text-zinc-200 sm:text-[10px]">
                           {item.label}
                         </span>
                       </a>

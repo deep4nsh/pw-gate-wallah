@@ -49,7 +49,7 @@ export function CounselingFormCard({
   };
 
   return (
-    <div className="rounded-3xl border border-[#5A4BDA]/35 bg-[#111318] p-5 shadow-[0_12px_40px_rgba(90,75,218,0.12)] sm:p-8">
+    <div className="rounded-3xl border border-[#5A4BDA]/35 bg-[#111318] p-4 shadow-[0_12px_40px_rgba(90,75,218,0.12)] sm:p-8">
       {submitted ? (
         <div className="py-8 text-center">
           <CheckCircle2 className="mx-auto h-12 w-12 text-[#5A4BDA]" />
