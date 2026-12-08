@@ -354,7 +354,7 @@ export function HomePage() {
   </div>
 
   {/* Spacious 4-Column Playlist Cards Grid */ }
-  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
     {filteredPlaylists.map((playlist, idx) => {
       const firstVideo = playlist.videos[0];
       const isExpanded =
@@ -418,7 +418,7 @@ export function HomePage() {
               </div>
 
               {isExpanded && (
-                <div className="mt-4 space-y-3 rounded-xl border border-zinc-800/80 bg-black/60 p-3.5">
+                <div className="mt-4 max-h-64 space-y-3 overflow-y-auto rounded-xl border border-zinc-800/80 bg-black/60 p-3.5">
                   {playlist.videos.map((video) => {
                     const meta = parseTopicFromTitle(video.title);
                     const chapters = parseChaptersFromDescription(video.description);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpenCheck, CheckCircle2, Layers, Play, Target, Users } from 'lucide-react';
 import { SectionHeader } from './EngineeringGraphics';
@@ -58,17 +58,35 @@ const WHY_ITEMS: WhyItem[] = [
 
 export function WhyPwGateSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % WHY_ITEMS.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
   const active = WHY_ITEMS[activeIndex];
   const ActiveIcon = active.icon;
 
   return (
-    <section className="border-t border-zinc-800 bg-zinc-950/30">
+    <section
+      className="border-t border-zinc-800 bg-zinc-950/30"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <SectionHeader title="Why PW GATE Wallah?" />
 
-        <div className="grid gap-5 lg:grid-cols-12">
-          {/* Left: 4 Interactive Numbered Tabs */}
-          <div className="overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] lg:col-span-5">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+          {/* Left: 4 Interactive Numbered Tabs stretched to full height */}
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] lg:col-span-5">
             {WHY_ITEMS.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -76,7 +94,7 @@ export function WhyPwGateSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`flex w-full items-center justify-between gap-4 border-b border-zinc-800/80 px-5 py-5 text-left transition-all last:border-b-0 sm:px-6 ${
+                  className={`flex w-full flex-1 items-center justify-between gap-4 border-b border-zinc-800/80 px-5 py-5 text-left transition-all last:border-b-0 sm:px-6 ${
                     isActive
                       ? 'border-l-2 border-l-[#5A4BDA] bg-gradient-to-r from-[#5A4BDA]/20 via-[#5A4BDA]/10 to-transparent text-white'
                       : 'text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200'
