@@ -85,7 +85,7 @@ export function CounselingFormCard({
               Book Free GATE Counseling
             </h2>
             <p className="mt-1 text-xs text-zinc-400">
-              Takes 20 seconds. Zero spam.
+              Takes less than 20 seconds. Zero spam.
             </p>
           </div>
 
