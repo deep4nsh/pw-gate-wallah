@@ -3,7 +3,7 @@ import { Smartphone } from 'lucide-react';
 export const PW_PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=xyz.penpencil.physicswala';
 export const PW_APP_STORE_URL =
-  'https://apps.apple.com/in/app/pw-indias-learning-platform/id1629852780';
+  'https://apps.apple.com/in/app/pw-indias-learning-platform/id1641443555';
 
 export type MobilePlatform = 'android' | 'ios' | 'desktop';
 

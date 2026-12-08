@@ -171,7 +171,7 @@ export const GATE_FAQS: FaqItem[] = [
       },
       {
         label: 'App Store (iPhone)',
-        href: 'https://apps.apple.com/in/app/pw-indias-learning-platform/id1629852780',
+        href: 'https://apps.apple.com/in/app/pw-indias-learning-platform/id1641443555',
         external: true,
       },
     ],
