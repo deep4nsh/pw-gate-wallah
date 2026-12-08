@@ -13,7 +13,7 @@ export function StudentLeadPopup() {
   const [phone, setPhone] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [branch, setBranch] = useState<Exclude<GateBranch, 'ALL'>>('CS');
-  const [targetYear, setTargetYear] = useState<'2027' | '2028'>('2027');
+  const [targetYear, setTargetYear] = useState<'2028' | '2029'>('2028');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -237,11 +237,11 @@ export function StudentLeadPopup() {
                   <select
                     id="popup-student-year"
                     value={targetYear}
-                    onChange={(e) => setTargetYear(e.target.value as '2027' | '2028')}
+                    onChange={(e) => setTargetYear(e.target.value as '2028' | '2029')}
                     className="min-h-[44px] w-full appearance-none rounded-xl border border-zinc-800 bg-black py-2.5 pr-9 pl-3.5 text-base text-white focus:border-[#5A4BDA] focus:outline-none sm:text-sm"
                   >
-                    <option value="2027">GATE 2027</option>
                     <option value="2028">GATE 2028</option>
+                    <option value="2029">GATE 2029</option>
                   </select>
                   <ChevronDown
                     aria-hidden="true"

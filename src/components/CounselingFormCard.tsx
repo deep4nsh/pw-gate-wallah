@@ -8,7 +8,7 @@ import type { GateBranch } from '../types/gate';
 interface CounselingFormCardProps {
   leadSource?: string;
   onBranchChange?: (branch: Exclude<GateBranch, 'ALL'>) => void;
-  onTargetYearChange?: (year: '2027' | '2028') => void;
+  onTargetYearChange?: (year: '2028' | '2029') => void;
 }
 
 export function CounselingFormCard({
@@ -20,7 +20,7 @@ export function CounselingFormCard({
   const [phone, setPhone] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [branch, setBranch] = useState<Exclude<GateBranch, 'ALL'>>('CS');
-  const [targetYear, setTargetYear] = useState<'2027' | '2028'>('2027');
+  const [targetYear, setTargetYear] = useState<'2028' | '2029'>('2028');
   const [submitted, setSubmitted] = useState(false);
 
   const handlePhoneChange = (value: string) => {
@@ -169,14 +169,14 @@ export function CounselingFormCard({
                 <select
                   value={targetYear}
                   onChange={(e) => {
-                    const next = e.target.value as '2027' | '2028';
+                    const next = e.target.value as '2028' | '2029';
                     setTargetYear(next);
                     onTargetYearChange?.(next);
                   }}
                   className="min-h-[48px] w-full appearance-none rounded-xl border border-zinc-800 bg-black py-3 pr-10 pl-4 text-base text-white focus:border-white focus:outline-none sm:text-sm"
                 >
-                  <option value="2027">GATE 2027</option>
                   <option value="2028">GATE 2028</option>
+                  <option value="2029">GATE 2029</option>
                 </select>
                 <ChevronDown
                   aria-hidden="true"

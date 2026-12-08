@@ -3,7 +3,7 @@ import { CheckCircle2, Clock } from 'lucide-react';
 import { CounselingFormCard } from '../components/CounselingFormCard';
 
 export function StartCounselingPage() {
-  const [targetYear, setTargetYear] = useState<'2027' | '2028'>('2027');
+  const [targetYear, setTargetYear] = useState<'2028' | '2029'>('2028');
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-black bg-engineering-grid text-white">
