@@ -428,6 +428,17 @@ export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
       'Grand felicitation ceremony honoring GATE 2026 All India Rankers and top achievers across multiple branches.',
   },
   {
+    id: 'vid-res-10',
+    youtubeVideoId: '3ksD6I45P0g',
+    title: 'GATE 2025 Result | Toppers Award Ceremony | GATE Wallah',
+    branch: 'ALL',
+    year: '2025',
+    category: 'Celebration',
+    channelName: 'GATE Wallah',
+    description:
+      'Highlights from the official GATE Wallah Toppers Award Ceremony honoring All India Rankers and mentors.',
+  },
+  {
     id: 'vid-res-1',
     youtubeVideoId: 'HemAKIaQABE',
     title: 'GATE 2026 Result Celebration With GATE WALLAH',
@@ -492,17 +503,6 @@ export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
     channelName: 'GATE Wallah CSE & DA',
     description:
       'Chirag Agrawal (AIR 33, CSE) shares his study plan, short notes, and mock test analysis with GATE Wallah.',
-  },
-  {
-    id: 'vid-res-10',
-    youtubeVideoId: '3ksD6I45P0g',
-    title: 'GATE 2025 Result | Toppers Award Ceremony | GATE Wallah',
-    branch: 'ALL',
-    year: '2025',
-    category: 'Celebration',
-    channelName: 'GATE Wallah',
-    description:
-      'Highlights from the official GATE Wallah Toppers Award Ceremony honoring All India Rankers and mentors.',
   },
 ];
 
