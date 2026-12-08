@@ -45,7 +45,7 @@ export function App() {
   return (
     <BrowserRouter>
       <RouteTracker />
-      <div className="flex min-h-screen flex-col bg-black pb-16 text-white md:pb-0">
+      <div className="flex min-h-screen flex-col bg-black pb-20 text-white md:pb-0">
         <Navbar />
         <main className="flex-1">
           <Suspense fallback={<PageSkeleton />}>
