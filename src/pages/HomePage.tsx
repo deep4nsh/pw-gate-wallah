@@ -39,6 +39,7 @@ import { SkeletonImage } from '../components/Skeleton';
 import { CounselingFormCard } from '../components/CounselingFormCard';
 import { WhyPwGateSection } from '../components/WhyPwGateSection';
 import { CommunitySection } from '../components/CommunitySection';
+import { AutoSlidingRow } from '../components/AutoSlidingRow';
 
 const BRANCHES: { id: GateBranch; label: string }[] = [
   { id: 'ALL', label: 'All Branches' },
@@ -262,7 +263,7 @@ export function HomePage() {
     {/* INTERACTIVE STREAM QUICK-SELECT */ }
     < section className = "border-b border-zinc-800/80 bg-zinc-950/40" >
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+        <AutoSlidingRow speed={38} scrollStep={280} trackClassName="gap-2.5 sm:gap-3" ariaLabel="GATE branches">
           {STREAM_HIGHLIGHTS.map((stream) => {
             const Icon = stream.icon;
             const isActive = selectedBranch === stream.branch;
@@ -271,7 +272,7 @@ export function HomePage() {
                 key={stream.branch}
                 type="button"
                 onClick={() => handleSelectStream(stream.branch)}
-                className={`group flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${isActive
+                className={`group flex shrink-0 items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-all sm:px-4 sm:py-3 ${isActive
                     ? 'border-[#5A4BDA] bg-[#5A4BDA]/15 text-white shadow-[0_4px_18px_rgba(90,75,218,0.2)]'
                     : 'border-zinc-800/80 bg-[#1B2124]/60 text-zinc-300 hover:border-[#5A4BDA]/50 hover:bg-[#1B2124] hover:text-white'
                   }`}
@@ -288,14 +289,14 @@ export function HomePage() {
                   <div className="font-mono-tech text-[10px] font-bold tracking-wider text-zinc-500">
                     GATE {stream.branch}
                   </div>
-                  <div className="truncate text-xs font-semibold text-white sm:text-sm">
+                  <div className="whitespace-nowrap text-xs font-semibold text-white sm:text-sm">
                     {stream.name}
                   </div>
                 </div>
               </button>
             );
           })}
-        </div>
+        </AutoSlidingRow>
       </div>
       </section >
 
@@ -305,7 +306,13 @@ export function HomePage() {
 
   {/* Filter & Search Bar */ }
   <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+    <AutoSlidingRow
+      speed={30}
+      scrollStep={240}
+      className="min-w-0 flex-1"
+      trackClassName="gap-2"
+      ariaLabel="Playlist branch filters"
+    >
       {BRANCHES.map((branch) => {
         const active = selectedBranch === branch.id;
         return (
@@ -313,7 +320,7 @@ export function HomePage() {
             key={branch.id}
             type="button"
             onClick={() => setSelectedBranch(branch.id)}
-            className={`min-h-[40px] shrink-0 rounded-full border px-4 py-2 font-mono-tech text-xs font-medium transition-all ${active
+            className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono-tech text-xs font-medium transition-all ${active
               ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.35)]'
               : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
               }`}
@@ -322,7 +329,7 @@ export function HomePage() {
           </button>
         );
       })}
-    </div>
+    </AutoSlidingRow>
 
     <div className="relative w-full lg:w-80">
       <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />

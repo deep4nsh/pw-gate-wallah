@@ -24,6 +24,7 @@ import type { GateBranch } from '../types/gate';
 import { SectionHeader } from '../components/EngineeringGraphics';
 import { ConfettiCannons } from '../components/ConfettiCannons';
 import { SkeletonImage, SkeletonYouTubeEmbed } from '../components/Skeleton';
+import { AutoSlidingRow } from '../components/AutoSlidingRow';
 
 const RANKER_BRANCH_FILTERS = [
   'ALL',
@@ -323,13 +324,19 @@ export function ResultsPage() {
 
         {/* Branch Filter + Slideshow Controls */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          <AutoSlidingRow
+            speed={30}
+            scrollStep={220}
+            className="min-w-0 flex-1"
+            trackClassName="gap-2"
+            ariaLabel="Ranker branch filters"
+          >
             {RANKER_BRANCH_FILTERS.map((b) => (
               <button
                 key={b}
                 type="button"
                 onClick={() => setRankerBranch(b)}
-                className={`min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium transition-all ${rankerBranch === b
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium transition-all ${rankerBranch === b
                     ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.3)]'
                     : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
                   }`}
@@ -337,7 +344,7 @@ export function ResultsPage() {
                 {b === 'ALL' ? 'All Branches' : b}
               </button>
             ))}
-          </div>
+          </AutoSlidingRow>
 
           <div className="flex w-full shrink-0 items-center justify-between gap-2 sm:w-auto sm:justify-end">
             <button
