@@ -335,8 +335,8 @@ export function HomePage() {
     </div>
   </div>
 
-  {/* Spacious Playlist Cards Grid */ }
-  <div className="grid gap-7 md:grid-cols-2">
+  {/* Spacious 4-Column Playlist Cards Grid */ }
+  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
     {filteredPlaylists.map((playlist, idx) => {
       const firstVideo = playlist.videos[0];
       const isExpanded =
@@ -368,32 +368,32 @@ export function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/20" />
 
-                <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                  <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold text-white shadow">
+                <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                  <span className="rounded-full bg-[#5A4BDA] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-white shadow">
                     {playlist.branch}
                   </span>
-                  <span className="rounded-full border border-[#D2CCFF]/25 bg-black/75 px-2.5 py-0.5 font-mono-tech text-[11px] text-[#D2CCFF] backdrop-blur-sm">
+                  <span className="rounded-full border border-[#D2CCFF]/25 bg-black/75 px-2.5 py-0.5 font-mono-tech text-[10px] text-[#D2CCFF] backdrop-blur-sm">
                     {playlist.level}
                   </span>
                 </div>
 
-                <div className="absolute right-3.5 bottom-3.5 flex h-11 w-11 items-center justify-center rounded-full bg-[#5A4BDA] text-white shadow-[0_6px_20px_rgba(90,75,218,0.45)] transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-4 w-4 fill-white" />
+                <div className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#5A4BDA] text-white shadow-[0_6px_20px_rgba(90,75,218,0.45)] transition-transform duration-300 group-hover:scale-110">
+                  <Play className="ml-0.5 h-3.5 w-3.5 fill-white" />
                 </div>
 
-                <div className="absolute bottom-3.5 left-3.5 flex items-center gap-1.5 rounded bg-black/75 px-2.5 py-1 font-mono-tech text-[11px] text-zinc-200 backdrop-blur-sm">
+                <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded bg-black/75 px-2 py-0.5 font-mono-tech text-[10px] text-zinc-200 backdrop-blur-sm">
                   <Clock className="h-3 w-3" />
                   {playlist.totalHours} · {playlist.videos.length} Lectures
                 </div>
               </Link>
             )}
 
-            <div className="p-5 pb-0 sm:p-6 sm:pb-0">
-              <h3 className="line-clamp-2 font-display text-lg font-bold leading-snug text-white sm:text-xl">
+            <div className="p-4 pb-0 sm:p-5 sm:pb-0">
+              <h3 className="line-clamp-2 font-display text-base font-bold leading-snug text-white sm:text-[17px]">
                 {playlist.title}
               </h3>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-zinc-400">
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px] text-zinc-400">
                 <span className="text-zinc-200">{playlist.instructor}</span>
                 <span className="text-zinc-600">•</span>
                 <span>{allChapters.length} Chapters</span>
@@ -445,19 +445,19 @@ export function HomePage() {
           </div>
 
           {/* Clean Action Footer */}
-          <div className="mx-4 mt-5 mb-4 flex items-center justify-between gap-2 border-t border-zinc-800/70 pt-4 sm:mx-6 sm:mt-6 sm:mb-6">
+          <div className="mx-4 mt-4 mb-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/70 pt-3.5 sm:mx-5 sm:mb-5">
             <Link
               to={`/playlists/${playlist.id}?video=${firstVideo?.id ?? ''}`}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#5A4BDA] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_16px_rgba(90,75,218,0.3)] transition-colors hover:bg-[#4938C8] sm:px-5"
+              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#5A4BDA] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_4px_16px_rgba(90,75,218,0.3)] transition-colors hover:bg-[#4938C8]"
             >
-              <Play className="h-3.5 w-3.5 shrink-0 fill-white" />
-              Watch Playlist
+              <Play className="h-3 w-3 shrink-0 fill-white" />
+              Watch
             </Link>
 
             <button
               type="button"
               onClick={() => toggleExpand(playlist.id)}
-              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1 rounded-full border border-[#5A4BDA]/35 bg-[#5A4BDA]/10 px-3 py-1.5 font-mono-tech text-[11px] text-[#D2CCFF] transition-colors hover:border-[#5A4BDA] hover:bg-[#5A4BDA]/20 hover:text-white sm:px-3.5"
+              className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1 rounded-full border border-[#5A4BDA]/35 bg-[#5A4BDA]/10 px-3 py-1.5 font-mono-tech text-[11px] text-[#D2CCFF] transition-colors hover:border-[#5A4BDA] hover:bg-[#5A4BDA]/20 hover:text-white"
             >
               {isExpanded ? (
                 <>
