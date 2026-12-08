@@ -35,6 +35,14 @@ const PW_YT_CHANNELS = [
       'https://yt3.googleusercontent.com/i5MqOaBM3KJyWh3sWgWXzYSlBQr0Wl78MEN1gMV73DV1VPbij2gB6gkf34ADaLgkWHqRCnQK2_s=s176-c-k-c0x00ffffff-no-rj',
   },
   {
+    name: 'BTech Wallah',
+    handle: '@BTech_bypw',
+    subs: '132K',
+    url: 'https://www.youtube.com/@BTech_bypw',
+    avatar:
+      'https://yt3.googleusercontent.com/2RyA5063fde1W2ofuO4gRrXFqKgdJqGevU7-pzQhbqaaaxOa806Lqd4KRpkDO4cf_55PMZxi=s176-c-k-c0x00ffffff-no-rj',
+  },
+  {
     name: 'GATE Wallah ECE, EE, IN',
     handle: '@GATEWallah_ECE_EE_IN',
     subs: '22.9K',
@@ -101,12 +109,12 @@ export function CommunitySection() {
                   </span>
                 </div>
                 <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 font-mono-tech text-[11px] font-bold text-red-400">
-                  1.48M+ Subscribers
+                  1.61M+ Subscribers
                 </span>
               </div>
 
               <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                5 Official Branch Channels
+                6 Official YouTube Channels
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                 Follow your stream&apos;s dedicated PW GATE Wallah channel for live GATE 2027

@@ -20,9 +20,9 @@ const WHY_ITEMS: WhyItem[] = [
     tag: 'YOUTUBE ECOSYSTEM',
     title: 'Free Across 12 Branches',
     description:
-      'Access complete subject series, 100 Days 100 Marks marathons, and latest GATE 2027 lectures across 5 official PW GATE Wallah channels—at zero cost.',
+      'Access complete subject series, 100 Days 100 Marks marathons, and latest GATE 2027 lectures across 6 official PW GATE & BTech Wallah channels—at zero cost.',
     icon: Layers,
-    nodes: ['5 Official YT Channels', '12 GATE Branches', 'Latest 2027 Lectures', '100% Free Access'],
+    nodes: ['6 Official YT Channels', '12 GATE Branches', 'Latest 2027 Lectures', '100% Free Access'],
   },
   {
     id: 'air-precision',
