@@ -703,21 +703,21 @@ export function HomePage() {
               Need a Personalized GATE Roadmap?
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Get a free 1-on-1 branch-specific strategy plan, subject order, and curated
-              YouTube playlist roadmap from our GATE Wallah academic mentors.
+              Get a free 1-on-1 branch-specific strategy plan and guidance for our main
+              Parakram, Shreshth &amp; Vijay batches on the PW App.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-zinc-300">
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#5A4BDA]" />
-                Direct links to free GATE Wallah YouTube playlists for your branch
+                Match your timeline to the right PW App batch (Parakram, Shreshth or Vijay)
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#5A4BDA]" />
-                1-on-1 mentor call within 24 hours to map your daily study hours
+                1-on-1 mentor call within 24 hours to map your subject order &amp; daily hours
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#5A4BDA]" />
-                100% free guidance — zero spam, zero pressure
+                Full clarity on Khazana, DPPs, Test Series &amp; Infinity plans — zero spam
               </li>
             </ul>
           </div>

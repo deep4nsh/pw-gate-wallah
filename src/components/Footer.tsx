@@ -10,8 +10,9 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <BrandLogo />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
-              High-precision GATE preparation by Physics Wallah. Structured YouTube playlists,
-              chapter-wise lecture indexing, and proven All India Rankers across multiple branches.
+              High-precision GATE preparation by Physics Wallah. Structured Parakram, Shreshth
+              &amp; Vijay batches, Khazana lectures, DPPs &amp; Test Series, and proven All India
+              Rankers across multiple branches.
             </p>
             <div className="mt-5">
               <DownloadPwAppButton className="min-h-[42px] px-5 py-2.5" />
@@ -225,7 +226,34 @@ export function Footer() {
 
         <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-zinc-900 pt-5 text-xs text-zinc-500 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} GATE Wallah · Physics Wallah. Built for GATE Aspirants.</p>
-          <p>Physics Wallah · GATE Wallah</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="https://www.pw.live/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              Physics Wallah (pw.live)
+            </a>
+            <span>·</span>
+            <a
+              href="https://www.pw.live/gate"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              GATE Wallah
+            </a>
+            <span>·</span>
+            <a
+              href="https://www.pw.live/gate/batches"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              GATE Batches
+            </a>
+          </div>
         </div>
       </div>
     </footer>

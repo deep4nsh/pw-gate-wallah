@@ -15,16 +15,15 @@ export function StartCounselingPage() {
           </h1>
 
           <p className="mt-4 text-base leading-relaxed text-zinc-400">
-            Whether you&apos;re starting from our free YouTube playlists or aiming for a
-            structured Parakram / Shreshth batch, get a 1-on-1 branch-specific strategy plan
-            from PW GATE mentors.
+            Get a 1-on-1 branch-specific strategy plan and batch guidance for our main
+            Parakram, Shreshth &amp; Vijay batches on the PW App.
           </p>
 
           <ul className="mt-8 space-y-4">
             {[
-              'Branch-wise YouTube playlist sequence & chapter checklist',
+              'Right PW App batch fit (Parakram, Shreshth, Vijay & Infinity)',
               'Subject weightage & safe-score target for IITs and PSUs',
-              'PYQ & Mock Test schedule tailored to college or working hours',
+              'Khazana, DPPs & Mock Test schedule tailored to college or working hours',
             ].map((item) => (
               <li key={item} className="flex items-start gap-3 text-sm text-zinc-300">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5A4BDA]" />
@@ -41,16 +40,16 @@ export function StartCounselingPage() {
             </div>
             <div className="mt-3 space-y-2.5 text-xs text-zinc-400">
               <p>
-                <span className="font-mono-tech text-white">1. INSTANT</span> — Get direct links
-                to your stream&apos;s free GATE Wallah YouTube playlists.
+                <span className="font-mono-tech text-white">1. INSTANT</span> — Get batch
+                recommendations for Parakram, Shreshth, or Vijay on the PW App.
               </p>
               <p>
                 <span className="font-mono-tech text-white">2. WITHIN 24 HRS</span> — A PW GATE
                 academic mentor calls you to map your subject order &amp; daily hours.
               </p>
               <p>
-                <span className="font-mono-tech text-white">3. ZERO PRESSURE</span> — Free
-                guidance whether you study via YouTube or join a batch.
+                <span className="font-mono-tech text-white">3. FULL CLARITY</span> — Understand
+                Khazana, DPPs, Test Series &amp; Infinity options with zero pressure.
               </p>
             </div>
           </div>
