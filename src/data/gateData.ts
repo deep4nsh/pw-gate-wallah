@@ -8,61 +8,31 @@ import type {
 
 export const GATE_PLAYLISTS: Playlist[] = [
   {
-    id: 'cs-data-structures',
+    id: 'cs-toc-100-days',
     youtubePlaylistId: 'PLvTTv60o7qj9X0g1t7m7sK1K4K7V6x1kP',
     branch: 'CS',
-    subject: 'Data Structures & Programming',
-    title: 'Data Structures & C Programming | GATE One Shot & Crash Series',
-    tagline: 'Arrays, Linked Lists, Stacks, Queues, Trees & Hashing with GATE PYQ drills.',
+    subject: 'Theory of Computation',
+    title: 'Theory of Computation | GATE 2027 100 Days 100 Marks Series',
+    tagline: 'Finite Automata, Regular Expressions & Formal Grammars for GATE 2027 CS & DA.',
     channelName: 'GATE Wallah CSE & DA',
-    instructor: 'Pankaj Sharma Sir',
-    totalHours: '18.5 hrs',
-    level: 'One Shot',
+    instructor: 'Venkat Rao Mediboyina Sir',
+    totalHours: '4.0 hrs',
+    level: 'Crash Course',
     videos: [
       {
-        id: 'ds-01',
-        youtubeVideoId: 'ffWpBfkPArM',
-        title: 'Data Structures & Programming 01 : Array | GATE 2026 One Shot Series',
-        duration: '2:14:30',
-        instructor: 'Pankaj Sharma Sir',
-        views: '142K views',
-        publishedAt: '2026-01-12',
-        description: `Complete Array fundamentals for GATE CS & IT from memory addressing to multi-dimensional row/column-major formulas.
-00:00 Introduction & GATE Weightage Analysis
-14:20 1D Array Memory Representation & Pointer Arithmetic
-42:10 Row-Major vs Column-Major Address Calculation
-01:18:45 Sparse Matrices & Upper/Lower Triangular Mapping
-01:49:00 Previous Year GATE Questions (2015–2025)`,
-      },
-      {
-        id: 'ds-02',
-        youtubeVideoId: '4_xdaIsY2nk',
-        title: 'Data Structure 03 : Stack and Queue | GATE Crash Course',
-        duration: '1:58:15',
-        instructor: 'Pankaj Sharma Sir',
-        views: '98K views',
-        publishedAt: '2026-01-18',
-        description: `Master Stack & Queue operations, infix-to-postfix conversion, and circular queue edge cases.
-00:00 Stack ADT & Call Stack Recursion Trace
-26:40 Infix, Prefix & Postfix Evaluation Rules
-58:15 Circular Queue Full/Empty Conditions
-01:28:10 Priority Queues & Deque Implementations
-01:44:00 High-Yield GATE PYQ Marathon`,
-      },
-      {
-        id: 'ds-03',
-        youtubeVideoId: '3_bPdv1b6fU',
-        title: 'Data Structures & Programming 08 : Hashing | GATE CSE',
-        duration: '1:46:50',
-        instructor: 'Pankaj Sharma Sir',
-        views: '84K views',
-        publishedAt: '2026-01-25',
-        description: `Deep dive into collision resolution, load factor probability, and open addressing for GATE.
-00:00 Hash Functions & Uniform Hashing Assumption
-22:15 Separate Chaining Expected Probe Analysis
-49:30 Linear Probing, Quadratic Probing & Double Hashing
-01:19:40 Expected Unsuccessful vs Successful Search
-01:32:10 GATE PYQ Problem Solving`,
+        id: 'toc-01',
+        youtubeVideoId: '8VubEvkigos',
+        title: 'TOC 01 : Finite Automata | GATE 2027 CS & DA | GATE 2027 100 Days 100 Marks Series',
+        duration: '1:18:07',
+        instructor: 'Venkat Rao Mediboyina Sir',
+        views: '3.4K views',
+        publishedAt: '2026-12-08',
+        description: `Session By Venkat Rao Mediboyina Sir
+Start your GATE 2027 preparation with Finite Automata from Theory of Computation (TOC) for GATE Computer Science and Data Science (CS & DA).
+00:00 Introduction to Finite Automata & GATE Weightage
+18:30 Deterministic Finite Automata (DFA) Design
+42:15 Non-Deterministic Finite Automata (NFA) & Equivalence
+01:02:00 GATE PYQ Problem Solving`,
       },
     ],
   },
@@ -71,42 +41,42 @@ export const GATE_PLAYLISTS: Playlist[] = [
     youtubePlaylistId: 'PLvTTv60o7qj8DigitalElectronicsGATE',
     branch: 'EC',
     subject: 'Digital Electronics',
-    title: 'Digital Electronics | ECE, EE, CSE & IN Complete Crash Course',
-    tagline: 'Boolean algebra, K-Maps, combinational circuits, flip-flops, counters & FSMs.',
+    title: 'Digital Electronics | GATE 2027 ECE, EE & IN Preparation',
+    tagline: 'Combinational circuits, adders, K-Maps & logic minimization for GATE 2027.',
     channelName: 'GATE Wallah ECE, EE, IN',
-    instructor: 'Chandan Jha Sir',
-    totalHours: '22.0 hrs',
-    level: 'Crash Course',
+    instructor: 'Chandan Gupta Sir',
+    totalHours: '4.5 hrs',
+    level: 'Foundation',
     videos: [
       {
-        id: 'de-01',
-        youtubeVideoId: 'FgVdnXotCkI',
-        title: 'Digital Electronics 01 : Logic Gates & Boolean Minimization | GATE Free Crash Course',
-        duration: '2:05:40',
-        instructor: 'Chandan Jha Sir',
-        views: '215K views',
-        publishedAt: '2026-01-08',
-        description: `Foundational lecture covering universal gates, propagation delay, and Boolean theorems.
-00:00 Syllabus Breakdown for EC, EE & CS
-18:30 Universal Gates (NAND / NOR) Realization
-48:15 De Morgan Laws & Consensus Theorem
-01:20:00 K-Map Minimization with Don't Care Conditions
-01:46:30 GATE Numericals on Gate Count Optimization`,
+        id: 'de-04',
+        youtubeVideoId: 'rGH6SFnBCwA',
+        title: 'Digital Electronics 04 : Half Adder & Full Adder | GATE 2027 ECE, EE, IN',
+        duration: '1:22:39',
+        instructor: 'Chandan Gupta Sir',
+        views: '1.3K views',
+        publishedAt: '2026-12-07',
+        description: `Session By Chandan Gupta Sir
+Detailed Digital Electronics lecture on Half Adder and Full Adder for GATE 2027 ECE, EE and IN aspirants.
+00:00 Combinational Circuit Design Overview
+21:10 Half Adder Truth Table & Logic Gates
+46:30 Full Adder Using Half Adders & Carry Propagation
+01:08:00 GATE Numericals on Adder Circuits`,
       },
       {
-        id: 'de-02',
-        youtubeVideoId: 'q254qcd6QU8',
-        title: 'Digital Electronics 07 : Sequential Circuits & Flip-Flops | GATE Series',
-        duration: '2:18:20',
-        instructor: 'Chandan Jha Sir',
-        views: '134K views',
-        publishedAt: '2026-01-16',
-        description: `Latches, edge-triggered flip-flops, excitation tables, and race-around condition.
-00:00 Combinational vs Sequential Feedback Loops
-25:10 SR, JK, D & T Flip-Flop Characteristic Equations
-59:45 Race-Around Condition & Master-Slave JK
-01:34:20 Setup Time, Hold Time & Max Clock Frequency
-01:58:00 GATE EC & EE PYQ Solutions`,
+        id: 'de-05',
+        youtubeVideoId: 'gmdtyZ-u-Fw',
+        title: 'Digital Electronics 05 : K - MAP | GATE 2027 ECE, EE, IN',
+        duration: '1:18:02',
+        instructor: 'Chandan Gupta Sir',
+        views: '892 views',
+        publishedAt: '2026-12-07',
+        description: `Session By Chandan Gupta Sir
+Learn K-Map fundamentals, Boolean function simplification, minterms, maxterms, and grouping rules for GATE 2027.
+00:00 Minterms, Maxterms & K-Map Structure
+24:15 2-, 3-, and 4-Variable K-Map Grouping Rules
+52:40 Don't Care Conditions & Minimal SOP/POS
+01:06:00 GATE PYQ Simplification Drills`,
       },
     ],
   },
@@ -115,42 +85,27 @@ export const GATE_PLAYLISTS: Playlist[] = [
     youtubePlaylistId: 'PLvTTv60o7qj9OperatingSystemGATE',
     branch: 'CS',
     subject: 'Operating Systems',
-    title: 'Operating Systems | Process, Deadlocks & Virtual Memory Playlist',
-    tagline: 'CPU scheduling, semaphores, paging, page replacement & disk scheduling.',
-    channelName: 'GATE Wallah CSE & DA',
-    instructor: 'Vishvadeep Gothi Sir',
-    totalHours: '24.5 hrs',
+    title: 'Operating Systems | GATE 2027 CS Preparation (English)',
+    tagline: 'OS fundamentals, system architecture, processes & scheduling for GATE 2027.',
+    channelName: 'GATE Wallah (English)',
+    instructor: 'Vishwadeep Gothi Sir',
+    totalHours: '3.5 hrs',
     level: 'Foundation',
     videos: [
       {
         id: 'os-01',
-        youtubeVideoId: '_yYxoqsEGo0',
-        title: 'Operating System 01 : Basics & Process Management | GATE Crash Course',
-        duration: '2:11:10',
-        instructor: 'Vishvadeep Gothi Sir',
-        views: '189K views',
-        publishedAt: '2026-01-10',
-        description: `Understand OS architecture, system calls, fork() trees, and 7-state process transitions.
-00:00 Kernel Mode vs User Mode & System Calls
-24:50 Process Control Block (PCB) & Context Switch
-52:30 Process State Transition Diagram
-01:21:00 fork() System Call Tree Problems
-01:51:20 GATE PYQ Verification`,
-      },
-      {
-        id: 'os-02',
         youtubeVideoId: '_kiGQzPsTlc',
-        title: 'Operating System 02 : CPU Scheduling Algorithms | GATE CS & IT',
-        duration: '1:54:05',
-        instructor: 'Vishvadeep Gothi Sir',
-        views: '126K views',
-        publishedAt: '2026-01-14',
-        description: `FCFS, SJF, SRTF, Round Robin & Multilevel Feedback Queue with Gantt chart shortcuts.
-00:00 Turnaround Time, Waiting Time & Response Time
-21:40 FCFS & Convoy Effect Analysis
-46:15 SJF & Preemptive SRTF Optimal Proofs
-01:16:30 Round Robin Context Switch Overhead
-01:38:00 GATE Numerical Drill`,
+        title: 'Operating System 01 | Introduction Of OS | CS | GATE 2027 Preparation',
+        duration: '1:03:05',
+        instructor: 'Vishwadeep Gothi Sir',
+        views: '21.6K views',
+        publishedAt: '2026-06-23',
+        description: `Session By Vishwadeep Gothi Sir
+First lecture of the Operating System (OS) series for Computer Science (CS) students and GATE 2027 aspirants.
+00:00 Definition & Objectives of Operating Systems
+18:40 Functions of OS & Resource Management
+39:15 Types of Operating Systems (Batch, Time-Sharing, Real-Time)
+54:00 GATE CSE Weightage & Roadmap`,
       },
     ],
   },
@@ -158,97 +113,114 @@ export const GATE_PLAYLISTS: Playlist[] = [
     id: 'ee-network-theory',
     youtubePlaylistId: 'PLvTTv60o7qj8NetworkTheoryGATE',
     branch: 'EE',
-    subject: 'Network Theory',
-    title: 'Network Theory | KVL, Thevenin, Transients & Two-Port Networks',
-    tagline: 'High-scoring core subject for EE, EC & IN with zero-error nodal techniques.',
+    subject: 'Network Theory & Control Systems',
+    title: 'Network Theory & Control | GATE 2027 EE, ECE & IN Preparation',
+    tagline: 'KVL, KCL, Ohm’s Law, power concepts & state-space analysis for GATE 2027.',
     channelName: 'GATE Wallah ECE, EE, IN',
-    instructor: 'Ankit Goyal Sir',
-    totalHours: '26.0 hrs',
+    instructor: 'Pankaj Shukla Sir',
+    totalHours: '4.5 hrs',
     level: 'Foundation',
     videos: [
       {
         id: 'nt-01',
         youtubeVideoId: 'BqkWXlpNFRQ',
-        title: 'Network Theory 01 : Nodal, Mesh & Source Transformation | GATE EE/EC',
-        duration: '2:02:15',
-        instructor: 'Ankit Goyal Sir',
-        views: '164K views',
-        publishedAt: '2026-01-06',
-        description: `Build rock-solid circuit intuition for dependent sources and supernodes.
-00:00 Independent vs Dependent Sources
-28:10 Supermesh & Supernode Shortcuts
-01:02:40 Thevenin & Norton Equivalent with Dependent Sources
-01:36:15 Maximum Power Transfer Theorem (AC & DC)`,
+        title: 'Network Theory 01: KVL, KCL, Ohm\'s Law & Concept of Power | EE, ECE, IN | GATE 2027',
+        duration: '1:36:45',
+        instructor: 'Pankaj Shukla Sir',
+        views: '37.8K views',
+        publishedAt: '2026-09-13',
+        description: `Session By Pankaj Shukla Sir
+Network Theory Lecture 01 covering KVL, KCL, Ohm's Law and electrical power for GATE 2027 EE, ECE and IN aspirants.
+00:00 Voltage, Current, Resistance & Power Basics
+26:15 Kirchhoff's Current Law (KCL) & Nodal Intuition
+54:30 Kirchhoff's Voltage Law (KVL) & Loop Analysis
+01:19:00 Power Balance & GATE Foundation Numericals`,
       },
       {
-        id: 'nt-02',
-        youtubeVideoId: 'MFL0mRkLwDc',
-        title: 'Network Theory 02 : First & Second Order Transients | GATE EE/EC',
-        duration: '2:09:40',
-        instructor: 'Ankit Goyal Sir',
-        views: '119K views',
-        publishedAt: '2026-01-11',
-        description: `Initial & final value theorems, Laplace domain circuits, and RLC damping.
-00:00 Capacitor & Inductor Switching Continuity
-31:20 Time Constant Extraction for Complex Networks
-01:08:50 Overdamped, Critically Damped & Underdamped RLC
-01:42:00 GATE EE/EC PYQ Walkthrough`,
+        id: 'csys-07',
+        youtubeVideoId: 'D3WQzsJL1RU',
+        title: 'Control Systems 07 : State Space Analysis | GATE 2027 ECE, EE, IN Preparation',
+        duration: '1:07:41',
+        instructor: 'Pankaj Singh Sir',
+        views: '780 views',
+        publishedAt: '2026-12-08',
+        description: `Session By Pankaj Singh Sir
+Control Systems lecture on State Space Analysis, state equations, controllability and observability for GATE 2027.
+00:00 State Variables & State-Space Representation
+22:30 Transfer Function to State-Space Conversion
+45:10 State Transition Matrix, Controllability & Observability`,
       },
     ],
   },
   {
-    id: 'me-thermodynamics',
+    id: 'me-engineering-mechanics',
     youtubePlaylistId: 'PLvTTv60o7qj7ThermodynamicsME',
     branch: 'ME',
-    subject: 'Engineering Thermodynamics',
-    title: 'Thermodynamics | Laws, Entropy, Availability & Power Cycles',
-    tagline: 'Concept-first Mechanical & XE playlist with pure numerical clarity.',
+    subject: 'Engineering Mechanics',
+    title: 'Engineering Mechanics | GATE 2027 Mechanical & XE Preparation',
+    tagline: 'Kinematics, rigid body motion & GATE-level numericals by Apuroop Telidevara Sir.',
     channelName: 'GATE Wallah ME, CE, XE',
-    instructor: 'Negi Sir',
-    totalHours: '21.5 hrs',
-    level: 'PYQ Series',
+    instructor: 'Apuroop Telidevara Sir',
+    totalHours: '3.0 hrs',
+    level: 'Foundation',
     videos: [
       {
-        id: 'me-01',
-        youtubeVideoId: 'a3YDvmKbGrA',
-        title: 'Thermodynamics 01 : Zeroth, First Law & SFEE | GATE ME/XE',
-        duration: '2:16:00',
-        instructor: 'Negi Sir',
-        views: '112K views',
-        publishedAt: '2026-01-09',
-        description: `Control mass vs control volume, path functions, and Steady Flow Energy Equation.
-00:00 Thermodynamic Equilibrium & Zeroth Law
-29:15 Work & Heat as Path Functions
-58:40 First Law for Closed Systems & Polytropic Processes
-01:31:20 SFEE for Nozzles, Turbines & Compressors`,
+        id: 'em-03',
+        youtubeVideoId: 'vWKV2p8Zf3w',
+        title: 'Engineering Mechanics 03 : Kinematics | GATE 2027 Mechanical Engineering & XE',
+        duration: '1:16:30',
+        instructor: 'Apuroop Telidevara Sir',
+        views: '906 views',
+        publishedAt: '2026-12-07',
+        description: `Session By Apuroop Telidevara Sir
+Kinematics for GATE 2027 Mechanical Engineering (ME) and Engineering Sciences (XE) aspirants.
+00:00 Rectilinear & Curvilinear Motion Basics
+24:10 Projectile Motion & Relative Velocity
+49:30 Rigid Body Rotation & Instantaneous Center`,
       },
     ],
   },
   {
-    id: 'da-linear-algebra',
+    id: 'da-engineering-mathematics',
     youtubePlaylistId: 'PLvTTv60o7qj9DataScienceGATE',
     branch: 'DA',
-    subject: 'Linear Algebra & Probability',
-    title: 'GATE DA Mathematics | Eigenvalues, SVD & Probability Distributions',
-    tagline: 'Tailored for GATE Data Science & AI + Engineering Mathematics.',
-    channelName: 'GATE Wallah CSE & DA',
-    instructor: 'Puneet Sir',
-    totalHours: '19.0 hrs',
-    level: 'One Shot',
+    subject: 'Engineering Mathematics',
+    title: 'Engineering Mathematics | Probability & Combinatorics | GATE 2027',
+    tagline: 'Permutation, combination & probability for GATE DA, CS & all branches.',
+    channelName: 'GATE Wallah',
+    instructor: 'Dr. Puneet Sharma Sir',
+    totalHours: '5.5 hrs',
+    level: 'Foundation',
     videos: [
       {
-        id: 'da-01',
-        youtubeVideoId: 'ffWpBfkPArM',
-        title: 'GATE DA Math 01 : Vector Spaces, Rank & Eigenvalues | One Shot',
-        duration: '2:08:45',
-        instructor: 'Puneet Sir',
-        views: '95K views',
-        publishedAt: '2026-01-19',
-        description: `Linear independence, null space, rank-nullity theorem, and diagonalization.
-00:00 Subspaces, Basis & Dimension
-34:10 Rank-Nullity & System Consistency
-01:09:20 Eigenvalues, Eigenvectors & Cayley-Hamilton
-01:41:00 Singular Value Decomposition (SVD) Intuition`,
+        id: 'emath-07',
+        youtubeVideoId: '1UqywG4MQn0',
+        title: 'Engineering Mathematics 07 | Permutation and combination | All Branches | GATE 2027',
+        duration: '2:38:40',
+        instructor: 'Dr. Puneet Sharma Sir',
+        views: '7.6K views',
+        publishedAt: '2026-12-08',
+        description: `Session By Dr. Puneet Sharma Sir
+Engineering Mathematics lecture on Permutation and Combination for GATE 2027 across CSE, ECE, EE, ME, CE, DA, IN and XE.
+00:00 Fundamental Counting Principles
+42:15 Permutations, Circular Arrangements & Repetitions
+01:35:00 Combinations & Distribution Problems
+02:12:00 GATE PYQ Practice`,
+      },
+      {
+        id: 'emath-08',
+        youtubeVideoId: 'JQIU7QPDSwo',
+        title: 'Engineering Mathematics 08 | Probability | All Branch | GATE 2027 Preparation',
+        duration: '2:35:27',
+        instructor: 'Dr. Puneet Sharma Sir',
+        views: '5.3K views',
+        publishedAt: '2026-12-07',
+        description: `Session By Dr. Puneet Sharma Sir
+Comprehensive Probability lecture covering conditional probability, Bayes' theorem and probability distributions for GATE 2027.
+00:00 Sample Space, Events & Axioms of Probability
+48:20 Conditional Probability & Independence
+01:32:00 Bayes' Theorem Applications
+02:08:00 Probability Distributions & GATE Numericals`,
       },
     ],
   },
@@ -434,15 +406,15 @@ export const APPRECIATION_STORIES: AppreciationStory[] = [
 
 export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
   {
-    id: 'vid-res-1',
-    youtubeVideoId: 'HemAKIaQABE',
-    title: 'GATE 2026 Result Celebration With GATE WALLAH',
+    id: 'vid-res-9',
+    youtubeVideoId: '_epAvbd8hFw',
+    title: 'GATE AIR 1 Celebration with GATE Wallah | GATE 2025 Rankers',
     branch: 'ALL',
-    year: '2026',
+    year: '2025',
     category: 'Celebration',
     channelName: 'GATE Wallah',
     description:
-      'Official GATE 2026 result celebration featuring live ranker reactions, faculty moments, and All India Rankers from Physics Wallah.',
+      'Official GATE 2025 AIR 1 celebration and candid conversations with Physics Wallah GATE Wallah rankers.',
   },
   {
     id: 'vid-res-2',
@@ -453,18 +425,18 @@ export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
     category: 'Celebration',
     channelName: 'GATE Wallah',
     description:
-      'Grand felicitation ceremony honoring GATE 2026 All India Rankers and top achievers across CS, EC, EE, ME & DA.',
+      'Grand felicitation ceremony honoring GATE 2026 All India Rankers and top achievers across multiple branches.',
   },
   {
-    id: 'vid-res-3',
-    youtubeVideoId: 'uL4girSQ-fU',
-    title: 'GATE 2026 AIR 18 CSE | Sachin Chaudhary | Cracked GATE 2026 With Job',
-    branch: 'CS',
+    id: 'vid-res-1',
+    youtubeVideoId: 'HemAKIaQABE',
+    title: 'GATE 2026 Result Celebration With GATE WALLAH',
+    branch: 'ALL',
     year: '2026',
-    category: 'Topper Story',
-    channelName: 'GATE Wallah CSE & DA',
+    category: 'Celebration',
+    channelName: 'GATE Wallah',
     description:
-      'Sachin Chaudhary (AIR 18, GATE CSE 2026) breaks down how he balanced a full-time job with GATE Wallah preparation.',
+      'Official GATE 2026 result celebration featuring live ranker reactions, faculty moments, and All India Rankers from Physics Wallah.',
   },
   {
     id: 'vid-res-4',
@@ -520,17 +492,6 @@ export const OFFICIAL_RESULT_VIDEOS: OfficialResultVideo[] = [
     channelName: 'GATE Wallah CSE & DA',
     description:
       'Chirag Agrawal (AIR 33, CSE) shares his study plan, short notes, and mock test analysis with GATE Wallah.',
-  },
-  {
-    id: 'vid-res-9',
-    youtubeVideoId: '_epAvbd8hFw',
-    title: 'GATE AIR 1 Celebration with GATE Wallah | GATE 2025 Rankers',
-    branch: 'ALL',
-    year: '2025',
-    category: 'Celebration',
-    channelName: 'GATE Wallah',
-    description:
-      'Official GATE 2025 AIR 1 celebration and candid conversations with Physics Wallah GATE Wallah rankers.',
   },
   {
     id: 'vid-res-10',

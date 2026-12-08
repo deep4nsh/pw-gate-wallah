@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Play, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Play } from 'lucide-react';
 import {
   FAQ_CATEGORIES,
   GATE_FAQS,
@@ -9,67 +9,33 @@ import {
 
 export function FaqsPage() {
   const [selectedCategory, setSelectedCategory] = useState<FaqCategory>('All');
-  const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(GATE_FAQS[0]?.id ?? null);
 
   const filteredFaqs = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return GATE_FAQS.filter((item) => {
-      const catMatch =
-        selectedCategory === 'All' || item.category === selectedCategory;
-      const queryMatch =
-        !q ||
-        item.question.toLowerCase().includes(q) ||
-        item.answer.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q);
-      return catMatch && queryMatch;
-    });
-  }, [selectedCategory, query]);
+    if (selectedCategory === 'All') return GATE_FAQS;
+    return GATE_FAQS.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory]);
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-black text-white">
       {/* Header */}
       <section className="border-b border-zinc-800 bg-engineering-grid">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase sm:mb-3">
-              Student Community FAQs
-            </p>
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
               Frequently Asked Questions
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
-              Verified answers sourced from IIT Madras GATE 2027 guidelines, Physics Wallah
-              (pw.live), r/GATEtard, and GATE Wallah YouTube discussions.
+              Clear answers to common questions about GATE 2027 eligibility, preparation,
+              playlists, and counseling.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Search + Category Filters + Accordion */}
-      <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="space-y-4">
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search questions (e.g. Khazana, YouTube, Parakram, DPPs, test series)..."
-              className="min-h-[48px] w-full rounded-full border border-zinc-800 bg-[#111318] py-2.5 pr-10 pl-11 text-base text-white placeholder-zinc-500 focus:border-[#5A4BDA] focus:outline-none sm:text-sm"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear search"
-                className="absolute top-1/2 right-3.5 -translate-y-1/2 text-zinc-500 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
+      {/* Category Filters + Accordion */}
+      <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div>
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {FAQ_CATEGORIES.map((category) => (
               <button
@@ -93,8 +59,7 @@ export function FaqsPage() {
           {filteredFaqs.length === 0 ? (
             <div className="rounded-2xl border border-zinc-800 bg-[#111318] p-8 text-center">
               <p className="text-sm text-zinc-400">
-                No FAQs matched &ldquo;{query}&rdquo;. Try clearing your search or switching
-                categories.
+                No FAQs found in this category. Try switching categories.
               </p>
             </div>
           ) : (
@@ -120,7 +85,6 @@ export function FaqsPage() {
                         <span className="rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-2.5 py-0.5 font-medium text-[#D2CCFF]">
                           {faq.category}
                         </span>
-                        <span className="text-zinc-500">{faq.source}</span>
                       </div>
                       <h2 className="font-display text-base font-semibold text-white sm:text-lg">
                         {faq.question}

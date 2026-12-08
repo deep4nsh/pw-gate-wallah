@@ -136,12 +136,9 @@ export function StudentLeadPopup() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="pr-8">
-              <p className="text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase">
-                Free GATE Counseling
-              </p>
               <h2
                 id="student-popup-title"
-                className="mt-2.5 font-display text-xl font-bold text-white sm:text-2xl"
+                className="font-display text-xl font-bold text-white sm:text-2xl"
               >
                 Get Your Free GATE Roadmap
               </h2>
@@ -209,11 +206,18 @@ export function StudentLeadPopup() {
                     }
                     className="min-h-[44px] w-full appearance-none rounded-xl border border-zinc-800 bg-black py-2.5 pr-9 pl-3.5 text-base text-white focus:border-[#5A4BDA] focus:outline-none sm:text-sm"
                   >
-                    <option value="CS">CS &amp; IT</option>
-                    <option value="EC">ECE</option>
-                    <option value="EE">EE</option>
-                    <option value="ME">ME</option>
-                    <option value="DA">DA</option>
+                    <option value="CE">Civil (CE)</option>
+                    <option value="ME">Mechanical (ME)</option>
+                    <option value="CS">Computer Science (CS)</option>
+                    <option value="EC">Electronics (EC)</option>
+                    <option value="IN">Instrumentation (IN)</option>
+                    <option value="DA">Data Science &amp; AI (DA)</option>
+                    <option value="CH">Chemical (CH)</option>
+                    <option value="EE">Electrical (EE)</option>
+                    <option value="AE">Aerospace Engineering (AE)</option>
+                    <option value="ES">Environmental Science &amp; Engg (ES)</option>
+                    <option value="PI">Production Engineering (PI)</option>
+                    <option value="RA">Robotics &amp; Automation (RA)</option>
                   </select>
                   <ChevronDown
                     aria-hidden="true"

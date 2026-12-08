@@ -27,28 +27,27 @@ import { SkeletonImage, SkeletonYouTubeEmbed } from '../components/Skeleton';
 
 const RANKER_BRANCH_FILTERS = [
   'ALL',
+  'CE',
+  'ME',
   'CS',
   'ECE',
-  'EE',
-  'ME',
   'IN',
-  'CE',
-  'CH',
-  'XE',
   'DA',
-  'PI',
+  'CH',
+  'EE',
+  'AE',
   'ES',
+  'PI',
+  'RA',
+  'XE',
 ] as const;
 
 type RankerBranchFilter = (typeof RANKER_BRANCH_FILTERS)[number];
 
 function mapToGateBranch(filter: RankerBranchFilter): GateBranch {
-  if (filter === 'ALL') return 'ALL';
+  if (filter === 'ALL' || filter === 'XE') return 'ALL';
   if (filter === 'ECE') return 'EC';
-  if (filter === 'CS' || filter === 'EE' || filter === 'ME' || filter === 'DA') {
-    return filter;
-  }
-  return 'ALL';
+  return filter;
 }
 
 function getInitials(name: string): string {
@@ -105,6 +104,7 @@ export function ResultsPage() {
   const [slideshowPlaying, setSlideshowPlaying] = useState(true);
   const [slideshowHover, setSlideshowHover] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const storiesTrackRef = useRef<HTMLDivElement | null>(null);
 
   // Official YouTube Video Player State
   const [selectedVideoId, setSelectedVideoId] = useState<string>(
@@ -166,6 +166,12 @@ export function ResultsPage() {
     el.scrollBy({ left: delta, behavior: 'smooth' });
   };
 
+  const scrollStoriesBy = (delta: number) => {
+    const el = storiesTrackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
   const mappedGateBranch = mapToGateBranch(rankerBranch);
 
   const filteredVideos = useMemo(() => {
@@ -206,11 +212,8 @@ export function ResultsPage() {
       <ConfettiCannons />
       {/* Header Banner */}
       <section className="border-b border-zinc-800 bg-engineering-grid">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase sm:mb-3">
-              GATE Wallah Results
-            </p>
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Past Results &amp; Rankers Showcase
             </h1>
@@ -218,17 +221,6 @@ export function ResultsPage() {
               Verified All India Rankers across every GATE stream—from AIR 1 toppers to
               working professionals and 3rd-year students.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              <span className="rounded-full border border-[#FBDE47]/40 bg-[#FBDE47]/10 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#FBDE47]">
-                AIR 1 TOPPERS
-              </span>
-              <span className="rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-[#D2CCFF]">
-                {CSV_RANKERS_SORTED.length}+ VERIFIED RANKERS
-              </span>
-              <span className="rounded-full border border-zinc-800 bg-zinc-950/90 px-3.5 py-1.5 font-mono-tech text-xs text-zinc-300">
-                CS · ECE · EE · ME · IN · DA
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -236,7 +228,6 @@ export function ResultsPage() {
       {/* 1. LARGE PW GATE WALLAH CELEBRATION CAROUSEL */}
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <SectionHeader
-          code="Celebrations"
           title="Result Celebrations & Felicitation"
           subtitle="Official Physics Wallah & GATE Wallah celebration highlights honoring our All India Rankers."
         />
@@ -325,9 +316,8 @@ export function ResultsPage() {
       </section>
 
       {/* 2. SMOOTH HORIZONTAL STUDENT RANKERS SLIDESHOW (SORTED BY RANK) */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <SectionHeader
-          code="Top Rankers"
           title={`All India Rankers (${filteredRankers.length} Verified)`}
         />
 
@@ -444,9 +434,8 @@ export function ResultsPage() {
 
       {/* 3. OFFICIAL PW / GATE WALLAH YOUTUBE VIDEOS */}
       <section className="border-t border-zinc-800 bg-zinc-950/40">
-        <div ref={playerRef} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div ref={playerRef} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <SectionHeader
-            code="Video Archive"
             title="Topper Interviews & Result Ceremonies"
             subtitle="Watch verified Physics Wallah / GATE Wallah YouTube result ceremonies, AIR 1 interviews, and ranker journeys."
           />
@@ -563,40 +552,63 @@ export function ResultsPage() {
 
       {/* 4. GATE WALLAH APPRECIATION WALL */}
       <section className="border-t border-zinc-800 bg-zinc-950/60">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <SectionHeader
-            code="Student Stories"
             title="Why Students Trust GATE Wallah"
             subtitle="Notes from rankers who built their foundation on our free YouTube playlists and structured mentorship."
           />
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="mb-4 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => scrollStoriesBy(-440)}
+              aria-label="Previous testimonials"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollStoriesBy(440)}
+              aria-label="Next testimonials"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-black text-zinc-300 transition-colors hover:border-[#5A4BDA] hover:text-white"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div
+            ref={storiesTrackRef}
+            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:gap-5 sm:px-0"
+          >
             {filteredStories.map((story) => (
               <div
                 key={story.id}
-                className="rounded-2xl border border-zinc-800 bg-black p-5 sm:p-6"
+                className="flex w-[86vw] shrink-0 snap-start flex-col justify-between rounded-2xl border border-zinc-800 bg-black p-5 sm:w-[420px] sm:p-6 lg:w-[460px]"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="inline-block rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3 py-0.5 font-mono-tech text-[11px] text-[#D2CCFF]">
-                      {story.highlight}
-                    </span>
-                    <h3 className="mt-3 font-display text-lg font-bold text-white">
-                      {story.studentName}
-                    </h3>
-                    <p className="font-mono-tech text-xs text-zinc-400">
-                      {story.credential}
-                    </p>
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="inline-block rounded-full border border-[#5A4BDA]/40 bg-[#5A4BDA]/15 px-3 py-0.5 font-mono-tech text-[11px] text-[#D2CCFF]">
+                        {story.highlight}
+                      </span>
+                      <h3 className="mt-3 font-display text-lg font-bold text-white">
+                        {story.studentName}
+                      </h3>
+                      <p className="font-mono-tech text-xs text-zinc-400">
+                        {story.credential}
+                      </p>
+                    </div>
+                    <Quote className="h-6 w-6 shrink-0 text-zinc-700" />
                   </div>
-                  <Quote className="h-6 w-6 shrink-0 text-zinc-700" />
+
+                  <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                    {story.message}
+                  </p>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-zinc-300">
-                  {story.message}
-                </p>
-
                 <div className="mt-5 border-t border-zinc-900 pt-3 font-mono-tech text-[11px] text-zinc-500">
-                  PLAYLISTS: {story.playlistUsed}
+                  {story.playlistUsed}
                 </div>
               </div>
             ))}

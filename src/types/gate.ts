@@ -1,4 +1,17 @@
-export type GateBranch = 'ALL' | 'CS' | 'EC' | 'EE' | 'ME' | 'DA';
+export type GateBranch =
+  | 'ALL'
+  | 'CE'
+  | 'ME'
+  | 'CS'
+  | 'EC'
+  | 'IN'
+  | 'DA'
+  | 'CH'
+  | 'EE'
+  | 'AE'
+  | 'ES'
+  | 'PI'
+  | 'RA';
 
 export interface ParsedChapter {
   timeLabel: string;

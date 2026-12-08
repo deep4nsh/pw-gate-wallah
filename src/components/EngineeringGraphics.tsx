@@ -107,20 +107,15 @@ export function AnimatedCounter({ target, suffix = '', prefix = '' }: AnimatedCo
 }
 
 export function SectionHeader({
-  code,
   title,
   subtitle,
 }: {
-  code: string;
   title: string;
   subtitle?: string;
 }) {
   return (
-    <div className="mb-7 flex flex-col gap-2.5 border-b border-zinc-800/90 pb-5 sm:mb-10 sm:gap-3 sm:pb-6 md:flex-row md:items-end md:justify-between">
+    <div className="mb-5 flex flex-col gap-2 border-b border-zinc-800/90 pb-3.5 sm:mb-6 sm:gap-2.5 sm:pb-4 md:flex-row md:items-end md:justify-between">
       <div>
-        <div className="mb-1.5 text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase sm:mb-2">
-          {code}
-        </div>
         <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
           {title}
         </h2>

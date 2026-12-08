@@ -4,14 +4,21 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
+  Bot,
+  Building2,
   ChevronDown,
   ChevronUp,
   Clock,
+  Cog,
   Compass,
   Cpu,
   Database,
   Flame,
+  FlaskConical,
+  Gauge,
   GraduationCap,
+  Leaf,
+  Plane,
   Play,
   Radio,
   Search,
@@ -29,14 +36,24 @@ import {
   SectionHeader,
 } from '../components/EngineeringGraphics';
 import { SkeletonImage } from '../components/Skeleton';
+import { CounselingFormCard } from '../components/CounselingFormCard';
+import { WhyPwGateSection } from '../components/WhyPwGateSection';
+import { CommunitySection } from '../components/CommunitySection';
 
 const BRANCHES: { id: GateBranch; label: string }[] = [
-  { id: 'ALL', label: 'All Streams' },
-  { id: 'CS', label: 'CS & IT' },
-  { id: 'EC', label: 'ECE' },
-  { id: 'EE', label: 'Electrical' },
+  { id: 'ALL', label: 'All Branches' },
+  { id: 'CE', label: 'Civil' },
   { id: 'ME', label: 'Mechanical' },
-  { id: 'DA', label: 'Data Science' },
+  { id: 'CS', label: 'Computer Science' },
+  { id: 'EC', label: 'Electronics' },
+  { id: 'IN', label: 'Instrumentation' },
+  { id: 'DA', label: 'Data Science & AI' },
+  { id: 'CH', label: 'Chemical' },
+  { id: 'EE', label: 'Electrical' },
+  { id: 'AE', label: 'Aerospace Engineering' },
+  { id: 'ES', label: 'Environmental Science & Engg' },
+  { id: 'PI', label: 'Production Engineering' },
+  { id: 'RA', label: 'Robotics & Automation' },
 ];
 
 const STREAM_HIGHLIGHTS: {
@@ -44,12 +61,23 @@ const STREAM_HIGHLIGHTS: {
   name: string;
   icon: typeof Cpu;
 }[] = [
-    { branch: 'CS', name: 'Computer Science', icon: Cpu },
-    { branch: 'EC', name: 'Electronics', icon: Radio },
-    { branch: 'EE', name: 'Electrical', icon: Zap },
-    { branch: 'ME', name: 'Mechanical', icon: Flame },
-    { branch: 'DA', name: 'Data Science & AI', icon: Database },
-  ];
+  { branch: 'CE', name: 'Civil', icon: Building2 },
+  { branch: 'ME', name: 'Mechanical', icon: Flame },
+  { branch: 'CS', name: 'Computer Science', icon: Cpu },
+  { branch: 'EC', name: 'Electronics', icon: Radio },
+  { branch: 'IN', name: 'Instrumentation', icon: Gauge },
+  { branch: 'DA', name: 'Data Science & AI', icon: Database },
+  { branch: 'CH', name: 'Chemical', icon: FlaskConical },
+  { branch: 'EE', name: 'Electrical', icon: Zap },
+  { branch: 'AE', name: 'Aerospace Engineering', icon: Plane },
+  { branch: 'ES', name: 'Environmental Science and Engineering', icon: Leaf },
+  { branch: 'PI', name: 'Production Engineering', icon: Cog },
+  { branch: 'RA', name: 'Robotics & Automation', icon: Bot },
+];
+
+const TOTAL_FREE_YT_HOURS = Math.floor(
+  GATE_PLAYLISTS.reduce((sum, pl) => sum + (parseFloat(pl.totalHours) || 0), 0)
+);
 
 function MiniRankerAvatar({ name, photoUrl }: { name: string; photoUrl: string }) {
   const [failed, setFailed] = useState(false);
@@ -158,17 +186,13 @@ export function HomePage() {
       {/* HERO SECTION */}
       <section className="relative overflow-hidden border-b border-zinc-800 bg-engineering-grid">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-10 md:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="min-w-0 lg:col-span-7"
           >
-            <p className="mb-3 text-sm font-semibold tracking-wide text-[#D2CCFF]">
-              Physics Wallah · GATE Wallah
-            </p>
-
             <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Engineered for{' '}
                 <Link
@@ -183,7 +207,7 @@ export function HomePage() {
           </h1>
 
           <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Jump straight to any timestamped GATE topic and learn distraction-free.
+            Jump straight to any topic and learn distraction-free.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
@@ -204,29 +228,21 @@ export function HomePage() {
           </div>
 
           {/* Quick stats */}
-          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-zinc-800/80 pt-7 sm:gap-8">
+          <div className="mt-7 grid grid-cols-2 gap-4 border-t border-zinc-800/80 pt-5 sm:gap-8">
             <div>
               <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={1500} suffix="+" />
+                <AnimatedCounter target={CSV_RANKERS_SORTED.length} suffix="+" />
               </div>
               <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
-                Top-1000 AIRs
+                Verified Top-1000 AIRs
               </div>
             </div>
             <div>
               <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={420} suffix="+" />
+                <AnimatedCounter target={TOTAL_FREE_YT_HOURS} suffix="+" />
               </div>
               <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
                 Free YT Hours
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl">
-                <AnimatedCounter target={5} />
-              </div>
-              <div className="mt-1 font-mono-tech text-[10px] text-zinc-500 uppercase sm:text-xs">
-                Core Streams
               </div>
             </div>
           </div>
@@ -245,9 +261,9 @@ export function HomePage() {
 
     {/* INTERACTIVE STREAM QUICK-SELECT */ }
     < section className = "border-b border-zinc-800/80 bg-zinc-950/40" >
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
-          {STREAM_HIGHLIGHTS.map((stream, idx) => {
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+          {STREAM_HIGHLIGHTS.map((stream) => {
             const Icon = stream.icon;
             const isActive = selectedBranch === stream.branch;
             return (
@@ -255,8 +271,7 @@ export function HomePage() {
                 key={stream.branch}
                 type="button"
                 onClick={() => handleSelectStream(stream.branch)}
-                className={`group flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${idx === STREAM_HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                  } ${isActive
+                className={`group flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all sm:px-4 sm:py-3.5 ${isActive
                     ? 'border-[#5A4BDA] bg-[#5A4BDA]/15 text-white shadow-[0_4px_18px_rgba(90,75,218,0.2)]'
                     : 'border-zinc-800/80 bg-[#1B2124]/60 text-zinc-300 hover:border-[#5A4BDA]/50 hover:bg-[#1B2124] hover:text-white'
                   }`}
@@ -285,15 +300,11 @@ export function HomePage() {
       </section >
 
     {/* PLAYLISTS DIRECTORY */ }
-    < section id = "playlists" className = "mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8" >
-      <SectionHeader
-        code="Free Playlists"
-        title="Free GATE Playlists"
-        subtitle="Tap any playlist to launch the chapter-indexed player."
-      />
+    < section id = "playlists" className = "mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8" >
+      <SectionHeader title="Free GATE Playlists" />
 
   {/* Filter & Search Bar */ }
-  <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+  <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
       {BRANCHES.map((branch) => {
         const active = selectedBranch === branch.id;
@@ -497,16 +508,16 @@ export function HomePage() {
   }
       </section >
 
+    {/* WHY PW GATE WALLAH */ }
+    <WhyPwGateSection />
+
     {/* INTERACTIVE B&W FACULTY GROUP COLLAGE */ }
     < section className = "overflow-hidden border-t border-zinc-800 bg-zinc-950/30" >
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8">
-        <SectionHeader
-          code="Faculty"
-          title="Learn From Proven Mentors"
-        />
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <SectionHeader title="Learn From Proven Mentors" />
 
         {/* Unframed Group Photo Collage */}
-        <div className="relative mx-auto mt-4 flex max-w-5xl items-end justify-center pt-6 sm:mt-6 sm:pt-10">
+        <div className="relative mx-auto mt-2 flex max-w-5xl items-end justify-center pt-3 sm:mt-3 sm:pt-4">
           {/* Subtle PW Indigo stage spotlight behind the group */}
           <div className="pointer-events-none absolute inset-x-8 bottom-0 h-44 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,75,218,0.28),transparent_70%)] blur-2xl" />
 
@@ -622,7 +633,7 @@ export function HomePage() {
 
     {/* VISUAL RESULTS & CELEBRATION SHOWCASE */ }
     < section className = "border-t border-zinc-800 bg-zinc-950/60" >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Left: Celebration Visual */}
           <div className="lg:col-span-6">
@@ -655,10 +666,7 @@ export function HomePage() {
 
           {/* Right: Top Rankers Mini Strip + CTA */}
           <div className="lg:col-span-6">
-            <div className="text-xs font-semibold tracking-wider text-[#D2CCFF] uppercase">
-              Verified Rankers
-            </div>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Proven All India Rankers
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
@@ -701,6 +709,42 @@ export function HomePage() {
         </div>
       </div>
       </section >
+
+      {/* PW GATE WALLAH YOUTUBE CHANNELS & INSTAGRAM */}
+      <CommunitySection />
+
+      {/* FOOTER COUNSELING CTA & FORM */}
+      <section className="border-t border-zinc-800 bg-engineering-grid">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8">
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Need a Personalized GATE Roadmap?
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Get a free 1-on-1 branch-specific strategy plan, subject order, and curated
+              YouTube playlist roadmap from our GATE Wallah academic mentors.
+            </p>
+            <ul className="mt-6 space-y-2.5 text-sm text-zinc-300">
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#5A4BDA]" />
+                Direct links to free GATE Wallah YouTube playlists for your branch
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#5A4BDA]" />
+                1-on-1 mentor call within 24 hours to map your daily study hours
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#5A4BDA]" />
+                100% free guidance — zero spam, zero pressure
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-6">
+            <CounselingFormCard leadSource="Home Footer Counseling" />
+          </div>
+        </div>
+      </section>
     </div >
   );
 }

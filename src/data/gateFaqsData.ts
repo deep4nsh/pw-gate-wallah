@@ -67,7 +67,7 @@ export const GATE_FAQS: FaqItem[] = [
     source: 'pw.live & r/GATEtard',
     question: 'What is GATE Khazana and why do students recommend it?',
     answer:
-      'Khazana is Physics Wallah’s pre-recorded multi-faculty lecture library included in Infinity/PRO plans or as an add-on. On r/GATEtard, students highlight Khazana as the best way to switch to another teacher’s complete subject playlist if a live class pace doesn’t match yours, or to finish core subjects ahead of schedule at your own speed.',
+      'Khazana is Physics Wallah’s pre-recorded multi-faculty lecture library included in Infinity/PRO plans or as an add-on. Students highlight Khazana as the best way to switch to another teacher’s complete subject playlist if a live class pace doesn’t match yours, or to finish core subjects ahead of schedule at your own speed.',
     links: [
       { label: 'View PW GATE Plans', href: 'https://www.pw.live/gate', external: true },
     ],
