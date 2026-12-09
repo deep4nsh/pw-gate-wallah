@@ -412,15 +412,6 @@ export function ResultsPage() {
 
                 <div className="mt-3 flex items-center justify-between border-t border-zinc-900 pt-2.5 font-mono-tech text-[10px] text-zinc-500">
                   <span>GATE · {ranker.branch}</span>
-                  <a
-                    href={ranker.photoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 text-zinc-300 hover:text-white"
-                  >
-                    Photo
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
                 </div>
               </div>
             </article>
