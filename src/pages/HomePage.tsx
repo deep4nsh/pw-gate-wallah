@@ -328,9 +328,15 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Spacious 4-Column Playlist Cards Grid */}
-        <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredPlaylists.map((playlist, idx) => {
+        {/* Single-Line Horizontal Playlist Slideshow */}
+        <AutoSlidingRow
+          speed={32}
+          scrollStep={330}
+          stretchItems
+          trackClassName="gap-5 py-1"
+          ariaLabel="GATE playlists"
+        >
+          {filteredPlaylists.map((playlist) => {
             const firstVideo = playlist.videos[0];
             const isExpanded =
               Boolean(expandedPlaylists[playlist.id]) || query.trim().length > 0;
@@ -339,13 +345,9 @@ export function HomePage() {
             );
 
             return (
-              <motion.article
+              <article
                 key={playlist.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] transition-colors hover:border-[#5A4BDA]/60"
+                className="group flex w-[280px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111318] transition-colors hover:border-[#5A4BDA]/60 sm:w-[300px] lg:w-[310px]"
               >
                 <div>
                   {/* Playlist Thumbnail */}
@@ -382,14 +384,14 @@ export function HomePage() {
                   )}
 
                   <div className="p-4 pb-0 sm:p-5 sm:pb-0">
-                    <h3 className="line-clamp-2 font-display text-base font-bold leading-snug text-white sm:text-[17px]">
+                    <h3 className="line-clamp-2 min-h-[2.75rem] font-display text-base font-bold leading-snug text-white sm:min-h-[2.95rem] sm:text-[17px]">
                       {playlist.title}
                     </h3>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px] text-zinc-400">
-                      <span className="text-zinc-200">{playlist.instructor}</span>
-                      <span className="text-zinc-600">•</span>
-                      <span>{allChapters.length} Chapters</span>
+                    <div className="mt-2 flex items-center gap-1.5 font-mono-tech text-[11px] text-zinc-400">
+                      <span className="truncate text-zinc-200">{playlist.instructor}</span>
+                      <span className="shrink-0 text-zinc-600">•</span>
+                      <span className="shrink-0 whitespace-nowrap">{allChapters.length} Chapters</span>
                     </div>
 
                     {isExpanded && (
@@ -463,10 +465,10 @@ export function HomePage() {
                     )}
                   </button>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
-        </div>
+        </AutoSlidingRow>
 
         {
           filteredPlaylists.length === 0 && (

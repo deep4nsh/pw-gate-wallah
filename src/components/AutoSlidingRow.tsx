@@ -8,6 +8,7 @@ interface AutoSlidingRowProps {
   className?: string;
   trackClassName?: string;
   ariaLabel?: string;
+  stretchItems?: boolean;
 }
 
 export function AutoSlidingRow({
@@ -17,6 +18,7 @@ export function AutoSlidingRow({
   className = '',
   trackClassName = 'gap-2.5',
   ariaLabel = 'Scrollable row',
+  stretchItems = false,
 }: AutoSlidingRowProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -131,7 +133,7 @@ export function AutoSlidingRow({
 
       <div
         ref={trackRef}
-        className={`flex min-w-0 flex-1 touch-pan-x items-center overflow-x-auto no-scrollbar ${trackClassName}`}
+        className={`flex min-w-0 flex-1 touch-pan-x ${stretchItems ? 'items-stretch' : 'items-center'} overflow-x-auto no-scrollbar ${trackClassName}`}
       >
         {children}
       </div>
