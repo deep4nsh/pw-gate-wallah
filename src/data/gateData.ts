@@ -224,6 +224,288 @@ Comprehensive Probability lecture covering conditional probability, Bayes' theor
       },
     ],
   },
+  {
+    id: 'ce-fluid-mechanics',
+    youtubePlaylistId: 'PLvTTv60o7qj8CivilFluidGATE',
+    branch: 'CE',
+    subject: 'Fluid Mechanics',
+    title: 'Fluid Mechanics | GATE 2027 Civil Engineering Preparation',
+    tagline: 'Fluid properties, dimensional analysis & similarity for GATE 2027 CE.',
+    channelName: 'GATE Wallah - ME, CE, XE, CH, PI & ES',
+    instructor: 'Mrigank Saurav Sir',
+    totalHours: '2.4 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'ce-fm-01',
+        youtubeVideoId: '7wIVymtUVHw',
+        title: 'Fluid Mechanics 01 : Fluid Properties and Dimensional Analysis | Civil Engg. | GATE 2027 Preparation',
+        duration: '1:29:30',
+        instructor: 'Mrigank Saurav Sir',
+        views: '4.2K views',
+        publishedAt: '2026-10-31',
+        description: `Session By Mrigank Saurav Sir
+Fluid Properties and Dimensional Analysis for GATE 2027 Civil Engineering aspirants.
+00:00 Introduction to Fluid Mechanics & GATE Weightage
+24:15 Viscosity, Newton's Law & Surface Tension
+55:40 Dimensional Analysis & Buckingham Pi Theorem
+01:15:00 GATE CE PYQ Drills`,
+      },
+      {
+        id: 'ce-fm-07',
+        youtubeVideoId: 'uFeFkjYTYSA',
+        title: 'Fluid Mechanics 07 : Reynolds, Froude & Other Dimensionless Numbers | CE, ES | GATE 2027 Preparation',
+        duration: '54:50',
+        instructor: 'Mrigank Saurav Sir',
+        views: '2.8K views',
+        publishedAt: '2026-06-23',
+        description: `Session By Mrigank Saurav Sir
+Reynolds Number, Froude Number, Euler Number, Weber Number, Mach Number, Similarity & Dimensionless Analysis for GATE 2027.
+00:00 Similitude & Model Laws Overview
+18:30 Reynolds & Froude Number Applications
+38:10 Euler, Weber & Mach Number Numericals`,
+      },
+    ],
+  },
+  {
+    id: 'in-measurements',
+    youtubePlaylistId: 'PLvTTv60o7qj8InstrumentationGATE',
+    branch: 'IN',
+    subject: 'Measurements & Instrumentation',
+    title: 'Measurements & Electronic Instruments | GATE 2027 IN, EE & ECE',
+    tagline: 'Measuring instruments, electronic instrumentation & error analysis for GATE 2027.',
+    channelName: 'GATE Wallah ECE, EE, IN',
+    instructor: 'Sathish Kumar Sir',
+    totalHours: '5.2 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'in-m-01',
+        youtubeVideoId: '1wpYut1k8h0',
+        title: 'Measurement 01 : Measuring Instruments | GATE 2027 ECE, EE & IN Preparation',
+        duration: '1:38:18',
+        instructor: 'Sathish Kumar Sir',
+        views: '2.1K views',
+        publishedAt: '2026-11-12',
+        description: `Session By Sathish Kumar Sir
+Important concepts, instrument types, measurement principles and key parameters for GATE 2027 IN, EE & ECE.
+00:00 Classification of Measuring Instruments
+28:40 Deflecting, Controlling & Damping Torque
+58:15 PMMC & Moving Iron Instruments
+01:22:00 GATE Numericals`,
+      },
+      {
+        id: 'in-m-02',
+        youtubeVideoId: 'bDUwtpaXj2Q',
+        title: 'Measurement 02 : Electronic Instruments | GATE 2027 ECE, EE & IN Preparation',
+        duration: '1:49:55',
+        instructor: 'Sathish Kumar Sir',
+        views: '1.7K views',
+        publishedAt: '2026-11-13',
+        description: `Session By Sathish Kumar Sir
+Electronic measuring instruments, CRO, digital voltmeters and practical measurement techniques for GATE 2027.
+00:00 Cathode Ray Oscilloscope (CRO) & Lissajous Figures
+39:20 Digital Voltmeters & Frequency Counters
+01:18:00 Bridge Circuits & GATE PYQs`,
+      },
+      {
+        id: 'in-m-03',
+        youtubeVideoId: 'xzcoY46snok',
+        title: 'Measurement 03 : Error Analysis | GATE 2027 ECE, EE & IN Preparation',
+        duration: '1:43:56',
+        instructor: 'Sathish Kumar Sir',
+        views: '1.9K views',
+        publishedAt: '2026-11-14',
+        description: `Session By Sathish Kumar Sir
+Accuracy, precision, absolute/relative/limiting errors and Gaussian error propagation for GATE 2027.
+00:00 Static Characteristics, Accuracy & Precision
+34:10 Limiting Errors & Combination of Errors
+01:12:00 Statistical Error Analysis & PYQs`,
+      },
+    ],
+  },
+  {
+    id: 'ch-thermodynamics',
+    youtubePlaylistId: 'PLvTTv60o7qj8ChemicalThermoGATE',
+    branch: 'CH',
+    subject: 'Chemical Engineering Thermodynamics',
+    title: 'Thermodynamics & Equilibrium | GATE 2027 Chemical Engineering',
+    tagline: 'Solution thermodynamics, chemical reaction equilibrium & 2nd Law for GATE 2027 CH.',
+    channelName: 'GATE Wallah - ME, CE, XE, CH, PI & ES',
+    instructor: 'Gaurav Malik Sir',
+    totalHours: '2.8 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'ch-thermo-04',
+        youtubeVideoId: 'knVYYnmj_bc',
+        title: 'Solution Thermodynamics 04 : Chemical Reaction Equilibrium | GATE 2027 Chemical Engineering',
+        duration: '1:19:47',
+        instructor: 'Gaurav Malik Sir',
+        views: '1.5K views',
+        publishedAt: '2026-11-28',
+        description: `Session By Gaurav Malik Sir
+Chemical reaction equilibrium, equilibrium constant, Gibbs free energy and reaction spontaneity for GATE 2027 CH.
+00:00 Standard Gibbs Energy Change & Equilibrium Constant
+27:30 Van't Hoff Equation & Temperature Dependence
+54:15 Equilibrium Conversion Numericals`,
+      },
+      {
+        id: 'ch-basic-04',
+        youtubeVideoId: 'uaGHwK6uJHA',
+        title: 'Basic Thermodynamics 04 : 2nd Law of Thermodynamics | GATE 2027 ME & CH Preparation',
+        duration: '1:27:00',
+        instructor: 'Shivam Dixit Sir',
+        views: '2.4K views',
+        publishedAt: '2026-10-28',
+        description: `Session By Shivam Dixit Sir
+Second Law of Thermodynamics, Carnot cycle, heat engines and entropy balance for GATE 2027 ME & CH.
+00:00 Kelvin-Planck & Clausius Statements
+32:10 Carnot Theorem & Thermodynamic Temperature Scale
+01:02:00 Entropy Generation & GATE Numericals`,
+      },
+    ],
+  },
+  {
+    id: 'pi-industrial-engineering',
+    youtubePlaylistId: 'PLvTTv60o7qj8ProductionIndGATE',
+    branch: 'PI',
+    subject: 'Industrial & Production Engineering',
+    title: 'Industrial Engineering | PPC, PERT & CPM | GATE 2027 PI, ME & XE',
+    tagline: 'Production planning & control, network diagrams & critical path for GATE 2027 PI.',
+    channelName: 'GATE Wallah - ME, CE, XE, CH, PI & ES',
+    instructor: 'Aditya Pal Sir',
+    totalHours: '2.1 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'pi-ie-02',
+        youtubeVideoId: 'rATTmTd1KnU',
+        title: 'Industrial Engineering 02 : Production Planning And Control | GATE 2027 ME & XE Preparation',
+        duration: '56:10',
+        instructor: 'Aditya Pal Sir',
+        views: '1.8K views',
+        publishedAt: '2026-11-17',
+        description: `Session By Aditya Pal Sir
+Production planning, routing, scheduling, loading, dispatching and sequencing for GATE 2027 PI, ME & XE.
+00:00 Production Planning & Control Framework
+21:40 Routing, Scheduling & Dispatching Rules
+40:15 Johnson's Rule & Sequencing PYQs`,
+      },
+      {
+        id: 'pi-ie-03',
+        youtubeVideoId: '5Mf9aBRdQF8',
+        title: 'Industrial Engineering 03 : PERT and CPM | GATE 2027 ME & XE Preparation',
+        duration: '1:12:08',
+        instructor: 'Aditya Pal Sir',
+        views: '2.2K views',
+        publishedAt: '2026-11-18',
+        description: `Session By Aditya Pal Sir
+Project scheduling, network diagrams, critical path, float calculations, expected time and variance for GATE 2027.
+00:00 Network Diagrams & Fulkerson's Rule
+26:30 Critical Path Method (CPM) & Float Calculations
+50:45 PERT Variance & Probability Numericals`,
+      },
+    ],
+  },
+  {
+    id: 'es-fluid-similarity',
+    youtubePlaylistId: 'PLvTTv60o7qj8EnvironmentalGATE',
+    branch: 'ES',
+    subject: 'Environmental Fluid Mechanics',
+    title: 'Environmental Fluid Mechanics & Similarity | GATE 2027 ES',
+    tagline: 'Dimensionless numbers, fluid similitude & flow properties for GATE 2027 ES.',
+    channelName: 'GATE Wallah - ME, CE, XE, CH, PI & ES',
+    instructor: 'Mrigank Saurav Sir',
+    totalHours: '2.4 hrs',
+    level: 'Foundation',
+    videos: [
+      {
+        id: 'es-fm-07',
+        youtubeVideoId: 'uFeFkjYTYSA',
+        title: 'Fluid Mechanics 07 : Reynolds, Froude & Other Dimensionless Numbers | CE, ES | GATE 2027 Preparation',
+        duration: '54:50',
+        instructor: 'Mrigank Saurav Sir',
+        views: '2.8K views',
+        publishedAt: '2026-06-23',
+        description: `Session By Mrigank Saurav Sir
+Reynolds Number, Froude Number, Euler Number, Weber Number, Mach Number, Similarity & Dimensionless Analysis for GATE 2027 ES & CE.
+00:00 Similitude & Model Laws Overview
+18:30 Reynolds & Froude Number Applications
+38:10 Euler, Weber & Mach Number Numericals`,
+      },
+    ],
+  },
+  {
+    id: 'ae-aerospace-roadmap',
+    youtubePlaylistId: 'PLvTTv60o7qj8AerospaceGATE',
+    branch: 'AE',
+    subject: 'Aerospace Engineering',
+    title: 'Aerospace Engineering | GATE 2027 AE Pattern & Preparation',
+    tagline: 'GATE 2027 AE syllabus breakdown, new exam pattern & subject strategy.',
+    channelName: 'GATE Wallah (English)',
+    instructor: 'Vinod Kumar Datusliya Sir',
+    totalHours: '0.4 hrs',
+    level: 'One Shot',
+    videos: [
+      {
+        id: 'ae-01',
+        youtubeVideoId: '1Ziq3o8FgXo',
+        title: 'GATE 2027 Aerospace Engineering Syllabus | GATE 2027 AE New Pattern | Biggest Changes Explained',
+        duration: '23:25',
+        instructor: 'Vinod Kumar Datusliya Sir',
+        views: '3.1K views',
+        publishedAt: '2026-07-21',
+        description: `Session By Vinod Kumar Datusliya Sir
+Complete GATE 2027 Aerospace Engineering syllabus walkthrough, Aerodynamics, Structures & Propulsion strategy.
+00:00 GATE 2027 AE Exam Pattern & Syllabus Overview
+08:40 High-Weightage Subjects: Aerodynamics, Structures & Propulsion
+16:20 Preparation Roadmap & Subject Sequence`,
+      },
+    ],
+  },
+  {
+    id: 'ra-robotics-automation',
+    youtubePlaylistId: 'PLvTTv60o7qj8RoboticsGATE',
+    branch: 'RA',
+    subject: 'Robotics & Automation',
+    title: 'Robotics & Automation (RA) | GATE 2027 New Syllabus & Full Course',
+    tagline: 'Complete GATE 2027 RA syllabus breakdown, kinematics & control strategy.',
+    channelName: 'GATE Wallah',
+    instructor: 'Apuroop Telidevara Sir & Pankaj Shukla Sir',
+    totalHours: '0.8 hrs',
+    level: 'Crash Course',
+    videos: [
+      {
+        id: 'ra-01',
+        youtubeVideoId: 'Mz3jAiOYD-U',
+        title: 'GATE 2027 Robotics and Automation | GATE 2027 New Syllabus | GATE Robotics & Automation Full Course',
+        duration: '17:18',
+        instructor: 'Apuroop Telidevara Sir & Pankaj Shukla Sir',
+        views: '14.2K views',
+        publishedAt: '2026-07-27',
+        description: `Session By Apuroop Telidevara Sir & Pankaj Shukla Sir
+Complete overview of the new GATE 2027 Robotics & Automation (RA) paper syllabus, core subjects and course roadmap.
+00:00 GATE 2027 Robotics & Automation Paper Introduction
+06:15 Core Syllabus: Kinematics, Dynamics, Control & AI
+12:30 Eligibility & Target Opportunities (IITs & PSUs)`,
+      },
+      {
+        id: 'ra-02',
+        youtubeVideoId: 'q6jcuShnzeU',
+        title: 'GATE 2027 Robotics & Automation (RA) Complete Syllabus | Best Preparation Strategy for EE & ECE',
+        duration: '30:45',
+        instructor: 'Varun Srivastava Sir',
+        views: '6.8K views',
+        publishedAt: '2026-08-08',
+        description: `Session By Varun Srivastava Sir
+Detailed GATE 2027 Robotics & Automation (RA) syllabus analysis and preparation strategy for EE, ECE and ME aspirants.
+00:00 RA Paper Structure & Weightage Distribution
+11:20 Control Systems, Sensors & Actuators Overlap
+22:10 Study Plan for Dual-Paper Candidates`,
+      },
+    ],
+  },
 ];
 
 export const GATE_RESULTS: RankerResult[] = [

@@ -23,6 +23,7 @@ import {
 } from '../utils/youtubeParser';
 import { trackViewContent } from '../lib/metaPixel';
 import { SkeletonYouTubeEmbed } from '../components/Skeleton';
+import { AutoSlidingRow } from '../components/AutoSlidingRow';
 
 const YT_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY as string | undefined;
 const COMPLETED_STORAGE_KEY = 'pw_gate_completed_videos';
@@ -179,14 +180,19 @@ export function PlaylistPlayerPage() {
             </div>
           </div>
 
-          <div className="flex w-full gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <AutoSlidingRow
+            speed={28}
+            scrollStep={280}
+            trackClassName="gap-2 pb-1"
+            ariaLabel="branch playlists"
+          >
             {GATE_PLAYLISTS.map((pl) => {
               const isSelected = pl.id === activePlaylist.id;
               return (
                 <Link
                   key={pl.id}
                   to={`/playlists/${pl.id}`}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition-all ${
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-all ${
                     isSelected
                       ? 'border-[#5A4BDA] bg-[#5A4BDA] text-white shadow-[0_4px_14px_rgba(90,75,218,0.3)]'
                       : 'border-zinc-800 bg-[#1B2124]/60 text-zinc-400 hover:border-[#5A4BDA]/50 hover:text-[#D2CCFF]'
@@ -197,7 +203,7 @@ export function PlaylistPlayerPage() {
                 </Link>
               );
             })}
-          </div>
+          </AutoSlidingRow>
         </div>
       </div>
 
