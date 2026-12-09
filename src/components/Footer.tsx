@@ -11,7 +11,7 @@ export function Footer() {
             <BrandLogo />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
               High-precision GATE preparation by Physics Wallah. Structured Parakram, Shreshth
-              &amp; Vijay batches, Khazana lectures, DPPs &amp; Test Series, and proven All India
+              &amp; Nirman batches, Khazana lectures, DPPs &amp; Test Series, and proven All India
               Rankers across multiple branches.
             </p>
             <div className="mt-5">

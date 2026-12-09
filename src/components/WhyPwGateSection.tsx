@@ -18,11 +18,11 @@ const WHY_ITEMS: WhyItem[] = [
     id: 'batches',
     num: '01',
     tag: 'FLAGSHIP BATCHES',
-    title: 'Parakram, Shreshth & Vijay',
+    title: 'Parakram, Shreshth & Nirman',
     description:
-      'Dedicated live & recorded batches tailored by timeline—Parakram (1-year intensive), Shreshth (2-year foundation for college students), and Vijay rank-booster.',
+      'Dedicated live & recorded batches tailored by timeline—Parakram (1-year intensive), Shreshth (2-year foundation for college students), and Nirman rank-booster.',
     icon: Layers,
-    nodes: ['Parakram 1-Year Track', 'Shreshth 2-Year Track', 'Vijay Rank-Booster', 'Live + Recorded Access'],
+    nodes: ['Parakram 1-Year Track', 'Shreshth 2-Year Track', 'Nirman Rank-Booster', 'Live + Recorded Access'],
   },
   {
     id: 'practice-tests',
@@ -112,17 +112,15 @@ export function WhyPwGateSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`flex w-full flex-1 items-center justify-between gap-3 border-b border-zinc-800/80 px-4 py-3.5 text-left transition-all last:border-b-0 sm:gap-4 sm:px-6 sm:py-5 ${
-                    isActive
+                  className={`flex w-full flex-1 items-center justify-between gap-3 border-b border-zinc-800/80 px-4 py-3.5 text-left transition-all last:border-b-0 sm:gap-4 sm:px-6 sm:py-5 ${isActive
                       ? 'border-l-2 border-l-[#5A4BDA] bg-gradient-to-r from-[#5A4BDA]/20 via-[#5A4BDA]/10 to-transparent text-white'
                       : 'text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
-                      className={`font-mono-tech text-xs font-semibold ${
-                        isActive ? 'text-[#D2CCFF]' : 'text-zinc-600'
-                      }`}
+                      className={`font-mono-tech text-xs font-semibold ${isActive ? 'text-[#D2CCFF]' : 'text-zinc-600'
+                        }`}
                     >
                       {item.num}
                     </span>

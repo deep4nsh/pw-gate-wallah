@@ -16,12 +16,12 @@ export function StartCounselingPage() {
 
           <p className="mt-4 text-base leading-relaxed text-zinc-400">
             Get a 1-on-1 branch-specific strategy plan and batch guidance for our main
-            Parakram, Shreshth &amp; Vijay batches on the PW App.
+            Parakram, Shreshth &amp; Nirman batches on the PW App.
           </p>
 
           <ul className="mt-8 space-y-4">
             {[
-              'Right PW App batch fit (Parakram, Shreshth, Vijay & Infinity)',
+              'Right PW App batch fit (Parakram, Shreshth, Nirman & Infinity)',
               'Subject weightage & safe-score target for IITs and PSUs',
               'Khazana, DPPs & Mock Test schedule tailored to college or working hours',
             ].map((item) => (
@@ -41,7 +41,7 @@ export function StartCounselingPage() {
             <div className="mt-3 space-y-2.5 text-xs text-zinc-400">
               <p>
                 <span className="font-mono-tech text-white">1. INSTANT</span> — Get batch
-                recommendations for Parakram, Shreshth, or Vijay on the PW App.
+                recommendations for Parakram, Shreshth, or Nirman on the PW App.
               </p>
               <p>
                 <span className="font-mono-tech text-white">2. WITHIN 24 HRS</span> — A PW GATE
