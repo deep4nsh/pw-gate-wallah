@@ -125,9 +125,12 @@ export function ResultsPage() {
   const filteredRankers = useMemo(() => {
     if (rankerBranch === 'ALL') return CSV_RANKERS_SORTED;
     return CSV_RANKERS_SORTED.filter((r) => {
-      const b = r.branch.toUpperCase();
-      if (rankerBranch === 'CS') return b === 'CS' || b === 'CSE';
-      return b === rankerBranch;
+      const parts = r.branch
+        .toUpperCase()
+        .split('&')
+        .map((p) => p.trim());
+      if (rankerBranch === 'CS') return parts.includes('CS') || parts.includes('CSE');
+      return parts.includes(rankerBranch);
     });
   }, [rankerBranch]);
 
